@@ -1,0 +1,97 @@
+<p align="center">
+  <img src="public/owlcad-logo.svg" width="96" alt="OWLCAD logo">
+</p>
+
+<h1 align="center">OWLCAD</h1>
+<p align="center"><b>Your drawings. Your models. In your pocket.</b></p>
+<p align="center">A CAD and BIM viewer and editor for Android phones: DWG, DXF, DGN, RVT, IFC and GLB, with AutoCAD-style commands, real dimensions, take-off and markup, in English and Arabic.</p>
+
+<p align="center">
+  <a href="https://github.com/Moatefemara/owlcad-app/releases/latest"><b>⬇ Download the latest APK</b></a>
+</p>
+
+<p align="center">
+  <img src="docs/screens/launch.jpg" width="200" alt="Launch screen">
+  <img src="docs/screens/home.jpg" width="200" alt="Home screen">
+  <img src="docs/screens/cad-grips.jpg" width="200" alt="Grip editing">
+  <img src="docs/screens/bim-realistic.jpg" width="200" alt="IFC model in realistic 3D">
+</p>
+
+## What it does
+
+### CAD (DWG · DXF · DGN)
+- Fast WebGL view of large drawings with lineweights, linetypes (including batting and complex shapes), colour modes, layouts, xrefs and images.
+- Selection like AutoCAD: tap, window (drag right), crossing (drag left), lasso, Quick Select.
+- **Grip editing (new in 2.7):** blue grips on lines, polylines, arcs and circles. Drag a vertex or a whole segment with object snaps and a live length and angle; tap a grip to type a length and angle, add or remove a vertex, or bend a segment into an arc. JOIN and PEDIT.
+- **See under your finger (new in 2.7):** a loupe above the finger while drawing, and a place-with-button mode for exact points.
+- Drawing: LINE, PLINE, CIRCLE, ARC, RECT, TEXT, MTEXT and LEADER with Arabic text.
+- Modify: MOVE, COPY, ROTATE, MIRROR, SCALE, TRIM, OFFSET, FILLET, ERASE, with undo, saved per file.
+- Real dimensions you can select, move and delete, the file's own dimension styles, DIMSCALE and DIMLFAC.
+- Hatches: select, edit pattern, scale and angle, create from closed boundaries, show or hide.
+- Plot to PDF with paper size, scale and a CTB file. Export to DXF.
+
+### Revit and IFC 3D (RVT · IFC · GLB)
+- Realistic view with sun shadows, soft ambient occlusion and faint edges, plus shaded, edges, wireframe and x-ray modes.
+- The model's own materials, with suggested colours for each part of furniture, kitchens, bathrooms and lights.
+- Browser by category, family, type and level; full properties; schedules with CSV export.
+- Doors, windows, shutters and curtains open and close.
+- **Walk (new in 2.7):** pick where to start on a level plan, a mini-map to jump around, and saved views.
+- Section box, isolate and hide, view cube, window zoom.
+
+### Take-off and markup
+- Total lengths, areas, perimeters and block counts by layer, tap-an-area with add and subtract, CSV export.
+- Markup with colour and width that you can edit, move and export to DXF.
+
+<p align="center">
+  <img src="docs/screens/cad-dimensions.jpg" width="180" alt="Dimensions">
+  <img src="docs/screens/cad-loupe.jpg" width="180" alt="Loupe while drawing">
+  <img src="docs/screens/cad-hatch.jpg" width="180" alt="Hatch editing">
+  <img src="docs/screens/cad-takeoff.jpg" width="180" alt="Take-off">
+</p>
+<p align="center">
+  <img src="docs/screens/cad-plot.jpg" width="180" alt="Plot to PDF">
+  <img src="docs/screens/markup.jpg" width="180" alt="Markup">
+  <img src="docs/screens/bim-schedule.jpg" width="180" alt="Schedule">
+  <img src="docs/screens/bim-properties.jpg" width="180" alt="Element properties">
+</p>
+<p align="center">
+  <img src="docs/screens/bim-walk-pick.jpg" width="180" alt="Choosing where the walk starts">
+  <img src="docs/screens/bim-walk.jpg" width="180" alt="Walking with the mini-map">
+  <img src="docs/screens/cad-lineweights.jpg" width="180" alt="Lineweights and linetypes">
+</p>
+
+Screenshots come from the public sample files used by the automated tests.
+
+## Install
+Download `OWLCAD-<version>.apk` from [Releases](https://github.com/Moatefemara/owlcad-app/releases/latest) and open it on your phone. Every release is signed with the same key, so a new version installs over the old one and keeps your settings.
+
+## Known limits
+- DWG files open for viewing and editing, but are saved as DXF: the DWG engine reads only.
+- Revit files are read only, and sheets are not shown.
+- Revit families come with one material each, so OWLCAD suggests colours for each part from the model's own materials. For the exact designed colours, export IFC4 from Revit with materials and open the IFC.
+- Plot to PDF is an image at paper size, not vector.
+
+## Build it yourself
+Requires Node 22 and JDK 21.
+
+```
+npm ci
+npm test
+npm run build
+npx cap sync android
+cd android && ./gradlew assembleDebug
+```
+
+Without the signing secrets the debug build uses the standard Android debug key, so it installs beside the official app, not over it.
+
+Every push to `main` runs GitHub Actions: unit tests, a signed APK, a mobile Chrome test, an Android 14 emulator test, and a Release. Signing uses three repository secrets: `OWLCAD_KEYSTORE_B64`, `OWLCAD_STORE_PASSWORD` and `OWLCAD_KEY_PASSWORD`.
+
+## بالعربي
+OWLCAD عارض ومحرر كاد وريفيت للموبايل. بيفتح DWG وDXF وDGN وRVT وIFC وGLB، وفيه أوامر زي الأوتوكاد، وأبعاد حقيقية، وحصر كميات، وماركب، والواجهة عربي وإنجليزي. نزّل آخر نسخة من [Releases](https://github.com/Moatefemara/owlcad-app/releases/latest).
+
+## Credits
+OWLCAD is built on open-source engines: cadkit-wasm, rvt-rs, web-ifc, three.js, Preact and Capacitor. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for their licences.
+
+"Autodesk", "AutoCAD" and "Revit" are registered trademarks of Autodesk, Inc. OWLCAD is not affiliated with or endorsed by Autodesk.
+
+© 2026 Eng. Mohamed Atef Emara. All rights reserved.

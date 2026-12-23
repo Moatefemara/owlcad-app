@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- OWLCAD: dark app chrome, black / charcoal / silver -->
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/owlcad_charcoal</item>
+        <item name="colorPrimaryDark">@color/owlcad_base</item>
+        <item name="colorAccent">@color/owlcad_silver</item>
+        <item name="android:windowBackground">@color/owlcad_base</item>
+        <item name="android:statusBarColor">@color/owlcad_base</item>
+        <item name="android:navigationBarColor">@color/owlcad_base</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <item name="android:windowBackground">@color/owlcad_base</item>
+        <item name="android:statusBarColor">@color/owlcad_base</item>
+        <item name="android:navigationBarColor">@color/owlcad_base</item>
+    </style>
+
+    <!-- Launch: Android 12+ system splash with the owl, older versions show splash.png -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/owlcad_base</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/owlcad_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+        <item name="android:background">@drawable/splash</item>
+    </style>
+</resources>

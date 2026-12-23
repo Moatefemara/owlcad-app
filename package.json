@@ -1,0 +1,38 @@
+{
+  "name": "owlcad",
+  "private": true,
+  "version": "2.7.0",
+  "description": "OWLCAD - mobile CAD/BIM viewer (DWG, DXF, DGN, RVT, IFC)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "android:sync": "npm run build && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/app": "7.1.2",
+    "@capacitor/core": "7.6.11",
+    "@capacitor/filesystem": "7.1.9",
+    "@capacitor/share": "7.0.4",
+    "@capacitor/splash-screen": "7.0.5",
+    "@capacitor/status-bar": "7.0.6",
+    "@fontsource/noto-sans-arabic": "^5.3.1",
+    "cadkit-wasm": "0.5.8",
+    "earcut": "3.2.5",
+    "preact": "10.29.8",
+    "three": "0.180.0",
+    "web-ifc": "0.0.72"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11",
+    "@preact/preset-vite": "2.10.6",
+    "@types/three": "0.180.0",
+    "playwright": "^1.57.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  }
+}

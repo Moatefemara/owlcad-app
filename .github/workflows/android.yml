@@ -1,0 +1,206 @@
+name: Build OWLCAD APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Test and build the web app
+        run: |
+          npm test
+          npm run build
+
+      - name: Version
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "OWLCAD_VERSION_NAME=$V" >> $GITHUB_ENV
+          # build numbers carry on from the private repo (its last build was 31), so every APK installs over the one before
+          BUILD=$((100 + ${{ github.run_number }}))
+          echo "BUILD=$BUILD" >> $GITHUB_ENV
+          echo "OWLCAD_VERSION_CODE=$BUILD" >> $GITHUB_ENV
+          echo "TAG=v$V-build.$BUILD" >> $GITHUB_ENV
+
+      - name: Copy the web app into Android
+        run: npx cap sync android
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Signing key from the repository secrets
+        env:
+          KS_B64: ${{ secrets.OWLCAD_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS_B64" ]; then
+            echo "::error::OWLCAD_KEYSTORE_B64 secret is missing; the APK would not install over the current app"
+            exit 1
+          fi
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/owlcad-release.jks"
+          echo "OWLCAD_KEYSTORE_FILE=$RUNNER_TEMP/owlcad-release.jks" >> $GITHUB_ENV
+
+      - name: Build signed APK
+        working-directory: android
+        env:
+          OWLCAD_STORE_PASSWORD: ${{ secrets.OWLCAD_STORE_PASSWORD }}
+          OWLCAD_KEY_PASSWORD: ${{ secrets.OWLCAD_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease assembleDebug
+          mkdir -p ../out ../out-debug
+          cp app/build/outputs/apk/release/app-release.apk "../out/OWLCAD-${OWLCAD_VERSION_NAME}-build${BUILD}.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk ../out-debug/owlcad-debug.apk
+          rm -f "$OWLCAD_KEYSTORE_FILE"
+
+      - name: Check the APK carries the OWLCAD key (updates install over the current app)
+        run: |
+          SIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | sort -V | tail -1)
+          "$SIGNER" verify --print-certs out/*.apk | tee /tmp/certs.txt
+          grep -qi "SHA-256 digest: 75ab75b10a1a50ebb1cae6a1fddfc9f4df913a775b62996d90b58aabefe95211" /tmp/certs.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OWLCAD-apk
+          path: out/*.apk
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OWLCAD-debug-apk
+          path: out-debug/*.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES=docs/release-notes/${OWLCAD_VERSION_NAME}.md
+          [ -f "$NOTES" ] || { printf "APK built from %s. Download the APK and open it on your phone.\n" "${GITHUB_SHA::7}" > /tmp/notes.md; NOTES=/tmp/notes.md; }
+          gh release create "$TAG" out/*.apk \
+            --title "OWLCAD ${OWLCAD_VERSION_NAME} (build ${BUILD})" \
+            --notes-file "$NOTES" \
+            --latest
+
+  web-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Sample drawings
+        run: |
+          mkdir -p samples
+          L=https://raw.githubusercontent.com/LibreDWG/libredwg/master/test/test-data
+          curl -sSfL -o samples/example_2018.dwg $L/example_2018.dwg
+          curl -sSfL -o samples/example_2000.dxf $L/example_2000.dxf
+          curl -sSfL -o samples/Dynblocks.dwg $L/2018/Dynblocks.dwg
+          curl -sSfL -o samples/TS1.dwg $L/2000/TS1.dwg
+          curl -sSfL -o samples/AC20-FZK-Haus.ifc https://raw.githubusercontent.com/ThatOpen/engine_web-ifc/main/tests/ifcfiles/public/AC20-FZK-Haus.ifc
+          curl -sSfL -o samples/architectural-2024.rvt https://raw.githubusercontent.com/DrunkOnJava/rvt-rs/main/corpus/tier1/architectural-2024/architectural-2024.rvt
+          cp tests/fixtures/OWLCAD-room-sample.glb samples/
+          ls -la samples
+      - name: Run in Chrome (mobile)
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          sleep 3
+          node tests/e2e/smoke.mjs http://localhost:4173/ samples e2e-out
+          node tests/e2e/pro.mjs http://localhost:4173/ tests/fixtures e2e-out/pro
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-screens
+          path: e2e-out
+
+  device-test:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: OWLCAD-debug-apk
+          path: apk
+      - name: Sample drawings
+        run: |
+          mkdir -p samples
+          L=https://raw.githubusercontent.com/LibreDWG/libredwg/master/test/test-data
+          curl -sSfL -o samples/Dynblocks.dwg $L/2018/Dynblocks.dwg
+          curl -sSfL -o samples/example_2018.dwg $L/example_2018.dwg
+          curl -sSfL -o samples/AC20-FZK-Haus.ifc https://raw.githubusercontent.com/ThatOpen/engine_web-ifc/main/tests/ifcfiles/public/AC20-FZK-Haus.ifc
+          curl -sSfL -o samples/architectural-2024.rvt https://raw.githubusercontent.com/DrunkOnJava/rvt-rs/main/corpus/tier1/architectural-2024/architectural-2024.rvt
+          cp tests/fixtures/OWLCAD-pro-test.dxf samples/
+          cp tests/fixtures/linetypes-complex.dxf samples/
+          cp tests/fixtures/OWLCAD-room-sample.glb samples/
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run on an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          force-avd-creation: false
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: node tests/e2e/device.mjs apk/owlcad-debug.apk samples device-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-screens
+          path: device-out
+
+  collect:
+    # Puts the APK and the test screenshots on the "ci-output" branch (one commit, replaced each run)
+    needs: [apk, web-e2e, device-test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: collected
+      - name: Push to ci-output
+        run: |
+          cd collected
+          ls -R | head -100
+          git init -q -b ci-output
+          git config user.name "OWLCAD CI"
+          git config user.email "actions@users.noreply.github.com"
+          printf "Run ${{ github.run_number }} of ${GITHUB_SHA::7}\napk: ${{ needs.apk.result }}\nweb-e2e: ${{ needs.web-e2e.result }}\ndevice-test: ${{ needs.device-test.result }}\n" > STATUS.txt
+          git add -A
+          git commit -q -m "CI output for ${GITHUB_SHA::7} (run ${{ github.run_number }})"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-output

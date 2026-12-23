@@ -1,0 +1,77 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace "com.owlcad.app"
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.owlcad.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode Integer.parseInt(System.getenv("OWLCAD_VERSION_CODE") ?: "1")
+        versionName System.getenv("OWLCAD_VERSION_NAME") ?: "2.0.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+            noCompress 'wasm'
+        }
+    }
+    // Signing comes from the CI secrets (OWLCAD_KEYSTORE_FILE, OWLCAD_STORE_PASSWORD,
+    // OWLCAD_KEY_PASSWORD). Without them the build still works: debug uses the
+    // standard debug key and release comes out unsigned.
+    def ksPath = System.getenv("OWLCAD_KEYSTORE_FILE") ?: "../keystore/owlcad-release.jks"
+    def ksFile = file(ksPath)
+    def ksPass = System.getenv("OWLCAD_STORE_PASSWORD")
+    def keyPass = System.getenv("OWLCAD_KEY_PASSWORD") ?: ksPass
+    def canSign = ksFile.exists() && ksPass
+    signingConfigs {
+        owlcad {
+            if (canSign) {
+                storeFile ksFile
+                storePassword ksPass
+                keyAlias System.getenv("OWLCAD_KEY_ALIAS") ?: "owlcad"
+                keyPassword keyPass
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            if (canSign) signingConfig signingConfigs.owlcad
+        }
+        release {
+            if (canSign) signingConfig signingConfigs.owlcad
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

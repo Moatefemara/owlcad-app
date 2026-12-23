@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="168" viewBox="0 0 544 168">
+<defs>
+  <linearGradient id="owlHead" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2E3237"/><stop offset="1" stop-color="#1A1C1F"/>
+  </linearGradient>
+  <radialGradient id="owlBg" cx="0.5" cy="0.42" r="0.75">
+    <stop offset="0" stop-color="#1D1F22"/><stop offset="1" stop-color="#0B0C0D"/>
+  </radialGradient>
+  <pattern id="owlGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0 H0 V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+  </pattern>
+</defs>
+<g transform="translate(0 0) scale(0.3125)" stroke-linejoin="miter" stroke-linecap="square">
+<path d="M108 168 L112 104 L170 146 L198 166 Q256 148 314 166 L352 134 L394 92 L402 156 L398 236 Q402 362 256 428 Q110 362 114 236 Z" fill="url(#owlHead)" stroke="#4A4F55" stroke-width="4"/>
+<circle cx="194" cy="256" r="78" fill="#31353A"/><circle cx="318" cy="256" r="78" fill="#31353A"/>
+<circle cx="194" cy="254" r="60" fill="#0B0C0D" stroke="#C9CDD2" stroke-width="9"/>
+<circle cx="194" cy="254" r="40" fill="none" stroke="#4A4F55" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M146 254 H182 M206 254 H242 M194 206 V242 M194 266 V302" stroke="#8E959D" stroke-width="3.5" fill="none"/>
+<rect x="186" y="246" width="16" height="16" fill="#F2F3F4"/>
+<circle cx="318" cy="254" r="60" fill="#0B0C0D" stroke="#C9CDD2" stroke-width="9"/>
+<circle cx="318" cy="254" r="40" fill="none" stroke="#4A4F55" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M270 254 H306 M330 254 H366 M318 206 V242 M318 266 V302" stroke="#8E959D" stroke-width="3.5" fill="none"/>
+<rect x="310" y="246" width="16" height="16" fill="#F2F3F4"/>
+<path d="M138 194 L256 238 L374 194" fill="none" stroke="#C9CDD2" stroke-width="9"/>
+<path d="M238 266 L274 266 L256 322 Z" fill="#C9CDD2"/>
+<path d="M256 284 V310" stroke="#0B0C0D" stroke-width="3"/>
+<circle cx="256" cy="279" r="3.5" fill="#0B0C0D"/>
+<path d="M222 350 L256 362 L290 350" fill="none" stroke="#4A4F55" stroke-width="4"/>
+<path d="M230 372 L256 384 L282 372" fill="none" stroke="#4A4F55" stroke-width="4"/>
+<path d="M238 394 L256 406 L274 394" fill="none" stroke="#4A4F55" stroke-width="4"/>
+<path d="M136 438 V468 M376 438 V468 M126 458 H386" stroke="#8E959D" stroke-width="4" fill="none"/>
+<path d="M220 426 L212 452 M230 430 V454 M240 426 L248 452 M272 426 L264 452 M282 430 V454 M292 426 L300 452" stroke="#C9CDD2" stroke-width="5" fill="none"/>
+<path d="M128 466 L144 450 M368 466 L384 450" stroke="#C9CDD2" stroke-width="5" fill="none"/>
+</g><g transform="translate(184 48.0)"><g transform="translate(0.0 0) scale(1.0666666666666667)" fill="none" stroke="#F2F3F4" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"><ellipse cx="22" cy="30" rx="20" ry="26"/></g>
+<g transform="translate(61.86666666666667 0) scale(1.0666666666666667)" fill="none" stroke="#F2F3F4" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"><path d="M2 4 L12 56 L23 18 L34 56 L44 4"/></g>
+<g transform="translate(125.86666666666666 0) scale(1.0666666666666667)" fill="none" stroke="#F2F3F4" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"><path d="M4 4 V56 H38"/></g>
+<g transform="translate(183.46666666666667 0) scale(1.0666666666666667)" fill="none" stroke="#8E959D" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"><path d="M42 12 A22 26 0 1 0 42 48"/></g>
+<g transform="translate(241.06666666666666 0) scale(1.0666666666666667)" fill="none" stroke="#8E959D" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"><path d="M2 56 L23 4 L44 56 M10 40 H36"/></g>
+<g transform="translate(302.93333333333334 0) scale(1.0666666666666667)" fill="none" stroke="#8E959D" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"><path d="M4 4 H16 A24 26 0 0 1 16 56 H4 Z"/></g></g><text x="184" y="134.0" font-family="Inter, Roboto, sans-serif" font-size="15" letter-spacing="4.2" fill="#8E959D">CAD · BIM · REVIT VIEWER</text>
+</svg>

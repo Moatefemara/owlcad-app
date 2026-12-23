@@ -1,0 +1,23 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+/out/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/capacitor-cordova-android-plugins/
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+.task-notes/
+
+# private models and local checks, never committed
+*.rvt
+.local-check/
+
+# signing key lives in the CI secrets, never in the repo
+*.jks
+*.keystore
+android/keystore/
