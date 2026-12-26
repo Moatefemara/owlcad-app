@@ -22,7 +22,9 @@ const lc = spawn('adb', ['logcat', '-v', 'time'], { stdio: ['ignore', openSync(j
 process.on('exit', () => { try { lc.kill(); } catch {} });
 sh(`adb install -r ${apk}`);
 sh('adb shell am start -W -n com.owlcad.app/.MainActivity');
-await sleep(9000);
+await sleep(2200);
+cap('00-launch');
+await sleep(6800);
 cap('01-home');
 
 const pid = sh('adb shell pidof com.owlcad.app').trim();
@@ -127,6 +129,60 @@ async function editFlow(tag, f) {
   await evaluate("window.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape'})); 1");
   await sleep(500);
   await command('ESC');
+  try { await gripFlow(tag, f, bx, by, bw, bh); } catch (e) { log.push(`grips: ${e.message}`); }
+}
+
+// real touches through the WebView (pointerType touch), for the grips and the loupe
+const touch = (type, x, y) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
+const grips = () => evaluate("(() => { const v = window.__owl2d; const r = document.querySelector('.cv-overlay').getBoundingClientRect(); return (v?.entGrips ?? []).map((g) => { const [x, y] = v.cam.toScreen(g.p.x, g.p.y); return { kind: g.kind, x: x + r.left, y: y + r.top }; }); })()");
+async function gripFlow(tag, f, bx, by, bw, bh) {
+  const x0 = bx + 30, y0 = by + 300;
+  await command('PL');
+  await tap(x0, y0); await tap(x0 + 100, y0); await tap(x0 + 100, y0 + 80);
+  await evaluate("document.querySelector('.draw-bar [data-act=done]')?.click(); 1");
+  await sleep(1500); await idle();
+  await command('ESC');
+  await tap(x0 + 50, y0);
+  await waitFor('.vtx-panel', 15000);
+  await sleep(600);
+  cap(`${tag}k-${f}-grips`);
+  await evaluate("document.querySelector('.dock-title')?.click(); 1");
+  await sleep(500);
+  let g = await grips();
+  const v = g.filter((q) => q.kind === 'vertex').sort((a, b) => Math.hypot(a.x - (x0 + 100), a.y - y0) - Math.hypot(b.x - (x0 + 100), b.y - y0))[0];
+  await touch('touchStart', v.x, v.y);
+  for (let k = 1; k <= 8; k++) { await touch('touchMove', v.x + k * 5, v.y - k * 4); await sleep(40); }
+  await sleep(400);
+  cap(`${tag}l-${f}-grip-drag`);
+  await touch('touchEnd');
+  await sleep(1500); await idle();
+  g = await grips();
+  const w = g.filter((q) => q.kind === 'vertex').sort((a, b) => Math.hypot(a.x - (x0 + 100), a.y - (y0 + 80)) - Math.hypot(b.x - (x0 + 100), b.y - (y0 + 80)))[0];
+  await tap(w.x, w.y);
+  await sleep(600);
+  await evaluate(`(() => { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; for (const [k, val] of [['grip-len', '3000'], ['grip-ang', '270']]) { const i = document.querySelector('[data-act=' + k + ']'); if (i) { set.call(i, val); i.dispatchEvent(new Event('input', { bubbles: true })); } } return 1; })()`);
+  await sleep(300);
+  cap(`${tag}m-${f}-hot-grip`);
+  log.push(`grips: ${g.length}, hot bar ${await evaluate("!!document.querySelector('[data-act=grip-bar]')")}`);
+  await evaluate("document.querySelector('[data-act=grip-apply]')?.click(); 1");
+  await sleep(1200); await idle();
+  await command('ESC');
+  // the loupe while drawing a line with a finger
+  await command('L');
+  const lx = bx + bw / 2, ly = by + bh / 2 - 40;
+  await touch('touchStart', lx, ly);
+  for (let k = 1; k <= 6; k++) { await touch('touchMove', lx + k * 6, ly - k * 3); await sleep(40); }
+  await sleep(400);
+  cap(`${tag}n-${f}-loupe`);
+  await touch('touchEnd');
+  await command('ESC');
+  await sleep(500);
+  // take-off of the whole drawing
+  await command('QTO');
+  await sleep(2500);
+  cap(`${tag}o-${f}-takeoff`);
+  await evaluate("window.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape'})); 1");
+  await sleep(500);
 }
 
 let n = 2;
@@ -198,6 +254,13 @@ for (const f of files) {
       cap(`${tag}b-${f}-categories`);
       await evaluate("window.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape'})); 1");
       await sleep(600);
+      if (await evaluate("!!document.querySelector('.toolbar [data-act=schedules]')")) {
+        await evaluate("document.querySelector('.toolbar [data-act=schedules]').click(); 1");
+        await sleep(1800);
+        cap(`${tag}b2-${f}-schedule`);
+        await evaluate("window.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape'})); 1");
+        await sleep(600);
+      }
       for (const m of ['realistic', 'edges']) {
         await evaluate("document.querySelectorAll('.toolbar .tool-btn')[1].click(); 1");
         await sleep(800);

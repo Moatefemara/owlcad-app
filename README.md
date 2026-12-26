@@ -82,9 +82,9 @@ npx cap sync android
 cd android && ./gradlew assembleDebug
 ```
 
-Without the signing secrets the debug build uses the standard Android debug key, so it installs beside the official app, not over it.
+The build produces a debug APK signed with the standard Android debug key (it installs beside the official app, not over it) and an unsigned release APK.
 
-Every push to `main` runs GitHub Actions: unit tests, a signed APK, a mobile Chrome test, an Android 14 emulator test, and a Release. Signing uses three repository secrets: `OWLCAD_KEYSTORE_B64`, `OWLCAD_STORE_PASSWORD` and `OWLCAD_KEY_PASSWORD`.
+Every push to `main` runs GitHub Actions: unit tests, both APKs, a mobile Chrome test and an Android 14 emulator test. The signing key is never stored in this repository: official APKs on the Releases page are signed with the OWLCAD key outside GitHub, so each version installs over the one before.
 
 ## بالعربي
 OWLCAD عارض ومحرر كاد وريفيت للموبايل. بيفتح DWG وDXF وDGN وRVT وIFC وGLB، وفيه أوامر زي الأوتوكاد، وأبعاد حقيقية، وحصر كميات، وماركب، والواجهة عربي وإنجليزي. نزّل آخر نسخة من [Releases](https://github.com/Moatefemara/owlcad-app/releases/latest).

@@ -51,35 +51,16 @@ jobs:
           java-version: 21
           cache: gradle
 
-      - name: Signing key from the repository secrets
-        env:
-          KS_B64: ${{ secrets.OWLCAD_KEYSTORE_B64 }}
-        run: |
-          if [ -z "$KS_B64" ]; then
-            echo "::error::OWLCAD_KEYSTORE_B64 secret is missing; the APK would not install over the current app"
-            exit 1
-          fi
-          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/owlcad-release.jks"
-          echo "OWLCAD_KEYSTORE_FILE=$RUNNER_TEMP/owlcad-release.jks" >> $GITHUB_ENV
-
-      - name: Build signed APK
+      # The release APK comes out unsigned: the signing key is never in this public repository.
+      # Official releases are signed with the OWLCAD key outside GitHub and uploaded to Releases.
+      - name: Build APK
         working-directory: android
-        env:
-          OWLCAD_STORE_PASSWORD: ${{ secrets.OWLCAD_STORE_PASSWORD }}
-          OWLCAD_KEY_PASSWORD: ${{ secrets.OWLCAD_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease assembleDebug
           mkdir -p ../out ../out-debug
-          cp app/build/outputs/apk/release/app-release.apk "../out/OWLCAD-${OWLCAD_VERSION_NAME}-build${BUILD}.apk"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "../out/OWLCAD-${OWLCAD_VERSION_NAME}-build${BUILD}-unsigned.apk"
           cp app/build/outputs/apk/debug/app-debug.apk ../out-debug/owlcad-debug.apk
-          rm -f "$OWLCAD_KEYSTORE_FILE"
-
-      - name: Check the APK carries the OWLCAD key (updates install over the current app)
-        run: |
-          SIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | sort -V | tail -1)
-          "$SIGNER" verify --print-certs out/*.apk | tee /tmp/certs.txt
-          grep -qi "SHA-256 digest: 75ab75b10a1a50ebb1cae6a1fddfc9f4df913a775b62996d90b58aabefe95211" /tmp/certs.txt
 
       - uses: actions/upload-artifact@v4
         with:
@@ -91,17 +72,6 @@ jobs:
         with:
           name: OWLCAD-debug-apk
           path: out-debug/*.apk
-
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          NOTES=docs/release-notes/${OWLCAD_VERSION_NAME}.md
-          [ -f "$NOTES" ] || { printf "APK built from %s. Download the APK and open it on your phone.\n" "${GITHUB_SHA::7}" > /tmp/notes.md; NOTES=/tmp/notes.md; }
-          gh release create "$TAG" out/*.apk \
-            --title "OWLCAD ${OWLCAD_VERSION_NAME} (build ${BUILD})" \
-            --notes-file "$NOTES" \
-            --latest
 
   web-e2e:
     runs-on: ubuntu-latest
