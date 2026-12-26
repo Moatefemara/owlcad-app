@@ -8,12 +8,12 @@
 
 <p align="center">
   <a href="https://github.com/Moatefemara/owlcad-app/releases/latest"><b>⬇ Download the latest APK</b></a>
+  · <a href="https://github.com/Moatefemara/owlcad-app/raw/downloads/OWLCAD-2.7.0.apk">direct link (2.7.0)</a>
 </p>
 
 <p align="center">
-  <img src="docs/screens/launch.jpg" width="200" alt="Launch screen">
   <img src="docs/screens/home.jpg" width="200" alt="Home screen">
-  <img src="docs/screens/cad-grips.jpg" width="200" alt="Grip editing">
+  <img src="docs/screens/cad-view.jpg" width="200" alt="A DXF drawing">
   <img src="docs/screens/bim-realistic.jpg" width="200" alt="IFC model in realistic 3D">
 </p>
 
@@ -43,24 +43,22 @@
 - Markup with colour and width that you can edit, move and export to DXF.
 
 <p align="center">
-  <img src="docs/screens/cad-dimensions.jpg" width="180" alt="Dimensions">
-  <img src="docs/screens/cad-loupe.jpg" width="180" alt="Loupe while drawing">
-  <img src="docs/screens/cad-hatch.jpg" width="180" alt="Hatch editing">
-  <img src="docs/screens/cad-takeoff.jpg" width="180" alt="Take-off">
+  <img src="docs/screens/cad-dimensions.jpg" width="180" alt="Editing a dimension">
+  <img src="docs/screens/cad-draw.jpg" width="180" alt="Drawing with the loupe and place buttons">
+  <img src="docs/screens/cad-display.jpg" width="180" alt="Display options">
+  <img src="docs/screens/cad-linetypes.jpg" width="180" alt="Complex linetypes">
 </p>
 <p align="center">
   <img src="docs/screens/cad-plot.jpg" width="180" alt="Plot to PDF">
-  <img src="docs/screens/markup.jpg" width="180" alt="Markup">
-  <img src="docs/screens/bim-schedule.jpg" width="180" alt="Schedule">
-  <img src="docs/screens/bim-properties.jpg" width="180" alt="Element properties">
+  <img src="docs/screens/cad-layout.jpg" width="180" alt="A3 layout">
+  <img src="docs/screens/bim-browser.jpg" width="180" alt="Model browser by category">
 </p>
 <p align="center">
   <img src="docs/screens/bim-walk-pick.jpg" width="180" alt="Choosing where the walk starts">
-  <img src="docs/screens/bim-walk.jpg" width="180" alt="Walking with the mini-map">
-  <img src="docs/screens/cad-lineweights.jpg" width="180" alt="Lineweights and linetypes">
+  <img src="docs/screens/bim-walk.jpg" width="180" alt="Walking through the model">
 </p>
 
-Screenshots come from the public sample files used by the automated tests.
+Screenshots are from the app running on an Android 14 emulator, with the public sample files used by the automated tests.
 
 ## Install
 Download `OWLCAD-<version>.apk` from [Releases](https://github.com/Moatefemara/owlcad-app/releases/latest) and open it on your phone. Every release is signed with the same key, so a new version installs over the old one and keeps your settings.

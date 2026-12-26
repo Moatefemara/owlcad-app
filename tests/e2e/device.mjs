@@ -284,10 +284,13 @@ for (const f of files) {
         await sleep(1500);
         cap(`${tag}e-${f}-opened`);
         await evaluate("document.querySelector('.toolbar [data-act=walk]').click(); 1");
-        await sleep(1200);
+        // the emulator draws slowly: wait for the plan to be up before tapping
+        await waitFor('[data-act=walk-here]', 20000).catch(() => {});
+        await sleep(2500);
         cap(`${tag}e2-${f}-walk-pick`);
         await evaluate("document.querySelector('[data-act=walk-here]')?.click(); 1");
-        await sleep(1500);
+        await waitFor('.joystick', 20000).catch(() => {});
+        await sleep(2500);
         cap(`${tag}f-${f}-walk`);
         await evaluate("document.querySelector('[data-act=exit-walk]')?.click(); 1");
       }

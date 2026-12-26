@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # runs once when the repository goes public (private Actions minutes are not available)
+  public:
 
 permissions:
   contents: write

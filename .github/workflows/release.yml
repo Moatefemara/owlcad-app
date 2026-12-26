@@ -1,0 +1,44 @@
+name: Publish signed release
+
+# The signed APK lives on the "downloads" branch (it is signed outside GitHub; the key is
+# never in this repository). This publishes it as a Release, with the notes from
+# docs/release-notes/<version>.md, when the repository goes public, when the downloads
+# branch changes, or by hand.
+on:
+  public:
+  workflow_dispatch:
+  push:
+    branches: [downloads]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: src
+      - uses: actions/checkout@v4
+        with:
+          ref: downloads
+          path: dl
+      - name: Check the APK carries the OWLCAD key
+        run: |
+          V=$(node -p "require('./src/package.json').version")
+          echo "V=$V" >> $GITHUB_ENV
+          SIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | sort -V | tail -1)
+          "$SIGNER" verify --print-certs "dl/OWLCAD-$V.apk" | tee /tmp/certs.txt
+          grep -qi "SHA-256 digest: 75ab75b10a1a50ebb1cae6a1fddfc9f4df913a775b62996d90b58aabefe95211" /tmp/certs.txt
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd src
+          if gh release view "v$V" >/dev/null 2>&1; then
+            gh release upload "v$V" "../dl/OWLCAD-$V.apk" --clobber
+          else
+            gh release create "v$V" "../dl/OWLCAD-$V.apk" --target main --title "OWLCAD $V" --notes-file "docs/release-notes/$V.md" --latest
+          fi
