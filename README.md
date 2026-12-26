@@ -13,7 +13,7 @@
 
 <p align="center">
   <img src="docs/screens/home.jpg" width="200" alt="Home screen">
-  <img src="docs/screens/cad-view.jpg" width="200" alt="A DXF drawing">
+  <img src="docs/screens/cad-grips.jpg" width="200" alt="Dragging a vertex with the loupe">
   <img src="docs/screens/bim-realistic.jpg" width="200" alt="IFC model in realistic 3D">
 </p>
 
@@ -42,6 +42,12 @@
 - Total lengths, areas, perimeters and block counts by layer, tap-an-area with add and subtract, CSV export.
 - Markup with colour and width that you can edit, move and export to DXF.
 
+<p align="center">
+  <img src="docs/screens/cad-hot-grip.jpg" width="180" alt="Typed length and angle on a hot grip">
+  <img src="docs/screens/cad-loupe.jpg" width="180" alt="Loupe while drawing a line">
+  <img src="docs/screens/cad-takeoff.jpg" width="180" alt="Take-off">
+  <img src="docs/screens/bim-schedule.jpg" width="180" alt="Schedule">
+</p>
 <p align="center">
   <img src="docs/screens/cad-dimensions.jpg" width="180" alt="Editing a dimension">
   <img src="docs/screens/cad-draw.jpg" width="180" alt="Drawing with the loupe and place buttons">
