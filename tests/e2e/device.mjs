@@ -321,6 +321,27 @@ for (const f of files) {
     cap(`${tag}-${f}-fail`);
   }
 }
+// compare two revisions of the test sheet: a clean copy, then revision B through the compare button
+try {
+  await evaluate("document.querySelector('.topbar .icon-btn')?.click(); 1");
+  await sleep(1200);
+  const put = async (sel, name, file) => {
+    const b64 = readFileSync(file).toString('base64');
+    await evaluate(`(() => { const bin = atob(${JSON.stringify(b64)}); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const input = document.querySelector(${JSON.stringify(sel)}); const dt = new DataTransfer(); dt.items.add(new File([u8], ${JSON.stringify(name)})); input.files = dt.files; input.dispatchEvent(new Event('change', { bubbles: true })); return 1; })()`);
+  };
+  await put('input[type=file]', 'OWLCAD test sheet rev A.dxf', 'tests/fixtures/OWLCAD-pro-test.dxf');
+  await waitFor('.viewer .topbar', 120000);
+  await sleep(3500);
+  await put('input[data-kind=compare]', 'OWLCAD test sheet rev B.dxf', 'tests/fixtures/OWLCAD-pro-test-rev2.dxf');
+  await waitFor('[data-act=compare-chip]', 60000);
+  await sleep(3000);
+  log.push(`compare: ${await evaluate("document.querySelector('[data-act=compare-chip]')?.innerText.replace(/\\s+/g, ' ')")}`);
+  cap('91-compare');
+  await evaluate("document.querySelector('[data-act=compare-zoom]')?.click(); 1");
+  await sleep(3000);
+  cap('92-compare-zoom');
+} catch (e) { log.push(`compare: ${e.message}`); }
 await evaluate("document.querySelector('.topbar .icon-btn')?.click(); 1").catch(() => {});
 await sleep(1500);
 cap('90-home-recent');
