@@ -12,7 +12,7 @@
  * - catmullRomThroughPoints(): smooth interpolation for splines that only carry
  *   fit points, which by definition lie on the curve.
  *
- * © 2026 Eng. Mohamed Atef Emara. All Rights Reserved.
+ * © 2026 OWLEMAR · Mohamed Atef Emara. All Rights Reserved.
  */
 
 export interface Pt2 {

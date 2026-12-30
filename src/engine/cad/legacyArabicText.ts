@@ -19,7 +19,7 @@
  * font, or when the string carries the unmistakable "ال" key pair ("hg") that
  * English text practically never produces.
  *
- * © 2026 Eng. Mohamed Atef Emara. All Rights Reserved.
+ * © 2026 OWLEMAR · Mohamed Atef Emara. All Rights Reserved.
  */
 
 const ARABIC_RANGE = /[\u0600-\u06FF]/;

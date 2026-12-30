@@ -22,8 +22,10 @@ const lc = spawn('adb', ['logcat', '-v', 'time'], { stdio: ['ignore', openSync(j
 process.on('exit', () => { try { lc.kill(); } catch {} });
 sh(`adb install -r ${apk}`);
 sh('adb shell am start -W -n com.owlcad.app/.MainActivity');
-await sleep(2200);
+await sleep(1300);
 cap('00-launch');
+await sleep(900);
+cap('00b-launch');
 await sleep(6800);
 cap('01-home');
 
@@ -59,6 +61,17 @@ const evaluate = async (expression) => {
 await cdp('Runtime.enable');
 log.push(`ua ${await evaluate('navigator.userAgent')}`);
 log.push(`webgl2 ${await evaluate("!!document.createElement('canvas').getContext('webgl2')")}`);
+// the new identity on the home screen: What's new and About
+await evaluate("document.querySelector('[data-act=news]')?.click(); 1");
+await sleep(1500);
+cap('01b-whats-new');
+await evaluate("document.querySelector('[data-act=news-ok]')?.click(); 1");
+await sleep(900);
+await evaluate("(() => { const b = [...document.querySelectorAll('.head-actions .icon-btn')].pop(); b?.click(); return 1; })()");
+await sleep(1500);
+cap('01c-about');
+await evaluate("window.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape'})); document.querySelector('.sheet .sheet-close, .sheet [data-act=close]')?.click(); 1");
+await sleep(900);
 
 async function waitFor(sel, ms) {
   const t0 = Date.now();

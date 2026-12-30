@@ -1,7 +1,7 @@
 {
   "name": "owlcad",
   "private": true,
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "OWLCAD - mobile CAD/BIM viewer (DWG, DXF, DGN, RVT, IFC)",
   "type": "module",
   "scripts": {

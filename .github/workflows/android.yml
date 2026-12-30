@@ -55,6 +55,10 @@ jobs:
 
       # The release APK comes out unsigned: the signing key is never in this public repository.
       # Official releases are signed with the OWLCAD key outside GitHub and uploaded to Releases.
+      # debug builds share one CI debug key (not a secret), so the update test can install over the previous version
+      - name: Shared debug key
+        run: mkdir -p ~/.android && cp .github/ci-debug.keystore ~/.android/debug.keystore
+
       - name: Build APK
         working-directory: android
         run: |
@@ -74,6 +78,47 @@ jobs:
         with:
           name: OWLCAD-debug-apk
           path: out-debug/*.apk
+
+  previous-apk:
+    # the previous version (2.7.0, build 31) as a debug APK with the same CI debug key, for the update test
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: a1d6c4769becf6ea59497ebfb37d74476a1cde32
+          path: prev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Build the previous web app
+        working-directory: prev
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Build the previous APK
+        working-directory: prev/android
+        env:
+          OWLCAD_VERSION_NAME: 2.7.0
+          OWLCAD_VERSION_CODE: 31
+        run: |
+          mkdir -p ~/.android && cp ../../.github/ci-debug.keystore ~/.android/debug.keystore
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          mkdir -p ../../out-prev
+          cp app/build/outputs/apk/debug/app-debug.apk ../../out-prev/owlcad-prev-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OWLCAD-previous-debug-apk
+          path: out-prev/*.apk
 
   web-e2e:
     runs-on: ubuntu-latest
@@ -111,7 +156,7 @@ jobs:
           path: e2e-out
 
   device-test:
-    needs: apk
+    needs: [apk, previous-apk]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -123,6 +168,10 @@ jobs:
         with:
           name: OWLCAD-debug-apk
           path: apk
+      - uses: actions/download-artifact@v4
+        with:
+          name: OWLCAD-previous-debug-apk
+          path: apk-prev
       - name: Sample drawings
         run: |
           mkdir -p samples
@@ -149,7 +198,9 @@ jobs:
           ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: node tests/e2e/device.mjs apk/owlcad-debug.apk samples device-out
+          script: |
+            node tests/e2e/update.mjs apk-prev/owlcad-prev-debug.apk apk/owlcad-debug.apk tests/fixtures/OWLCAD-pro-test.dxf device-out/update || echo "update test failed, see device-out/update/update.json"
+            node tests/e2e/device.mjs apk/owlcad-debug.apk samples device-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -477,9 +477,9 @@ export function BimView({ model, fileKey, lang, t, light, settings, set, onBack,
               {planning.levels.map((y, i) => <button class={`chip ${planning.i === i ? 'on' : ''}`} data-act="plan-level" onClick={() => { setPlanning({ ...planning, i }); v.current?.startPlan(y, planning.cut); }}>{t('levelN')} {i + 1} <small dir="ltr">{(y - planning.levels[0] >= 0 ? '+' : '') + (y - planning.levels[0]).toFixed(2)}</small></button>)}
             </div>
           )}
-          <div class="row gap wrap">
-            <span class="muted small">{t('cutAt')}</span>
-            {[0.9, 1.2, 1.5, 2.1].map((c) => <button class={`chip ${planning.cut === c ? 'on' : ''}`} data-act="plan-cut" onClick={() => { setPlanning({ ...planning, cut: c }); v.current?.setPlanCut(c); }}><span dir="ltr">{c.toFixed(1)} m</span></button>)}
+          <div class="row gap plan-cuts">
+            <span class="muted small">{t('cutAt')} <span dir="ltr">(m)</span></span>
+            {[0.9, 1.2, 1.5, 2.1].map((c) => <button class={`chip ${planning.cut === c ? 'on' : ''}`} data-act="plan-cut" onClick={() => { setPlanning({ ...planning, cut: c }); v.current?.setPlanCut(c); }}><span dir="ltr">{c.toFixed(1)}</span></button>)}
           </div>
           <div class="hint-actions">
             <button class={`chip ${measuring ? 'on' : ''}`} data-act="plan-measure" onClick={() => setMeasuring(!measuring)}><Icon name="ruler" size={16} />{t('measure')}</button>

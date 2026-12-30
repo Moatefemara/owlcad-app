@@ -1386,6 +1386,7 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
             <span>{layout ? layout.name : t('model')}</span><Icon name="down" size={14} />
           </button>
         )}
+        <button class={`icon-btn ${compareStat ? 'on' : ''}`} data-act="compare-top" onClick={() => compareIn.current?.click()} aria-label={t('compare')}><Icon name="compare" /></button>
         <button class={`icon-btn ${panel === 'zoom' ? 'on' : ''}`} data-act="zoom" onClick={(e) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); document.documentElement.style.setProperty('--zx', `${r.left + r.width / 2}px`); document.documentElement.style.setProperty('--zy', `${r.bottom + 8}px`); setPanel(panel === 'zoom' ? null : 'zoom'); }} aria-label={t('zoomMenu')}><Icon name="zoom" /></button>
         <button class={`icon-btn ${panel === 'cmd' ? 'on' : ''}`} data-act="cmd" onClick={() => setPanel(panel === 'cmd' ? null : 'cmd')} aria-label={t('command')}><Icon name="terminal" /></button>
         <button class="icon-btn" data-act="layers" onClick={() => setPanel('layers')} aria-label={t('layers')}><Icon name="layers" /></button>

@@ -1,4 +1,5 @@
-import { SLOGAN_EN, COPYRIGHT } from '../brand/Splash';
+import { SLOGAN_EN, COPYRIGHT, AUTHOR } from '../brand/Splash';
+import { OwlcadOwl, OwlcadWordmark } from '../brand/OwlcadLogo';
 declare const __APP_VERSION__: string;
 import { useRef } from 'preact/hooks';
 import { Icon } from './Icon';
@@ -222,10 +223,11 @@ export function SettingsPage({ s, set, replace, t, onClose, toast }: Props) {
           <input ref={fileIn} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = (e.target as HTMLInputElement).files?.[0]; (e.target as HTMLInputElement).value = ''; importSettings(f); }} />
         </Section>
         <div class="about-card">
-          <b>OWLCAD</b>
+          <OwlcadOwl size={88} />
+          <OwlcadWordmark height={22} isDark={s.uiTheme !== 'light'} />
           <p dir="ltr">{SLOGAN_EN}</p>
           <p class="credit">{t('credit')}</p>
-          <small dir="ltr">{COPYRIGHT} · v{__APP_VERSION__}</small>
+          <small dir="ltr">{COPYRIGHT} · {AUTHOR} · v{__APP_VERSION__}</small>
         </div>
       </div>
     </div>

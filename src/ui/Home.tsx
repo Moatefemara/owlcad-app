@@ -63,7 +63,7 @@ export function Home({ lang, setLang, t, onFile, onRecent, version, onSettings, 
         </button>
         <button class="news-card" data-act="news" onClick={onNews}>
           <span class="news-dot" />
-          <div><b>{lang === 'ar' ? `الجديد في ${version}` : `What's new in ${version}`}</b><small>{lang === 'ar' ? 'ريفيت واقعي، فتح الأبواب، تجوّل، حصر، ماركب، تحريك أنعم' : 'Realistic Revit, doors that open, walk, take-off, markup, smoother moving'}</small></div>
+          <div><b>{lang === 'ar' ? `الجديد في ${version}` : `What's new in ${version}`}</b><small>{lang === 'ar' ? 'شكل جديد، مسقط الدور، مقارنة نسختين، تصدير Excel' : 'New look, level plan, compare revisions, Excel export'}</small></div>
           <Icon name="back" size={18} />
         </button>
         <p class="drop-hint">{t('dropHint')}</p>
