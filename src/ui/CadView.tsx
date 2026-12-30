@@ -1418,7 +1418,7 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
           <span class="cmp-legend"><i class="add" />{t('compareNew')} <b dir="ltr">{compareStat?.added ?? 0}</b></span>
           <span class="cmp-legend"><i class="rem" />{t('compareGone')} <b dir="ltr">{compareStat?.removed ?? 0}</b></span>
           <span class="cmp-name" dir="auto">{compareName}</span>
-          {compareStat?.box && <button class="icon-btn sm" data-act="compare-zoom" onClick={() => { const b = compareStat.box!; const pad = Math.max(b[2] - b[0], b[3] - b[1]) * 0.08 + 1e-3; viewer.current?.zoomToBox(b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad); }} aria-label={t('compareZoom')}><Icon name="zoom" size={16} /></button>}
+          {compareStat?.box && <button class="icon-btn sm" data-act="compare-zoom" onClick={() => { const b = compareStat.box!; const e = scene.extents; const full = Math.hypot(e.maxX - e.minX, e.maxY - e.minY) || 1; const pad = Math.max(Math.max(b[2] - b[0], b[3] - b[1]) * 0.15, full * 0.06); viewer.current?.zoomToBox(b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad); }} aria-label={t('compareZoom')}><Icon name="zoom" size={16} /></button>}
           <button class="icon-btn sm" onClick={endCompare} aria-label={t('close')}><Icon name="close" size={16} /></button>
         </div>
       )}

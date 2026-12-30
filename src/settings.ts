@@ -250,7 +250,8 @@ function pickBools(o: any) {
 /** Reads settings, migrating the 2.0 "viewer" record once. */
 export function loadSettings(): AppSettings {
   const v3 = loadSetting<any>('settings', null);
-  if (v3) return sanitize(v3);
+  // settings from an older version are saved back once, already moved to this version
+  if (v3) { const s = sanitize(v3); if (v3.v !== s.v) storeSettings(s); return s; }
   const old = loadSetting<any>('viewer', null);
   const lang = loadSetting<any>('lang', 'ar');
   const s = sanitize({ lang });

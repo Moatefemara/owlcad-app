@@ -23,11 +23,9 @@ process.on('exit', () => { try { lc.kill(); } catch {} });
 try { sh('adb uninstall com.owlcad.app'); } catch {}
 sh(`adb install -r ${apk}`);
 sh('adb shell am start -W -n com.owlcad.app/.MainActivity');
-await sleep(1300);
-cap('00-launch');
-await sleep(900);
-cap('00b-launch');
-await sleep(6800);
+// the launch screen, frame by frame (the emulator draws slowly, so the moment it shows varies)
+for (let k = 0; k < 12; k++) { cap(`00-launch-${String(k).padStart(2, '0')}`); await sleep(350); }
+await sleep(3000);
 cap('01-home');
 
 const pid = sh('adb shell pidof com.owlcad.app').trim();

@@ -757,7 +757,8 @@ export class Viewer3D {
     this.buildPlanLines(cut - 0.003);
     const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3());
     this.camera.fov = 12; this.camera.updateProjectionMatrix();
-    const span = Math.max(s.x, s.z / Math.max(0.3, this.camera.aspect)) * 1.08;
+    // the screen's height shows z and its width shows x; leave room for the plan bar at the bottom
+    const span = Math.max(s.z, s.x / Math.max(0.3, this.camera.aspect)) * 1.3;
     const dist = span / (2 * Math.tan(THREE.MathUtils.degToRad(6)));
     this.camera.up.set(0, 1, 0);
     this.animateTo(new THREE.Vector3(c.x, cut + dist, c.z + dist * 0.0001), new THREE.Vector3(c.x, level, c.z), 380);
