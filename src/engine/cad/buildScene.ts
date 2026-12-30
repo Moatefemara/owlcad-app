@@ -230,9 +230,12 @@ export function buildCadSceneAux(doc: any, name: string, opts: BuildOptions): { 
     let hh = Math.hypot(ux, uy);
     if (!(hh > 0) || !Number.isFinite(wx) || !Number.isFinite(wy)) return;
     if (det < 0) {
-      // mirrored block: keep the text readable, flip the horizontal alignment
-      angle = Math.atan2(-dy, -dx) + Math.PI;
-      if (ha === 0) ha = 2; else if (ha === 2) ha = 0;
+      // mirrored block: AutoCAD shows mirrored letters; draw them readable on the same footprint,
+      // either running the other way (mirror left-right) or upright the same way (mirror
+      // upside-down), whichever stands more upright
+      const runBack = Math.atan2(-dy, -dx), sameWay = Math.atan2(dy, dx);
+      if (Math.cos(runBack) >= Math.cos(sameWay)) { angle = runBack; if (ha === 0) ha = 2; else if (ha === 2) ha = 0; }
+      else angle = sameWay;
     }
     const li = layerIdx.get(layer) ?? addLayer(layer);
     const c = colorOf(e, ctx, layer);
@@ -265,7 +268,9 @@ export function buildCadSceneAux(doc: any, name: string, opts: BuildOptions): { 
           ha = 1; va = 0;
         }
         let pos = p;
-        if (k.normal && k.normal.z < 0) { pos = { x: -p.x, y: p.y }; r = Math.PI - r; }
+        // a mirrored plane: the reader already gives the point in world coordinates; the text runs
+        // the other way with mirrored letters, drawn readable on the same footprint
+        if (k.normal && k.normal.z < 0) { r = -r; if (ha === 0) ha = 2; else if (ha === 2) ha = 0; }
         // "backwards" text grows to the left of its insertion point
         let gen = num(props(e, 'generation')) ?? num(props(e, 'text_generation_flags'));
         if (gen === undefined) gen = styleInfo.get(style.toUpperCase())?.gen ?? 0;
@@ -277,10 +282,11 @@ export function buildCadSceneAux(doc: any, name: string, opts: BuildOptions): { 
         break;
       }
       case 'm_text': {
-        const [ha, va] = ATTACH[k.attachment] ?? [0, 3];
+        let [ha, va] = ATTACH[k.attachment] ?? [0, 3];
         const lines = mtextToLines(k.value ?? k.plain ?? '');
-        let p = k.position, r = k.rotation || 0;
-        if (k.normal && k.normal.z < 0) { p = { x: -p.x, y: p.y }; r = Math.PI - r; }
+        const p = k.position;
+        let r = k.rotation || 0;
+        if (k.normal && k.normal.z < 0) { r = -r; if (ha === 0) ha = 2; else if (ha === 2) ha = 0; }
         addText(ctx, e, layer, p.x, p.y, k.height || 0, r, lines, ha, va, 1, k.width || 0, k.style ?? '', true, k.line_spacing);
         break;
       }
@@ -298,8 +304,9 @@ export function buildCadSceneAux(doc: any, name: string, opts: BuildOptions): { 
         }
         if (xrefBlocks.has(k.block)) {
           const base0 = b?.base_point ?? { x: 0, y: 0 };
-          let m0: M = mul(tr(pos.x, pos.y), mul(rot(k.rotation || 0), mul(sc(s.x || 1, s.y || 1), tr(-base0.x, -base0.y))));
-          if (k.normal && k.normal.z < 0) m0 = mul(MIRROR_X, m0);
+          // the insertion point is already in world coordinates; a mirrored plane mirrors the block about it
+          const fl0: M = k.normal && k.normal.z < 0 ? MIRROR_X : I;
+          const m0: M = mul(tr(pos.x, pos.y), mul(fl0, mul(rot(k.rotation || 0), mul(sc(s.x || 1, s.y || 1), tr(-base0.x, -base0.y)))));
           if (xrefs.length < 200) xrefs.push({ name: k.block, path: xrefBlocks.get(k.block) ?? null, m: mul(ctx.m, m0), layer: layer });
         }
         if (!b || ctx.depth > 16) return;
@@ -308,8 +315,8 @@ export function buildCadSceneAux(doc: any, name: string, opts: BuildOptions): { 
         const rows = Math.max(1, Math.min(k.rows ?? 1, 200));
         const childColor = colorOf(e, ctx, layer);
         for (let ci = 0; ci < cols; ci++) for (let ri = 0; ri < rows; ri++) {
-          let local: M = mul(tr(pos.x, pos.y), mul(rot(k.rotation || 0), mul(tr(ci * (k.column_spacing || 0), ri * (k.row_spacing || 0)), mul(sc(s.x || 1, s.y || 1), tr(-base.x, -base.y)))));
-          if (k.normal && k.normal.z < 0) local = mul(MIRROR_X, local);
+          const fl: M = k.normal && k.normal.z < 0 ? MIRROR_X : I;
+          const local: M = mul(tr(pos.x, pos.y), mul(fl, mul(rot(k.rotation || 0), mul(tr(ci * (k.column_spacing || 0), ri * (k.row_spacing || 0)), mul(sc(s.x || 1, s.y || 1), tr(-base.x, -base.y))))));
           const child: Ctx = { m: mul(ctx.m, local), layer, blockColor: childColor, depth: ctx.depth + 1 };
           for (const ce of b.entities ?? []) walk(ce, child);
         }
@@ -379,7 +386,8 @@ export function buildCadSceneAux(doc: any, name: string, opts: BuildOptions): { 
         const n = vs.length;
         const segN = k.closed ? n : n - 1;
         const flipX = k.normal && k.normal.z < 0;
-        const P = (q: any) => (flipX ? { x: -q.x, y: q.y } : { x: q.x, y: q.y });
+        // the reader gives the vertices in world coordinates, the bulges as seen on the mirrored plane
+        const P = (q: any) => ({ x: q.x, y: q.y });
         for (let i = 0; i < segN; i++) {
           const v = vs[i], w = vs[(i + 1) % n];
           const w0 = (v.start_width || constW) / 2, w1 = (v.end_width || constW) / 2;
@@ -405,16 +413,20 @@ export function buildCadSceneAux(doc: any, name: string, opts: BuildOptions): { 
       case 'hatch': {
         const li = layerIdx.get(layer) ?? addLayer(layer);
         const flipX = k.normal && k.normal.z < 0;
+        // pattern lines are stored on the hatch's plane (mirrored); the loops come in world coordinates
+        // except the arcs' angles and bulges, which are turned to world here
         const local: M = flipX ? mul(ctx.m, MIRROR_X) : ctx.m;
+        const ringM: M = ctx.m;
         // chord: from the loop size
         const rings: P2[][] = [];
-        for (const loop of k.loops ?? []) {
+        for (const loop0 of k.loops ?? []) {
+          const loop = flipX ? mirrorLoopEdges(loop0) : loop0;
           const r0 = loopToRing(loop, 0);
           let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
           for (const p of r0) { bx0 = Math.min(bx0, p.x); bx1 = Math.max(bx1, p.x); by0 = Math.min(by0, p.y); by1 = Math.max(by1, p.y); }
           const size = Math.max(bx1 - bx0, by1 - by0);
           for (const rr of loopToRings(loop, chordFor(size / 2))) {
-            const r = rr.map((p) => { const [x, y] = ap(local, p.x, p.y); return { x, y }; });
+            const r = rr.map((p) => { const [x, y] = ap(ringM, p.x, p.y); return { x, y }; });
             if (r.length >= 3) rings.push(r);
           }
         }
@@ -691,4 +703,30 @@ export function doorLeafRadii(segs: Float32Array, arcs: [number, number, number]
   };
   for (let i = 0; i < segs.length; i += 4) { test(segs[i], segs[i + 1], segs[i + 2], segs[i + 3]); test(segs[i + 2], segs[i + 3], segs[i], segs[i + 1]); }
   return arcs.filter((_, i) => hit[i]).map((a) => a[2]);
+}
+
+/**
+ * Hatch loop edges on a mirrored plane (normal −Z), as the reader gives them: points already in
+ * world coordinates, but arc and ellipse angles and polyline bulges still as seen on the plane.
+ * Mirroring turns an angle θ into π − θ (an ellipse parameter t into −t with its axis mirrored)
+ * and reverses the direction.
+ */
+export function mirrorLoopEdges(loop: { edges: any[] }): { edges: any[] } {
+  const edges = (loop.edges ?? []).map((e: any) => {
+    if (e.type === 'arc') {
+      const ccw = e.ccw !== false;
+      const s0 = ccw ? e.start_angle : -e.start_angle, s1 = ccw ? e.end_angle : -e.end_angle;
+      const w0 = Math.PI - s0, w1 = Math.PI - s1, nccw = !ccw;
+      return { ...e, ccw: nccw, start_angle: nccw ? w0 : -w0, end_angle: nccw ? w1 : -w1 };
+    }
+    if (e.type === 'ellipse') {
+      const ccw = e.ccw !== false;
+      const s0 = ccw ? e.start_param : -e.start_param, s1 = ccw ? e.end_param : -e.end_param;
+      const w0 = -s0, w1 = -s1, nccw = !ccw;
+      return { ...e, ccw: nccw, major_axis: { ...e.major_axis, x: -e.major_axis.x }, start_param: nccw ? w0 : -w0, end_param: nccw ? w1 : -w1 };
+    }
+    if (e.type === 'polyline') return { ...e, vertices: (e.vertices ?? []).map((v: any) => ({ ...v, bulge: -(v.bulge || 0) })) };
+    return e;
+  });
+  return { ...loop, edges };
 }

@@ -15,7 +15,7 @@ import { type DimStyle, Viewer2D, MEASURE_TOOLS, MARKUP_TOOLS, DIM_TOOLS, XFORM_
 import { fmtNum, unitLabel, polyArea, polyPerimeter, angleDeg, type Formatter } from '../viewer2d/format';
 import { pickCad, cadToDxf, cadStyles, cadLayout, cadXref, cadEdit, cadQProps, cadEnts } from '../engine/client';
 import { mkLine, mkPoly, mkCircle, arc3, mkText, mkLeader, trimEntity, offsetEntity, filletLines } from '../engine/cad/draft';
-import { gripsFor, moveGrip, addVertex, removeVertex, toggleArc, setClosed, setWidth, reverse, setLineLengthAngle, joinEntities, outline, gripReadout, gripAnchor, canGrip, isPoly, type Grip } from '../engine/cad/grips';
+import { gripsFor, toPlan, isBaseMove, moveGrip, addVertex, removeVertex, toggleArc, setClosed, setWidth, reverse, setLineLengthAngle, joinEntities, outline, gripReadout, gripAnchor, canGrip, isPoly, type Grip } from '../engine/cad/grips';
 import { PlotSheet } from './PlotSheet';
 import { HatchPanel, type HatchStyle } from './HatchPanel';
 import { restyleHatch, hatchArea, hatchRings, makeHatch, boundariesOf, suggestScale } from '../engine/cad/patterns';
@@ -389,7 +389,7 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
     let all: any[] = [];
     try { all = await cadEnts(ents); } catch { all = []; }
     if (viewer.current !== v) return;
-    const list = ents.map((ent, i) => ({ ent, e: all[i] })).filter((x) => x.e && canGrip(x.e));
+    const list = ents.map((ent, i) => ({ ent, e: all[i] ? toPlan(all[i]) : all[i] })).filter((x) => x.e && canGrip(x.e));
     const o = sceneRef.current.origin;
     const flat: { li: number; g: Grip }[] = [];
     list.forEach((x, li) => { for (const g of gripsFor(x.e)) flat.push({ li, g }); });
@@ -419,6 +419,8 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
   const commitGripEdit = async (li: number, e2: any | null) => {
     const x = gripCtx.current.list[li];
     if (!x || !e2) { toast(t('cantDo')); return; }
+    // a block, text or ellipse moves as a whole through the drawing's own transform
+    if (isBaseMove(e2)) { const [dx, dy] = e2.__move; if (dx || dy) await runEdit({ t: 'xf', ents: [x.ent], spec: { translate: [dx, dy] } }, editsRef.current, [x.ent], true); return; }
     await runEdit({ t: 'replace', ents: [x.ent], items: [e2] }, editsRef.current, [x.ent], true);
   };
   H.current.gripDrop = async (gi: number, p: { x: number; y: number }, from: { x: number; y: number }) => {
@@ -482,6 +484,16 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
     toast(t('joined'));
   };
   H.current.join = joinSelected;
+  /** EXPLODE: the selected blocks broken into their pieces, one level, so their points can be edited */
+  const explodeSelected = async () => {
+    const ents = selRef.current ? entitiesOf(idx(), selRef.current) : [];
+    let all: any[] = [];
+    try { all = await cadEnts(ents); } catch { all = []; }
+    const blocks = ents.filter((_, i) => all[i]?.kind?.type === 'insert');
+    if (!blocks.length) { toast(t('explodeNone')); return; }
+    if (await runEdit({ t: 'explode', ents: blocks }, editsRef.current, false, true)) toast(t('exploded'));
+  };
+  H.current.explode = explodeSelected;
   H.current.restoreEdits = async (ops: EditOp[]) => { if (await runEdit(null, ops, false, true)) toast(t('editsRestored')); };
   /** OWLCAD dimensions erased together with drawing objects, so undoing the erase brings them back */
   const erasedDims = useRef<{ at: number; dims: Measurement[] }[]>([]);
@@ -801,6 +813,7 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
       case 'tools': setPanel('seltools'); break;
       case 'info': copySelection(); break;
       case 'join': joinSelected(); break;
+      case 'explode': explodeSelected(); break;
     }
   };
   H.current.clear = clearSelection;
@@ -1268,6 +1281,7 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
       case 'ltscale': { const base = styles?.ltscale || 1; if (a.v > 0) { set({ ltScale: Math.min(1e4, a.v / base) }); toast(`LTSCALE ${a.v}`); } else toast(`LTSCALE ${+(base * settings.ltScale).toPrecision(6)}`); break; }
       case 'qto': openQto(); break;
       case 'join': H.current.join?.(); break;
+      case 'explode': H.current.explode?.(); break;
       case 'pedit': if (!gripSel.length) { toast(t('selectFirst')); selectTool('select'); } else { set({ propsOpen: true }); setDockCollapsed(false); } break;
       case 'loupe': { const on = a.on ?? !settings.loupe; set({ loupe: on }); toast(`${t('loupe')}: ${on ? 'ON' : 'OFF'}`); break; }
       case 'precise': { const on = a.on ?? !settings.preciseMode; set({ preciseMode: on }); toast(`${t('precise')}: ${on ? 'ON' : 'OFF'}`); break; }
@@ -1575,7 +1589,7 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
                 start={{ pattern: hatchSel.recs[0].kind.solid ? 'SOLID' : String(hatchSel.recs[0].kind.pattern ?? 'ANSI31'), scale: hatchSel.recs[0].kind.pattern_scale || 1, angle: hatchSel.recs[0].kind.pattern_angle || 0 }}
                 onApply={applyHatch} />
             )}
-            {gripSel.length === 1 && (() => {
+            {gripSel.length === 1 && gripSel[0].e.kind.type !== 'insert' && gripSel[0].e.kind.type !== 'text' && gripSel[0].e.kind.type !== 'm_text' && (() => {
               const x = gripSel[0], e = x.e, k = e.kind;
               const poly = isPoly(e);
               const L = k.type === 'line' ? Math.hypot(k.end.x - k.start.x, k.end.y - k.start.y) : 0;
@@ -1603,6 +1617,7 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
                 </div>
               );
             })()}
+            {(one?.modelKind ?? one?.kind) === 'insert' && <button class="btn" data-act="explode" onClick={explodeSelected}><Icon name="modify" size={18} /> {t('explode')}</button>}
             {gripSel.length > 1 && <button class="btn" data-act="join" onClick={joinSelected}><Icon name="dpline" size={18} /> {t('join')} ({gripSel.length})</button>}
             {one ? (<>
               <dl class="props">

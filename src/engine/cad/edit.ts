@@ -17,7 +17,9 @@ export type EditOp =
   /** new entities (LINE, PLINE, CIRCLE, TEXT…) */
   | { t: 'add'; ids: number[]; items: any[] }
   /** entities replaced by others (TRIM, FILLET, explode…) */
-  | { t: 'replace'; ids: number[]; items: any[] };
+  | { t: 'replace'; ids: number[]; items: any[] }
+  /** blocks broken into their pieces, one level (EXPLODE) */
+  | { t: 'explode'; ids: number[] };
 
 /** an op as the viewer sends it: entity indices in the document as shown now */
 export type EditOpIn =
@@ -27,9 +29,22 @@ export type EditOpIn =
   | { t: 'prop'; ents: number[]; layer?: string; color?: EntColor; lw?: EntLw }
   | { t: 'vis'; ents: number[]; show: boolean }
   | { t: 'add'; ents?: number[]; items: any[] }
-  | { t: 'replace'; ents: number[]; items: any[] };
+  | { t: 'replace'; ents: number[]; items: any[] }
+  | { t: 'explode'; ents: number[] };
 
 export interface CadModule { fromJsonString(text: string): any }
+
+/** the inserts broken into their pieces (one level), in world coordinates, through cadkit's own expansion */
+function exploded(CadDocument: CadModule, json: any, model: number, list: any[]): any[] {
+  const ins = list.filter((e) => e?.kind?.type === 'insert');
+  if (!ins.length) return list;
+  const tmp = { ...json, models: json.models.map((m: any, i: number) => ({ ...m, entities: i === model ? ins : [] })) };
+  const d = CadDocument.fromJsonString(JSON.stringify(tmp));
+  try {
+    d.explodeInserts({ maxDepth: 1, maxEntities: 200_000 });
+    return [...list.filter((e) => e?.kind?.type !== 'insert'), ...(d.toJSON().models[model].entities as any[])];
+  } finally { try { d.free(); } catch { /* ignore */ } }
+}
 
 /** give every entity of every model a unique id (some readers leave them empty) */
 export function normalizeIds(json: any) {
@@ -89,6 +104,13 @@ export function replay(CadDocument: CadModule, base: any, model: number, ops: Ed
       m.entities = m.entities.filter((e: any) => !set.has(e.id));
       const items = op.items.map((it) => ({ ...structuredClone(it), id: ++maxId }));
       m.entities.splice(at < 0 ? m.entities.length : Math.min(at, m.entities.length), 0, ...items);
+    } else if (op.t === 'explode') {
+      const idx = pickIdx();
+      if (!idx.length) continue;
+      const parts = exploded(CadDocument, json, model, idx.map((i) => m.entities[i]));
+      const at = idx[0];
+      m.entities = m.entities.filter((e: any) => !set.has(e.id));
+      m.entities.splice(Math.min(at, m.entities.length), 0, ...parts.map((e) => ({ ...e, id: ++maxId })));
     } else if (op.t === 'vis') {
       for (const i of pickIdx()) m.entities[i].visible = op.show;
     } else if (op.t === 'del') {

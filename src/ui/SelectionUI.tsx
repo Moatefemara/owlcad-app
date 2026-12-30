@@ -9,7 +9,7 @@ import type { StrKey } from '../i18n/strings';
 type T = (k: StrKey) => string;
 
 export type SelAction =
-  | 'props' | 'move' | 'copy' | 'rotate' | 'erase' | 'hide' | 'isolate' | 'zoom' | 'similar' | 'clear' | 'undoEdit' | 'tools' | 'info' | 'join';
+  | 'props' | 'move' | 'copy' | 'rotate' | 'erase' | 'hide' | 'isolate' | 'zoom' | 'similar' | 'clear' | 'undoEdit' | 'tools' | 'info' | 'join' | 'explode';
 
 /** a strip over the bottom toolbar: count, then what can be done with the selection */
 export function SelBar({ t, objects, mode, setMode, propsOpen, isolated, canUndo, canJoin, onAction }: {

@@ -87,7 +87,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: 20f59e624905ef0f4eba3fb81b43de75868ff83f
+          ref: 535004f728b1fac580488f51080dae69be578b0a
           path: prev
       - uses: actions/setup-node@v4
         with:
@@ -107,8 +107,8 @@ jobs:
       - name: Build the previous APK
         working-directory: prev/android
         env:
-          OWLCAD_VERSION_NAME: 2.8.0
-          OWLCAD_VERSION_CODE: 116
+          OWLCAD_VERSION_NAME: 2.9.0
+          OWLCAD_VERSION_CODE: 117
         run: |
           mkdir -p ~/.android && cp ../../.github/ci-debug.keystore ~/.android/debug.keystore
           chmod +x gradlew
@@ -207,6 +207,7 @@ jobs:
           disable-animations: true
           script: |
             node tests/e2e/update.mjs apk-prev/owlcad-prev-debug.apk apk/owlcad-debug.apk tests/fixtures/OWLCAD-pro-test.dxf device-out/update tests/fixtures/arabic-schedule.dxf || echo "update test failed, see device-out/update/update.json"
+            node tests/e2e/grips.mjs apk/owlcad-debug.apk tests/fixtures/grips-test.dxf device-out/grips || echo grips test failed
             node tests/e2e/device.mjs apk/owlcad-debug.apk samples device-out
       - uses: actions/upload-artifact@v4
         if: always()

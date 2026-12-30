@@ -4,14 +4,44 @@
  * open/close, width, JOIN. Pure functions, so they can be tested without a screen. */
 import type { Pt } from './draft';
 
-export type GripKind = 'start' | 'end' | 'mid' | 'vertex' | 'segmid' | 'center' | 'quad' | 'arcmid';
+export type GripKind = 'start' | 'end' | 'mid' | 'vertex' | 'segmid' | 'center' | 'quad' | 'arcmid' | 'base';
 export interface Grip { kind: GripKind; i: number; p: Pt }
 
 const P3 = (p: Pt) => ({ x: p.x, y: p.y, z: 0 });
 const norm = (a: number) => { const t = Math.PI * 2; return ((a % t) + t) % t; };
 const dist = (a: Pt, b: Pt) => Math.hypot(b.x - a.x, b.y - a.y);
 export const isPoly = (e: any) => e?.kind?.type === 'polyline' && Array.isArray(e.kind.vertices) && e.kind.vertices.length >= 2;
-export const canGrip = (e: any) => { const t = e?.kind?.type; return t === 'line' || t === 'arc' || t === 'circle' || isPoly(e); };
+/** objects that move as a whole by one base grip (AutoCAD's insertion-point grip) */
+const BASE_KINDS = new Set(['insert', 'text', 'm_text', 'point', 'ellipse', 'attribute_definition', 'leader', 'm_leader', 'image', 'solid', 'trace']);
+const basePoint = (k: any): Pt | null => {
+  const p = k.position ?? k.center ?? k.insertion_point ?? k.points?.[0] ?? k.vertices?.[0];
+  return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? { x: p.x, y: p.y } : null;
+};
+const splinePts = (k: any): any[] => ((k.control_points?.length ?? 0) >= 2 ? k.control_points : k.fit_points);
+export const isSpline = (e: any) => e?.kind?.type === 'spline' && ((e.kind.fit_points?.length ?? 0) >= 2 || (e.kind.control_points?.length ?? 0) >= 2);
+export const canGrip = (e: any) => {
+  const t = e?.kind?.type;
+  return t === 'line' || t === 'arc' || t === 'circle' || isPoly(e) || isSpline(e) || (BASE_KINDS.has(t) && !!basePoint(e.kind));
+};
+/** a grip that moves the whole object: the caller applies it as a move (cadkit's own transform) */
+export const isBaseMove = (e: any) => !!e && e.__move !== undefined;
+
+/**
+ * The entity on the drawing's own plane turned to plan (+Z) when it lies on a mirrored plane
+ * (normal −Z, what MIRROR leaves on polylines and arcs). The reader already gives polyline
+ * vertices and arc centres in world coordinates, but bulges and arc angles as seen on the
+ * mirrored plane, so grips came out on the wrong side. Edits are then written back as ordinary
+ * plan entities, which AutoCAD reads the same.
+ */
+export function toPlan(e: any): any {
+  const k = e?.kind;
+  if (!k || !(k.normal && k.normal.z < 0)) return e;
+  const up = { x: 0, y: 0, z: 1 };
+  if (k.type === 'polyline') return { ...e, kind: { ...k, normal: up, vertices: k.vertices.map((v: any) => ({ ...v, position: { ...v.position }, bulge: -(v.bulge || 0) })) } };
+  if (k.type === 'arc') return { ...e, kind: { ...k, normal: up, start_angle: norm(Math.PI - k.end_angle), end_angle: norm(Math.PI - k.start_angle) } };
+  if (k.type === 'circle') return { ...e, kind: { ...k, normal: up } };
+  return e;
+}
 
 /** arc of a polyline segment from a to b with a bulge: centre, radius, start angle and sweep (signed) */
 export function bulgeArc(a: Pt, b: Pt, bulge: number) {
@@ -66,6 +96,12 @@ export function gripsFor(e: any): Grip[] {
     const at = (a: number) => ({ x: c.x + r * Math.cos(a), y: c.y + r * Math.sin(a) });
     return [{ kind: 'center', i: 0, p: { x: c.x, y: c.y } }, { kind: 'start', i: 0, p: at(a0) }, { kind: 'end', i: 1, p: at(a1) }, { kind: 'arcmid', i: 0, p: at(a0 + sw / 2) }];
   }
+  if (isSpline(e)) {
+    // its control points (AutoCAD's default grips), fit points only when no control net is stored
+    const pts: any[] = splinePts(k);
+    return pts.map((q: any, i: number) => ({ kind: 'vertex' as GripKind, i, p: { x: q.x, y: q.y } }));
+  }
+  if (BASE_KINDS.has(k.type)) { const b = basePoint(k); return b ? [{ kind: 'base', i: 0, p: b }] : []; }
   return [];
 }
 
@@ -88,6 +124,13 @@ const copy = (e: any, kind: any) => ({ ...e, kind: { ...e.kind, ...kind } });
 /** the entity with the grip moved to p (from = where the drag started, for the middle grips that move a whole piece) */
 export function moveGrip(e: any, g: Grip, p: Pt, from: Pt = g.p): any {
   const k = e.kind, dx = p.x - from.x, dy = p.y - from.y;
+  if (g.kind === 'base') return { ...e, __move: [dx, dy] };
+  if (isSpline(e)) {
+    const key = (k.control_points?.length ?? 0) >= 2 ? 'control_points' : 'fit_points';
+    const pts = k[key].map((q: any, i: number) => (i === g.i ? { ...q, x: p.x, y: p.y } : { ...q }));
+    // moving a control point makes the stored fit points stale
+    return key === 'control_points' ? copy(e, { control_points: pts, fit_points: [] }) : copy(e, { fit_points: pts });
+  }
   if (k.type === 'line') {
     if (g.kind === 'start') return copy(e, { start: { ...k.start, x: p.x, y: p.y } });
     if (g.kind === 'end') return copy(e, { end: { ...k.end, x: p.x, y: p.y } });
@@ -243,6 +286,8 @@ export function outline(e: any): Pt[][] {
     const n = Math.max(12, Math.ceil((64 * sw) / (Math.PI * 2)));
     return [Array.from({ length: n + 1 }, (_, i) => ({ x: c.x + r * Math.cos(a0 + (sw * i) / n), y: c.y + r * Math.sin(a0 + (sw * i) / n) }))];
   }
+  if (e?.__move) return [];
+  if (isSpline(e)) return [splinePts(k).map((q: any) => ({ x: q.x, y: q.y }))];
   if (isPoly(e)) {
     const vs = verts(e), n = vs.length, out: Pt[] = [vs[0]];
     const segs = k.closed ? n : n - 1;

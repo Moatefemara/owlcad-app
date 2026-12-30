@@ -15,7 +15,7 @@ export type CmdAction =
   | { a: 'props'; on?: boolean } | { a: 'chprop' } | { a: 'undoedit' } | { a: 'dimstyle' }
   | { a: 'draw'; t: 'dline' | 'dpline' | 'dcircle' | 'darc' | 'drect' | 'dtext' | 'dleader' | 'trim' | 'offset' | 'fillet'; n?: number }
   | { a: 'xform'; t: 'xmirror' | 'xscale'; n?: number; ref?: [number, number] } | { a: 'qto' } | { a: 'dimscale'; v: number } | { a: 'dimlfac'; v: number } | { a: 'scaletext'; v: number } | { a: 'textsize'; v: number } | { a: 'clayer'; name: string } | { a: 'ortho'; on?: boolean } | { a: 'plot' }
-  | { a: 'hatch' } | { a: 'hatchedit' } | { a: 'hatchdisp'; on?: boolean } | { a: 'join' } | { a: 'pedit' } | { a: 'loupe'; on?: boolean } | { a: 'precise'; on?: boolean };
+  | { a: 'hatch' } | { a: 'hatchedit' } | { a: 'hatchdisp'; on?: boolean } | { a: 'join' } | { a: 'explode' } | { a: 'pedit' } | { a: 'loupe'; on?: boolean } | { a: 'precise'; on?: boolean };
 
 export interface CmdDef { names: string[]; desc: { ar: string; en: string }; usage?: string }
 
@@ -190,6 +190,7 @@ export function parseCommand(raw: string): CmdAction | null {
       return num(rest[0]) !== undefined ? { a: 'xform', t: 'xscale', n: num(rest[0]) } : { a: 'xform', t: 'xscale' };
     }
     case 'J': case 'JOIN': return { a: 'join' };
+    case 'X': case 'EXPLODE': return { a: 'explode' };
     case 'PE': case 'PEDIT': return { a: 'pedit' };
     case 'LOUPE': return { a: 'loupe', on: arg ? /^(ON|1|YES)$/i.test(arg) : undefined };
     case 'PRECISE': return { a: 'precise', on: arg ? /^(ON|1|YES)$/i.test(arg) : undefined };
