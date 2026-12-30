@@ -21,3 +21,6 @@ android/local.properties
 *.jks
 *.keystore
 android/keystore/
+
+# throwaway debug key for the CI update test only (password "android"); never the OWLCAD signing key
+!.github/ci-debug.keystore
