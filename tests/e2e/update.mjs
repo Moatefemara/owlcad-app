@@ -1,4 +1,4 @@
-// Update test: installs the previous version (2.7), uses it like a person would
+// Update test: installs the previous version, uses it like a person would
 // (settings, a drawing in Recent, an edit saved on that drawing), then installs
 // the new APK over it and checks that everything is still there.
 // Both debug APKs are signed with the same CI debug key, like two real releases share one key.
@@ -6,7 +6,7 @@ import { execSync, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, basename } from 'node:path';
 
-const [oldApk, newApk, drawing, out] = process.argv.slice(2);
+const [oldApk, newApk, drawing, out, schedule] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const sh = (c) => execSync(c, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -33,6 +33,14 @@ async function connect() {
   const waitFor = async (sel, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await evaluate(`!!document.querySelector(${JSON.stringify(sel)})`)) return true; await sleep(300); } return false; };
   return { ws, evaluate, waitFor, cdp };
 }
+const openFile = async (c, path) => {
+  const b64 = readFileSync(path).toString('base64');
+  await c.evaluate(`(() => { const bin = atob(${JSON.stringify(b64)}); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const input = document.querySelector('.home input[type=file]') || document.querySelector('input[type=file]'); const dt = new DataTransfer(); dt.items.add(new File([u8], ${JSON.stringify(basename(path))})); input.files = dt.files; input.dispatchEvent(new Event('change', { bubbles: true })); return 1; })()`);
+  const ok = await c.waitFor('.viewer .topbar', 120000);
+  await sleep(4000);
+  return ok;
+};
 const launch = async () => { sh('adb shell am start -W -n com.owlcad.app/.MainActivity'); };
 const readStore = (ev) => ev(`(async () => {
   const s = JSON.parse(localStorage.getItem('owlcad.settings') || 'null');
@@ -79,6 +87,11 @@ log.push(`theme switched in old version: ${themed}`);
 await sleep(800);
 cap('u2a-old-version-settings');
 await c.evaluate("(() => { const b = document.querySelector('.settings-head button'); b?.click(); return 1; })()"); await sleep(1200);
+// the same Arabic schedule in the old version, for the before / after pictures
+if (schedule) {
+  if (await openFile(c, schedule)) cap('u0-old-version-schedule'); else log.push('old version did not open the schedule');
+  await c.evaluate("document.querySelector('.topbar .icon-btn')?.click(); 1"); await sleep(2000);
+}
 result.before = await readStore(c.evaluate);
 log.push(`before ${JSON.stringify(result.before)}`);
 cap('u2-old-version-home');
@@ -111,6 +124,15 @@ await sleep(3500);
 result.reopened = opened;
 result.editsOnScreen = opened ? await c.evaluate("window.__owl2d?.scene?.ents?.length ?? null") : null;
 cap('u6-new-version-reopened');
+if (schedule) {
+  await c.evaluate("document.querySelector('.topbar .icon-btn')?.click(); 1"); await sleep(2000);
+  if (await openFile(c, schedule)) {
+    cap('u7-new-version-schedule');
+    result.schedule = await c.evaluate("(() => { const t = window.__owl2d?.scene?.texts ?? []; return { texts: t.length, shx: t.filter((x) => x.shx).length, sample: t.slice(0, 3).map((x) => x.lines[0]) }; })()");
+    log.push(`schedule ${JSON.stringify(result.schedule)}`);
+    if (!(result.schedule?.shx > 10)) fail('Arabic schedule not drawn with its SHX font on the phone');
+  } else fail('new version did not open the schedule');
+}
 c.ws.close();
 writeFileSync(join(out, 'update.json'), JSON.stringify({ result, log }, null, 2));
 console.log(log.join('\n'));

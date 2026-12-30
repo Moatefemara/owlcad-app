@@ -634,7 +634,7 @@ await step('persisted-after-reload', async () => {
 });
 
 await step('complex-linetypes-and-hatch', async () => {
-  for (const [f, n] of [['linetypes-complex.dxf', '40-complex-linetypes'], ['hatch-tips.dxf', '41-hatch-tips']]) {
+  for (const [f, n] of [['linetypes-complex.dxf', '40-complex-linetypes'], ['hatch-tips.dxf', '41-hatch-tips'], ['arabic-schedule.dxf', '42-arabic-schedule']]) {
     await page.goto(base);
     await wait(700);
     await page.setInputFiles('.home input[type=file]', join(dir, f));
