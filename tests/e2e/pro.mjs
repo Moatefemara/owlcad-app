@@ -748,7 +748,12 @@ await step('loupe-and-precise-placing', async () => {
 });
 
 await step('compare-revisions', async () => {
-  await cmd('ESC');
+  // compare the test sheet with its revised copy, so the result shows the two real changes
+  await page.goto(base);
+  await wait(700);
+  await page.setInputFiles('.home input[type=file]', join(dir, 'OWLCAD-pro-test.dxf'));
+  await page.waitForSelector('.viewer .topbar', { timeout: 60000 });
+  await wait(2500);
   await cmd('ZE');
   await wait(600);
   await page.setInputFiles('input[data-kind=compare]', join(dir, 'OWLCAD-pro-test-rev2.dxf'));
