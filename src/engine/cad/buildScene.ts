@@ -12,8 +12,10 @@ import { guessUnits } from '../../viewer2d/format';
 import { synthDim, dimVars, type DimVars } from './dimsynth';
 import { readTables } from './styles';
 import { loopToRing, loopToRings, triangulateRings, patternSegments, defaultPattern, bulgePoints, type P2 } from './hatch';
-import { collectArabicKeyboardStyles, recoverLegacyArabic } from './legacyArabicText';
-import type { CadScene, CadText, CadLayer, CadImage, CadXref } from './types';
+import { collectArabicKeyboardStyles, recoverLegacyArabic, legacyByteOf } from './legacyArabicText';
+import { shxFontFor } from './shxFonts';
+import { shxCodes, shxCovers, shxGlyph, placeShxText } from './shx';
+import type { CadScene, CadText, CadLayer, CadImage, CadXref, CadTextStyleInfo } from './types';
 import type { StyleAux } from './styles';
 
 type M = [number, number, number, number, number, number];
@@ -48,6 +50,8 @@ export interface BuildOptions {
   onProgress?: (pct: number, msg: string) => void;
   /** keep this origin (after an edit, so measurements and the view stay put) */
   origin?: [number, number];
+  /** per text style (upper-case name): read its text as old-font Arabic, as Latin, or decide automatically */
+  arabicStyles?: Record<string, 'arabic' | 'latin'>;
 }
 
 const HALIGN: Record<string, number> = { left: 0, center: 1, middle: 1, right: 2, aligned: 3, fit: 4 };
@@ -137,7 +141,25 @@ export function buildCadSceneAux(doc: any, name: string, opts: BuildOptions): { 
   const ensure = (li: number) => {
     while (extraSegs.length <= li) { extraSegs.push([]); extraCols.push([]); tris.push([]); triCols.push([]); }
   };
-  const rawTexts: (CadText & { style: string })[] = [];
+  const rawTexts: (CadText & { style: string; back?: boolean; gen?: number })[] = [];
+  // text styles: font file and generation flags (2 = backwards, the way old Arabic SHX fonts are set up)
+  const styleInfo = new Map<string, { name: string; font: string; gen: number; big: string }>();
+  try {
+    const c = doc.clone();
+    try {
+      c.retainKinds([]);
+      for (const st of (c.toJSON()?.text_styles ?? [])) {
+        const pr = st.props ?? {};
+        let gen = 0, big = String(st.bigfont ?? st.big_font ?? '');
+        for (const k of Object.keys(pr)) {
+          if (/(text_generation_flags|\.generation)$/.test(k) && typeof pr[k] === 'number') gen = pr[k];
+          else if (/big_?font/i.test(k) && typeof pr[k] === 'string' && !big) big = pr[k];
+        }
+        styleInfo.set(String(st.name ?? '').toUpperCase(), { name: String(st.name ?? ''), font: String(st.font ?? ''), gen, big });
+      }
+    } finally { c.free(); }
+  } catch { /* no style table */ }
+  let curBack = false, curGen = 0;
   let extraCount = 0, triCount = 0, hatchSkipped = 0;
   const doorArcs: [number, number, number][] = [];
   let dimHdr: DimVars | null = null;
@@ -217,7 +239,7 @@ export function buildCadSceneAux(doc: any, name: string, opts: BuildOptions): { 
     rawTexts.push({
       x: wx - ox, y: wy - oy, h: hh, rot: angle, lines, ha, va, wf: widthFactor || 1,
       boxW: boxW * Math.hypot(dx, dy), color: (c[0] << 16) | (c[1] << 8) | c[2], layer: li, style,
-      mtext: isM, ls: lineSpacing || 1, ent: curEnt,
+      mtext: isM, ls: lineSpacing || 1, ent: curEnt, back: curBack, gen: curGen,
     });
   };
 
@@ -244,7 +266,14 @@ export function buildCadSceneAux(doc: any, name: string, opts: BuildOptions): { 
         }
         let pos = p;
         if (k.normal && k.normal.z < 0) { pos = { x: -p.x, y: p.y }; r = Math.PI - r; }
+        // "backwards" text grows to the left of its insertion point
+        let gen = num(props(e, 'generation')) ?? num(props(e, 'text_generation_flags'));
+        if (gen === undefined) gen = styleInfo.get(style.toUpperCase())?.gen ?? 0;
+        const back = (gen & 2) !== 0;
+        if (back) { if (ha === 0) ha = 2; else if (ha === 2) ha = 0; }
+        curBack = back; curGen = gen;
         addText(ctx, e, layer, pos.x, pos.y, h, r, [decodeSpecials(k.value ?? '')], ha, va, k.width_factor ?? 1, 0, style, false);
+        curBack = false; curGen = 0;
         break;
       }
       case 'm_text': {
@@ -453,11 +482,47 @@ export function buildCadSceneAux(doc: any, name: string, opts: BuildOptions): { 
   if (rawTexts.length >= maxTexts) warnings.push('texts-truncated');
 
   // legacy Arabic (SHX keyboard-encoded / cp1256)
-  const proven = collectArabicKeyboardStyles(rawTexts.flatMap((t) => t.lines.map((l) => ({ text: l, style: t.style }))));
-  const texts: CadText[] = rawTexts.map(({ style, ...t }) => {
-    t.lines = t.lines.map((l) => recoverLegacyArabic(l, style, { styleProvenArabic: proven.has(style) }).text);
+  const fontOf = (style: string) => styleInfo.get(style.toUpperCase())?.font ?? '';
+  const proven = collectArabicKeyboardStyles(rawTexts.flatMap((t) => t.lines.map((l) => ({ text: l, style: t.style, font: fontOf(t.style) }))));
+  const overrides = opts.arabicStyles ?? {};
+  const perStyle = new Map<string, CadTextStyleInfo>();
+  const texts: CadText[] = rawTexts.map(({ style, back, gen, ...t }) => {
+    const up = style.toUpperCase();
+    const mode = overrides[up];
+    let conv = false, kb = false;
+    const rawLines = t.lines;
+    const st = styleInfo.get(up);
+    const main = st ? shxFontFor(st.font) : null, big = st?.big ? shxFontFor(st.big) : null;
+    const f0 = main ?? big;
+    t.lines = t.lines.map((l) => {
+      const r = recoverLegacyArabic(l, `${style} ${fontOf(style)}`, { styleProvenArabic: proven.has(style), mode, backward: back, rtlFont: f0 ? f0.dir < 0 : undefined });
+      if (r.method !== 'none') conv = true;
+      if (r.method === 'keyboard') kb = true;
+      return r.text;
+    });
+    // draw with the drawing's own SHX font when OWLCAD ships it (old Arabic fonts)
+    let drawn = false;
+    if (f0 && !t.mtext && rawLines.length === 1 && mode !== 'latin') {
+      const raw = rawLines[0];
+      const codes = shxCodes(big ?? f0, raw, legacyByteOf);
+      // text typed in Unicode Arabic (an edit) can't go through a keyboard-layout font
+      const uni = /[\u0621-\u064a]/.test(raw) && !shxGlyph(f0, 0xc7);
+      if (!uni && shxCovers(main, big, codes)) {
+        const ha0 = back && t.ha !== 1 ? 2 - t.ha : t.ha;
+        const p = placeShxText(main, big, codes, { ha: ha0, va: t.va, wf: t.wf, back, upside: ((gen ?? 0) & 4) !== 0 });
+        if (p.segs.length) { t.shx = p.segs; t.shxX = [p.minX, p.maxX]; drawn = true; }
+      }
+    }
+    // a font whose glyphs run to the left: text without its strokes still grows to the left
+    if (!drawn && !t.mtext && !back && t.ha !== 1 && ((f0 && f0.dir < 0) || (!f0 && kb))) t.ha = 2 - t.ha;
+    const info = perStyle.get(up) ?? { name: styleInfo.get(up)?.name || style || 'Standard', font: fontOf(style), count: 0, converted: 0, mode: mode ?? 'auto', backward: !!back };
+    info.count += 1; if (conv) info.converted += 1; if (back) info.backward = true;
+    perStyle.set(up, info);
     return t;
   });
+  // the styles worth showing in Display: any that held old-font Arabic, or that the person set by hand
+  const plainShx = /^(txt|simplex|romans|romanc|romand|romant|isocp\d*|isoct\d*|isocpeur|gdt|monotxt|complex|italic[ct]?|scriptc|scripts|gothic[egi]|greek[cs]|syastro|symap|symath|symeteo|symusic|ltypeshp|bigfont|extfont\d*|chineset|gbcbig|gbenor|gbeitc|hztxt|tssdeng|tssdchn|whgtxt|whtgtxt|whtmtxt|aehalf)(\.shx)?$/i;
+  const textStyles = [...perStyle.values()].filter((i) => i.converted > 0 || i.mode !== 'auto' || (/\.shx$/i.test(i.font) && !plainShx.test(i.font.split(/[\\/]/).pop() ?? '')));
   for (const t of texts) layers[t.layer].textCount++;
 
   // ---- merge per layer --------------------------------------------------
@@ -544,6 +609,7 @@ export function buildCadSceneAux(doc: any, name: string, opts: BuildOptions): { 
     xrefs,
     layouts: [],
     model,
+    textStyles,
   };
   // model entity per item: first index of its path
   const itemEnt = new Uint32Array(itemKind.length);

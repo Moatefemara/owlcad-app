@@ -34,6 +34,10 @@ export interface CadText {
   ls: number;
   /** index of the model entity that owns the text (-1 unknown) */
   ent?: number;
+  /** drawn with the drawing's own SHX font: segments x0,y0,x1,y1… in units of h, relative to the anchor (rotation not applied) */
+  shx?: Float32Array;
+  /** drawn extent of those segments along the baseline, in units of h */
+  shxX?: [number, number];
 }
 
 export interface CadScene {
@@ -77,6 +81,20 @@ export interface CadScene {
   model: number;
   /** dimension styles of the drawing (DIMSTYLE table, or measured from its dimensions) */
   dimStyles?: import('./dimStyles').FileDimStyleRec[];
+  /** text styles that hold Arabic written in an old non-Unicode font, and how they were read */
+  textStyles?: CadTextStyleInfo[];
+}
+
+export interface CadTextStyleInfo {
+  name: string;
+  font: string;
+  /** texts in this style */
+  count: number;
+  /** of those, read back as Arabic from an old font */
+  converted: number;
+  /** auto: recognised by OWLCAD; arabic / latin: chosen by the person */
+  mode: 'auto' | 'arabic' | 'latin';
+  backward: boolean;
 }
 
 export interface CadImage {

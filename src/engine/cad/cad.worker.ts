@@ -9,6 +9,7 @@ import { complexSpec, applyComplexLinetypes } from './complexLt';
 import { dimStylesFromDxf, dimStylesFromDoc } from './dimStyles';
 import { layoutList, buildLayout } from './layouts';
 import type { CadScene } from './types';
+import { ensureShxFonts } from './shxFonts';
 
 let ready: Promise<unknown> | null = null;
 let doc: any = null;
@@ -77,6 +78,13 @@ self.onmessage = async (ev: MessageEvent) => {
       doc = read(bytes);
       post({ id, type: 'progress', pct: 15, stage: 'parsed' });
       try { for (const b of doc.blocks()) if (b.isXref) xrefBlocks.set(b.name, b.xrefPath ?? null); } catch {}
+      // the old Arabic SHX fonts the text styles ask for, from the ones built in
+      try {
+        const c = doc.clone();
+        let names: string[] = [];
+        try { c.retainKinds([]); names = (c.toJSON()?.text_styles ?? []).flatMap((s: any) => [s.font, s.bigfont, s.big_font, ...Object.entries(s.props ?? {}).filter(([k]) => /big_?font/i.test(k)).map(([, v]) => v)].filter((v) => typeof v === 'string' && v)); } finally { c.free(); }
+        if (names.length) await ensureShxFonts(names, msg.fontBase ?? '');
+      } catch { /* drawn with the app font then */ }
       const r = buildCadSceneAux(doc, msg.name, {
         background: msg.background ?? [14, 15, 16],
         xrefBlocks,

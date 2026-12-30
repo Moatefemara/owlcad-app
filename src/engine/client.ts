@@ -37,7 +37,7 @@ let cad: RpcWorker | null = null;
 const cadWorker = () => (cad ??= new RpcWorker(() => new Worker(new URL('./cad/cad.worker.ts', import.meta.url), { type: 'module' })));
 
 export async function openCad(buffer: ArrayBuffer, name: string, background: [number, number, number], progress?: Progress): Promise<CadScene> {
-  const r = await cadWorker().call({ type: 'open', buffer, name, background }, [buffer], progress);
+  const r = await cadWorker().call({ type: 'open', buffer, name, background, fontBase: shxBase() }, [buffer], progress);
   return r.scene as CadScene;
 }
 export async function pickCad(x: number, y: number, tolerance: number) {
@@ -120,4 +120,9 @@ export function openRvt(buffer: ArrayBuffer, progress?: Progress): Promise<RvtRe
     w.onerror = (e) => { w.terminate(); clearTimeout(timer); if (done) resolve(done); else reject(new Error(e.message || 'rvt worker failed')); };
     w.postMessage({ type: 'DECODE_RVT', requestId: 1, buffer, wasmUrl, mode: 'geometry' }, [buffer]);
   });
+}
+
+/** where the built-in SHX fonts are served (public/fonts/shx) */
+function shxBase(): string {
+  try { return new URL('fonts/shx/', document.baseURI).href; } catch { return ''; }
 }

@@ -6,7 +6,7 @@ import type { CadScene } from '../engine/cad/types';
 import type { StyleResult } from '../engine/cad/styles';
 import { ACI } from '../engine/cad/aci';
 import { segmentStyles } from '../engine/cad/styles';
-import { CAP_TO_EM } from '../viewer2d/TextLayer';
+import { CAP_TO_EM, shxPath } from '../viewer2d/TextLayer';
 
 export const PAPERS: Record<string, [number, number]> = { A4: [297, 210], A3: [420, 297], A2: [594, 420], A1: [841, 594], A0: [1189, 841], Letter: [279.4, 215.9], Tabloid: [431.8, 279.4] };
 
@@ -201,6 +201,15 @@ export function plotToCanvas(scene: CadScene, st: StyleResult | null, o: PlotOpt
       ctx.save();
       ctx.translate(X(t.x), Y(t.y));
       ctx.rotate(-t.rot);
+      if (t.shx) {
+        ctx.scale(h, -h);
+        ctx.strokeStyle = `rgb(${c[0]},${c[1]},${c[2]})`;
+        ctx.lineWidth = Math.max(0.6, h * 0.05) / h;
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.stroke(shxPath(t));
+        ctx.restore();
+        continue;
+      }
       if (t.wf && Math.abs(t.wf - 1) > 1e-3) ctx.scale(t.wf, 1);
       ctx.font = `${(h * CAP_TO_EM).toFixed(2)}px ${FONT}`;
       ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`;

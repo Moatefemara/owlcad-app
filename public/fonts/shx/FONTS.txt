@@ -1,0 +1,205 @@
+Old Arabic AutoCAD SHX fonts built into OWLCAD so drawings that use them
+(SOSA.SHX / XARAB.SHX, known in Egyptian offices as «خط السوسة», and their
+relatives) are drawn with their own strokes. Collected from public CAD font
+collections. Each line: file, what the font says about itself (shape 0).
+Copyright in each font stays with its authors.
+
+1-arab1a.shx       nosakhi single stroke by markarian
+1-arab1b.shx       
+1kufi.shx          KUFI DOUBLE WRITTEN:MOHAMED EL HARRAS 1990
+1naskh2.shx        Naskh2 TiTle-GAAA 3/3/90
+a-arab1b.shx       nosakhi double stroke by markarian
+a-arab2.shx        font
+a-kufi-s.shx       font KUFI SOLID- Written :Mohamed El Harras-1990
+a-kufi2.shx        arabic font - open 01/01/90
+aarb.shx           dddd.
+ar-dim.shx         ar-dim
+arab-2.shx         ARAB-1
+arab-3.shx         ARAB-2  developed on CAD by AMR A.ISLAM 25-12-89
+arab-4.shx         ARABIC 28/8/86
+arab-6.shx         UFUKI
+arab-com.shx       a2
+arab-iso.shx       ISO
+arab11.shx         KUFI1
+arab13.shx         Q
+arab15.shx         bakri 11/1/1988
+arab16.shx         jadid by mogahed 29-10-91 09:05pm
+arab2eng.shx       altarab
+arab3.shx          Q
+arab4.shx          Q
+arab5.shx          b
+arab5mc.shx        ar
+arab6mc.shx        ar
+arabanti.shx       ANTI
+arabdbl3.shx       
+arabdblw.shx       MADINA WRITTEN:MOHAMED EL HARRAS 1990
+arabdim.shx        Arab dimension 22/07/89
+arabfnt.shx        Arabic-DIM by Arabesque Software
+arabhol.shx        b
+arabhol1.shx       b
+arabia.shx         Arabia Outline (c) SuperCAD Systems 1992 B-00042
+arabic-1.shx       MEDHAT   Font 1/20/87
+arabic.shx         width = 0
+arabic1.shx        ar
+arabic10.shx       arabic font - naskh open
+arabic11.shx        ALY EL-TOWAYER & AMR ISLAM - ACAD ARABIC FONT (JADID) 10/88
+arabic2.shx        width = 0
+arabica.shx        ARABICA
+arabica1.shx       EXTENDED FONT
+arabiso1.shx       iso
+arabkof2.shx       KUFI1
+arabn.shx          Standard Font 11/27/85
+arabnas1.shx       Q
+arabquad.shx       Q
+arabslma.shx       SALMA_LIGHT
+arabstan.shx       width = 0
+arabtext.shx       ArabFont 11/27/85
+arabthl1.shx       THULUTH1
+arb.shx            ARABIC
+arb1.shx           ARABIC
+aya-arab.shx       Modified Arabic by Bylander
+arab100.shx        wafai font by BASSAM WAFAI
+arabhol1-2.shx     b
+arabic-2.shx       arabic font,developed by galen j. palma,june 13,1992,riyadh,k.s.a.
+arabic22.shx       ar
+arabic2r.shx       ar
+dthulth.shx        UFUKI
+egypt-arab.shx     wafai font by BASSAM WAFAI
+kufi-1.shx         UFUKI
+kufi1.shx          UFUKI
+kufi2.shx          UFUKI
+kufic.shx          Kufic Arabic Font, designed by Shouqi Y. Mukhtar June 1988
+kuficad.shx        
+naskh22.shx        UFUKI
+naskh2a.shx        Naskh2 TiTle-GAAA 3/3/90
+naskh3.shx         Naskh2 TiTle-GAAA 3/3/90
+naskhc.shx         farsi font,NaghshRayane 896965,1111
+naskhcad.shx       
+naskhf.shx         arabic font
+naskhn.shx         farsi font,chapi,written by Senobari 896965 NaghshRayane 2710
+naskho.shx         arabic font
+roqa.shx           UFUKI
+thulth.shx         THULTH
+ttarbi.shx         
+tvarbi.shx         
+vnarab.shx         
+xarab1.shx         NK 1/9/91 copyright 1991 by arch-TAREK FAROUK. tel-2571850 CAIRO
+xarb.shx           ahmed maher.
+xarab-a.shx        Naskh2 TiTle-GAAA 3/3/90
+y-arab.shx         nosakhi single stroke by markarian
+y-arab1b.shx       nosakhi double stroke by markarian
+arabtext1.shx      ArabFont 11/27/85
+
+Other file names that are byte-for-byte the same font:
+a-arab1a.shx           = 1-arab1a.shx
+a-kufi.shx             = 1kufi.shx
+ar-1.shx               = 1naskh2.shx
+ar-2.shx               = 1naskh2.shx
+ar.shx                 = 1naskh2.shx
+arab-11.shx            = a-arab2.shx
+arab-111.shx           = a-arab2.shx
+arab-2-2.shx           = arab-2.shx
+arab-3-2.shx           = arab-3.shx
+arab-4-2.shx           = aarb.shx
+arab-5.shx             = a-kufi2.shx
+arab-7.shx             = aarb.shx
+arab-azb.shx           = 1naskh2.shx
+arab-com-2.shx         = arab-com.shx
+arab-f.shx             = 1-arab1a.shx
+arab-kh.shx            = 1naskh2.shx
+arab-kh1.shx           = a-kufi2.shx
+arab-n.shx             = 1naskh2.shx
+arab-o.shx             = 1naskh2.shx
+arab-s.shx             = arab-iso.shx
+arab-x.shx             = a-arab1b.shx
+arab.shx               = a-arab1b.shx
+arab05.shx             = arab-4.shx
+arab07.shx             = arab-2.shx
+arab12.shx             = 1naskh2.shx
+arab14.shx             = arab-iso.shx
+arab18.shx             = 1kufi.shx
+arab19.shx             = a-kufi-s.shx
+arab1a.shx             = 1-arab1a.shx
+arab1b.shx             = a-arab1b.shx
+arab1mc.shx            = a-kufi2.shx
+arab2.shx              = arab11.shx
+arab2mc.shx            = 1naskh2.shx
+arab2x.shx             = a-arab2.shx
+arab3mc.shx            = arab-2.shx
+arab4mc.shx            = a-kufi2.shx
+arab6.shx              = arab-2.shx
+arab7.shx              = arab-2.shx
+arab8.shx              = arab11.shx
+arabb.shx              = 1naskh2.shx
+arabc-2.shx            = 1naskh2.shx
+arabc.shx              = 1naskh2.shx
+arabdbl1.shx           = 1naskh2.shx
+arabdbl2.shx           = a-arab1b.shx
+arabdbln.shx           = aarb.shx
+arabdim-2.shx          = arabdim.shx
+arabi.shx              = 1naskh2.shx
+arabian.shx            = a-arab1b.shx
+arabic-a.shx           = a-arab2.shx
+arabic-q.shx           = arab-2.shx
+arabic0.shx            = arabic-1.shx
+arabic12.shx           = 1naskh2.shx
+arabic3.shx            = arab5mc.shx
+arabic4.shx            = aarb.shx
+arabic5.shx            = arab-3.shx
+arabic6.shx            = 1-arab1a.shx
+arabic7.shx            = a-arab1b.shx
+arabic8.shx            = arabic-1.shx
+arabic9.shx            = arab-4.shx
+arabic_q.shx           = arab-2.shx
+arabics.shx            = 1naskh2.shx
+arabkof1.shx           = arab11.shx
+arabnabl.shx           = arab-com.shx
+arabnas.shx            = arabnas1.shx
+arabnas2.shx           = arabnas1.shx
+arabnas3.shx           = arab13.shx
+arabnas9.shx           = arab13.shx
+arabnum.shx            = a-arab1b.shx
+arabs.shx              = arab-iso.shx
+arabsin1.shx           = arab-3.shx
+arabsin2.shx           = arab-iso.shx
+arabsin3.shx           = a-arab2.shx
+arabsld1.shx           = arab16.shx
+arabtxt.shx            = 1naskh2.shx
+arabx.shx              = aarb.shx
+araby.shx              = arab-3.shx
+arb0.shx               = arab-3.shx
+b-arab1a.shx           = 1-arab1a.shx
+dnaskh.shx             = arab-6.shx
+fnaskh2.shx            = 1naskh2.shx
+kkufi.shx              = 1kufi.shx
+kufi-sld.shx           = a-kufi-s.shx
+kufi.shx               = 1kufi.shx
+kufi3.shx              = a-kufi2.shx
+kufid.shx              = a-kufi2.shx
+kufii.shx              = 1kufi.shx
+kufis.shx              = arab-2.shx
+m-arab.shx             = 1naskh2.shx
+naskh-.shx             = 1naskh2.shx
+naskh-2.shx            = 1naskh2.shx
+naskh.shx              = 1naskh2.shx
+naskh2.shx             = 1naskh2.shx
+naskh2d.shx            = 1naskh2.shx
+naskhd.shx             = naskhc.shx
+naskhfnew.shx          = naskhf.shx
+naskhs.shx             = 1-arab1a.shx
+sosa.shx               = aarb.shx
+tvarbi__.shx           = tvarbi.shx
+x-arab.shx             = aarb.shx
+x-arab1.shx            = aarb.shx
+x-arab1a-a.shx         = a-arab1b.shx
+x-arab1a.shx           = 1-arab1a.shx
+x-arab1b-b.shx         = a-arab1b.shx
+x-arab1b.shx           = a-arab1b.shx
+x_arab1a.shx           = 1-arab1a.shx
+x_arab1b.shx           = a-arab1b.shx
+xarab.shx              = aarb.shx
+xarab1b.shx            = a-arab1b.shx
+xarb-b1.shx            = a-arab1b.shx
+xarb1.shx              = aarb.shx
+y-arab1a.shx           = arab2eng.shx
+zz-arab.shx            = aya-arab.shx

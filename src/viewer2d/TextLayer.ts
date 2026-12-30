@@ -99,9 +99,13 @@ export class TextLayer {
       if (px < minPx) continue;
       // rough cull with a radius of the text extent
       const lines = t.lines;
-      let maxLen = 0;
-      for (const l of lines) if (l.length > maxLen) maxLen = l.length;
-      const r = t.h * (Math.max(maxLen, 1) * 1.0 * t.wf + lines.length * PITCH + 2);
+      let r: number;
+      if (t.shxX) r = t.h * (Math.max(Math.abs(t.shxX[0]), Math.abs(t.shxX[1])) + 2);
+      else {
+        let maxLen = 0;
+        for (const l of lines) if (l.length > maxLen) maxLen = l.length;
+        r = t.h * (Math.max(maxLen, 1) * 1.0 * t.wf + lines.length * PITCH + 2);
+      }
       if (t.x + r < x0 || t.x - r > x1 || t.y + r < y0 || t.y - r > y1) continue;
       if (drawn++ > budget) break;
       this.drawOne(t, cam, opts);
@@ -127,6 +131,21 @@ export class TextLayer {
     const ctx = this.ctx;
     const [sx, sy] = cam.toScreen(t.x, t.y);
     const k = this.scaleF;
+    if (t.shx) {
+      // the drawing's own SHX font: its strokes, the way AutoCAD draws them
+      const s = t.h * cam.scale * k;
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(-t.rot);
+      ctx.scale(s, -s);
+      ctx.strokeStyle = this.colorOf(this.layerRgb ? this.layerRgb[t.layer] ?? t.color : t.color, opts.light, opts.colorMode);
+      ctx.lineWidth = Math.min(3, Math.max(1, s * 0.045)) / s;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke(shxPath(t));
+      ctx.restore();
+      return;
+    }
     const fontPx = t.h * cam.scale * CAP_TO_EM * k;
     const lines = this.wrapped(t);
     ctx.save();
@@ -155,4 +174,21 @@ export class TextLayer {
     }
     ctx.restore();
   }
+}
+
+const shxPaths = new WeakMap<CadText, Path2D>();
+/** the text's SHX strokes as one path, in units of its height (y up) */
+export function shxPath(t: CadText): Path2D {
+  let p = shxPaths.get(t);
+  if (p) return p;
+  p = new Path2D();
+  const g = t.shx!;
+  let lx = NaN, ly = NaN;
+  for (let i = 0; i + 3 < g.length; i += 4) {
+    if (g[i] !== lx || g[i + 1] !== ly) p.moveTo(g[i], g[i + 1]);
+    p.lineTo(g[i + 2], g[i + 3]);
+    lx = g[i + 2]; ly = g[i + 3];
+  }
+  shxPaths.set(t, p);
+  return p;
 }

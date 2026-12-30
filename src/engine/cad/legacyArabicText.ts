@@ -60,7 +60,8 @@ const KEY_TO_ARABIC: Record<string, string> = {
   ',': 'و',
   '.': 'ز',
   '/': 'ظ',
-  '`': 'ّ',
+  // the key left of 1 is ذ on the Arabic (101) layout; Shift on it is the shadda
+  '`': 'ذ',
 };
 
 /**
@@ -103,6 +104,49 @@ const SHIFTED_PUNCT_TO_ARABIC: Record<string, string> = {
 const CAPITAL_EXCEPTIONS: Record<string, string> = {
   X: 'أ',
 };
+
+/**
+ * Codes above 127 that the Egyptian Arabic SHX fonts (sosa and its relatives)
+ * use for letters the keyboard layout has no key for, by byte. Seen in a door
+ * schedule drawn with sosa: "j,wd\x9F" is "توصيف" (0x9F = ف at the end of a
+ * word) and "H\x92f,HF" is "الأبواب" (0x92 = لأ). The reader hands these over
+ * as the Windows-1252 character of the byte ("Ÿ", "’"), or, in a drawing whose
+ * code page is Arabic, as the Windows-1256 letter of the same byte, so both
+ * are turned back into the byte first.
+ */
+const HIGH_BYTE_TO_ARABIC: Record<number, string> = {
+  // read from the glyphs of SOSA.SHX (= XARAB.SHX) and XARB.SHX themselves
+  0x7f: 'ه', 0x8c: 'ه', 0x8d: 'ه',
+  0x91: 'لأ', 0x92: 'لأ',
+  0x96: 'ص', 0x98: 'ض', 0x9a: 'ح', 0x9c: 'ف', 0x9d: 'خ', 0x9e: 'ق', 0x9f: 'ف',
+  0xa4: 'لآ', 0xa5: 'لآ', 0xa7: 'ى',
+  0xb0: 'ج', 0xb1: 'ح', 0xb2: 'خ',
+  0xca: 'ك', 0xe2: 'م', 0xe5: 'ي', 0xeb: 'ئ', 0xee: 'ء',
+  0xe8: 'Ø', 0xed: 'Ø', 0xf1: '±', 0xf6: '÷',
+};
+
+/** SOSA / XARAB / XARB draw n and N as آ, and x as أ (their glyphs, not the keyboard's ى and ء) */
+const SOSA_FAMILY = /\b(sosa|x_?-?arab\w*|xarb\w*|aarb)(\.shx)?\b/i;
+const SOSA_LETTERS: Record<string, string> = { n: 'آ', N: 'آ', x: 'أ', X: 'أ' };
+
+const CP1252_HIGH = '\u20AC\u0081\u201A\u0192\u201E\u2026\u2020\u2021\u02C6\u2030\u0160\u2039\u0152\u008D\u017D\u008F\u0090\u2018\u2019\u201C\u201D\u2022\u2013\u2014\u02DC\u2122\u0161\u203A\u0153\u009D\u017E\u0178';
+let cp1256Rev: Map<string, number> | null = null;
+/** The byte a non-ASCII character came from, read either as Windows-1252 or as Windows-1256; -1 when it can't have come from one byte. */
+export function legacyByteOf(ch: string): number {
+  const c = ch.codePointAt(0) ?? 0;
+  if (c < 0x80) return c;
+  if (c >= 0xa0 && c <= 0xff) return c;
+  const i = CP1252_HIGH.indexOf(ch);
+  if (i >= 0) return 0x80 + i;
+  if (!cp1256Rev) {
+    cp1256Rev = new Map();
+    try {
+      const dec = new TextDecoder('windows-1256');
+      for (let b = 0x80; b <= 0xff; b += 1) { const u = dec.decode(new Uint8Array([b])); if (u && u !== '\uFFFD') cp1256Rev.set(u, b); }
+    } catch { /* engines without the table */ }
+  }
+  return cp1256Rev.get(ch) ?? -1;
+}
 
 /** Arabic tatweel (kashida), drawn by '_' inside a word in these fonts. */
 const TATWEEL = '\u0640';
@@ -151,14 +195,14 @@ export function decodeCp1256(text: string): string {
  */
 function arabicFontHint(fontOrStyleName?: string): boolean {
   if (!fontOrStyleName) return false;
-  return /arab|عرب|xarb|(^|[^a-z])arb|sosa|nask|kufi|farsi|simplex_ar|(^|[^a-z])ar[._-]/i.test(fontOrStyleName);
+  return /arab|عرب|xarb|(^|[^a-z])arb|sosa|suss|nask|kufi|farsi|thuluth|roqa|ruq|diwan|simplex_ar|(^|[^a-z])ar[._-]|(^|[^a-z])(ar|arb)\d*\.shx$/i.test(fontOrStyleName);
 }
 
 /**
  * Maps a string of Latin keys back to Arabic.
  * Returns the coverage ratio so callers can decide whether to trust it.
  */
-export function transliterateArabicKeyboard(text: string): { text: string; confidence: number } {
+export function transliterateArabicKeyboard(text: string, sosa = false): { text: string; confidence: number } {
   const chars = Array.from(collapseOverprintedPairs(text));
   const mapsToLetter = (ch: string | undefined): boolean => {
     if (!ch) return false;
@@ -181,6 +225,16 @@ export function transliterateArabicKeyboard(text: string): { text: string; confi
       i = j - 1;
       continue;
     }
+    if (ch.charCodeAt(0) > 0x7e) {
+      const b = legacyByteOf(ch);
+      const hi = b >= 0 ? HIGH_BYTE_TO_ARABIC[b] : undefined;
+      if (hi) { out += hi; mapped += 1; considered += 1; continue; }
+      // an Arabic letter the reader already decoded from the code page stays as it is
+      if (ARABIC_RANGE.test(ch)) { out += ch; mapped += 1; considered += 1; continue; }
+      considered += 1;
+      out += ch;
+      continue;
+    }
     const lower = ch.toLowerCase();
     const isLetter = /[a-z]/.test(lower);
     // Punctuation keys are letters only inside words. Next to a digit they are
@@ -188,6 +242,12 @@ export function transliterateArabicKeyboard(text: string): { text: string; confi
     // not become "1ز00", nor "2/3" become "2ظ3".
     if (!isLetter && (/[0-9]/.test(chars[i - 1] ?? '') || /[0-9]/.test(chars[i + 1] ?? ''))) {
       out += ch;
+      continue;
+    }
+    if (sosa && SOSA_LETTERS[ch]) {
+      out += SOSA_LETTERS[ch];
+      mapped += 1;
+      considered += 1;
       continue;
     }
     if (CAPITAL_EXCEPTIONS[ch]) {
@@ -246,14 +306,38 @@ function hasArabicArticleKeys(text: string): boolean {
 export function recoverLegacyArabic(
   raw: string,
   styleHint?: string,
-  options: { styleProvenArabic?: boolean } = {}
+  options: { styleProvenArabic?: boolean; mode?: 'auto' | 'arabic' | 'latin'; backward?: boolean; rtlFont?: boolean } = {}
+): LegacyArabicResult {
+  const r = recoverInner(raw, styleHint, options);
+  // These fonts draw the string right to left (their glyphs advance to the left),
+  // and a "backwards" style mirrors it: either way whoever typed it put the
+  // closing bracket first to see "(م)", so read logically the pair is swapped.
+  // Both at once cancel out.
+  const rtl = options.rtlFont ?? r.method === 'keyboard';
+  if (r.method !== 'none' && rtl !== !!options.backward) r.text = r.text.replace(/[()]/g, (c) => (c === '(' ? ')' : '('));
+  return r;
+}
+
+/** Latin key letters with a few Arabic letters in between: a legacy string whose high bytes were decoded through an Arabic code page. */
+function mixedLegacy(text: string): boolean {
+  const latin = (text.match(/[a-z]/gi) ?? []).length;
+  const arabic = (text.match(/[\u0600-\u06FF]/g) ?? []).length;
+  return latin >= 3 && arabic > 0 && latin >= arabic * 2;
+}
+
+function recoverInner(
+  raw: string,
+  styleHint: string | undefined,
+  options: { styleProvenArabic?: boolean; mode?: 'auto' | 'arabic' | 'latin' }
 ): LegacyArabicResult {
   const text = raw ?? '';
-  if (!text.trim()) return { text, method: 'none', confidence: 0 };
-  if (containsArabic(text)) return { text, method: 'none', confidence: 1 };
+  if (!text.trim() || options.mode === 'latin') return { text, method: 'none', confidence: 0 };
+  const forced = options.mode === 'arabic';
+  const styleArabic = forced || options.styleProvenArabic === true || arabicFontHint(styleHint);
+  if (containsArabic(text) && !(styleArabic && mixedLegacy(text))) return { text, method: 'none', confidence: 1 };
 
   // 1. cp1256: the bytes are Arabic, the reader kept them as Latin-1.
-  if (LATIN1_HIGH.test(text)) {
+  if (LATIN1_HIGH.test(text) && !styleArabic) {
     const decoded = decodeCp1256(text);
     if (containsArabic(decoded)) {
       return { text: decoded, method: 'cp1256', confidence: 1 };
@@ -261,20 +345,42 @@ export function recoverLegacyArabic(
   }
 
   // 2. Arabic keyboard layout: Latin keys that were Arabic glyphs.
-  const isAscii = !/[^\x20-\x7e]/.test(text);
-  if (!isAscii) return { text, method: 'none', confidence: 0 };
+  // Characters above 127 are allowed only when each could have come from one byte.
+  const fromBytes = Array.from(text).every((ch) => ch.charCodeAt(0) <= 0x7e || legacyByteOf(ch) >= 0);
+  if (!fromBytes) return { text, method: 'none', confidence: 0 };
+  if (!styleArabic && /[^\x20-\x7e]/.test(text)) return { text, method: 'none', confidence: 0 };
   // Digits and symbols alone carry no Arabic: a dimension "1.20" or a phone
   // number in an Arabic style is left exactly as it is.
   if (!/[a-z]/i.test(text)) return { text, method: 'none', confidence: 0 };
 
   // Tags, block names and codes are Latin by design ("DOOR_NO", "A-101").
   // Recovering those would corrupt real identifiers, so they are left alone.
-  const looksLikeIdentifier = /_/.test(text) && text === text.toUpperCase() && !options.styleProvenArabic;
+  const looksLikeIdentifier = /_/.test(text) && text === text.toUpperCase() && !options.styleProvenArabic && !forced;
   if (looksLikeIdentifier) return { text, method: 'none', confidence: 0 };
+  // Real Latin inside an Arabic style: codes and materials ("D1", "PVC", "HPL",
+  // "WN3") are short all-caps words or letters with digits. Those words are kept
+  // and only the rest of the string is mapped.
+  if (styleArabic && /\s/.test(text.trim())) {
+    const parts = text.split(/(\s+)/);
+    const keep = (w: string) => /^[A-Z]{2,5}$/.test(w) || /^[A-Z]{1,3}[-.]?\d+[A-Z]?$/i.test(w) || /^[\d.,/x*+\-]+$/i.test(w);
+    if (parts.some((w) => w.trim() && keep(w)) && parts.some((w) => w.trim() && !keep(w))) {
+      let changed = false; let conf = 0; let n = 0;
+      const out = parts.map((w) => {
+        if (!w.trim() || keep(w)) return w;
+        const r = recoverInner(w, styleHint, options);
+        n += 1; conf += r.confidence;
+        if (r.method !== 'none') { changed = true; return r.text; }
+        return w;
+      });
+      if (changed) return { text: out.join(''), method: 'keyboard', confidence: n ? conf / n : 1 };
+    }
+  }
 
-  const { text: mapped, confidence } = transliterateArabicKeyboard(text);
-  const trusted = options.styleProvenArabic === true || arabicFontHint(styleHint) || hasArabicArticleKeys(text);
-  if (trusted && confidence >= 0.8 && containsArabic(mapped)) {
+  const { text: mapped, confidence } = transliterateArabicKeyboard(text, SOSA_FAMILY.test(styleHint ?? ''));
+  const trusted = styleArabic || hasArabicArticleKeys(text);
+  const floor = forced ? 0.5 : 0.8;
+  if (/^[A-Z]{1,5}$/.test(text) || /^[A-Z]{1,3}[-.]?\d+[A-Z]?$/i.test(text)) return { text, method: 'none', confidence };
+  if (trusted && confidence >= floor && containsArabic(mapped)) {
     return { text: mapped, method: 'keyboard', confidence };
   }
   return { text, method: 'none', confidence };
@@ -299,7 +405,7 @@ export function collectArabicKeyboardStyles(
     if (transliterateArabicKeyboard(text).confidence < 0.8) continue;
     const entry = hits.get(style) ?? { count: 0, shx: false };
     entry.count += 1;
-    entry.shx = entry.shx || /\.shx$/i.test(font ?? '');
+    entry.shx = entry.shx || /\.shx$/i.test(font ?? '') || arabicFontHint(font);
     hits.set(style, entry);
   }
   const proven = new Set<string>();
