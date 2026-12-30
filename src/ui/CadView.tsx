@@ -364,6 +364,9 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
       sceneRef.current = r.scene;
       setSceneSt(r.scene);
       layoutCache.current.clear();
+      // the order of drawing edits and markup steps, so U undoes whichever came last
+      if (r.ops.length > editsRef.current.length) actLog.current.push('e');
+      else if (r.ops.length < editsRef.current.length) { const i = actLog.current.lastIndexOf('e'); if (i >= 0) actLog.current.splice(i, 1); }
       editsRef.current = r.ops;
       setEdits(r.ops);
       persist();
@@ -501,6 +504,8 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
   H.current.restoreEdits = async (ops: EditOp[]) => { if (await runEdit(null, ops, false, true)) toast(t('editsRestored')); };
   /** OWLCAD dimensions erased together with drawing objects, so undoing the erase brings them back */
   const erasedDims = useRef<{ at: number; dims: Measurement[] }[]>([]);
+  const actLog = useRef<('e' | 'm')[]>([]);
+  const mkDepth = useRef(0);
   const undoEdit = () => {
     const n = editsRef.current.length;
     if (!n) return;
@@ -854,7 +859,13 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
       onNeedBaseDim: () => toast(t('needBaseDim')),
       onToolPoints: (n) => setDraftN(n),
       onMarkupNote: (p) => { setNoteAt(p); setNoteText(''); },
-      onHistory: () => { persist(); refresh(); },
+      onHistory: () => {
+        const d = viewer.current?.undoDepth ?? 0;
+        if (d > mkDepth.current) actLog.current.push('m');
+        else if (d < mkDepth.current) { const i = actLog.current.lastIndexOf('m'); if (i >= 0) actLog.current.splice(i, 1); }
+        mkDepth.current = d;
+        persist(); refresh();
+      },
       onRadiusPick: async (p, tol) => {
         try {
           const r = await pickCad(p.x, p.y, tol);
@@ -1300,7 +1311,7 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
         break;
       }
       case 'model': showLayout(null); break;
-      case 'undo': v.undo(); break;
+      case 'undo': if (v.draft.length) v.undo(); else if (actLog.current[actLog.current.length - 1] === 'e' || (!v.canUndo && editsRef.current.length)) undoEdit(); else v.undo(); break;
       case 'redo': v.redo(); break;
       case 'refs': setPanel('refs'); break;
       case 'export': exportAs(a.f); break;

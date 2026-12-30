@@ -1161,6 +1161,8 @@ export class Viewer2D {
     this.ev.onHistory?.();
     this.drawOverlay();
   }
+  /** how many markup and measurement steps can be undone */
+  get undoDepth() { return this.undoStack.length; }
   get canUndo() { return this.draft.length > 0 || this.undoStack.length > 0; }
   get canRedo() { return this.redoStack.length > 0; }
   /** OWLCAD dimensions in the selection, drawn highlighted */

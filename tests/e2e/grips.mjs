@@ -151,7 +151,9 @@ try {
   const ae = g.find((q) => q.kind === 'end');
   if (ae) {
     await drag(await S(ae.x, ae.y), await S(...W(45, 16)));
-    g = await select('mirrored arc', ...W(42, 13), [...W(40, 8), ...W(50, 18)]);
+    // the arc now runs from 60° to 90°: tap it at 75°
+    g = await select('mirrored arc', ...W(45 + 3 * Math.cos(1.309), 13 + 3 * Math.sin(1.309)), [...W(40, 8), ...W(50, 18)]);
+    check('mirrored arc: end lands where the finger let go', g.some((q) => q.kind === 'end' && near(q, ...W(45, 16), 0.15)));
     onLines('mirrored arc after drag', g, 0.05);
   }
   cap('g04-arcs');
