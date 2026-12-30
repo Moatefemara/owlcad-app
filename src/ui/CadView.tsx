@@ -1246,7 +1246,8 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
       case 'extents': v.zoomExtents(); break;
       case 'zoom': v.zoomBy(a.f); break;
       case 'zoomwin': selectTool('zoomwin'); break;
-      case 'tool': selectTool(a.t); break;
+      // ESC as in AutoCAD: ends the command and drops the selection and its grips
+      case 'tool': if (a.clear && viewer.current?.tool === 'select') H.current.clear?.(); selectTool(a.t); break;
       case 'dimedit': {
         const vv = viewer.current;
         const dm = vv?.measurements.filter((m) => m.kind.startsWith('dim')).pop();
@@ -1563,9 +1564,9 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
             {canLen && (
               <div class="row gap rot-in">
                 <span class="lbl">{t('lenL')}</span>
-                <input class="search" inputMode="decimal" dir="ltr" data-act="grip-len" value={gripTyped.len} onInput={(ev) => setGripTyped({ ...gripTyped, len: (ev.target as HTMLInputElement).value })} onKeyDown={(ev) => { if (ev.key === 'Enter') gripByTyped(); }} />
+                <input class="search" inputMode="decimal" dir="ltr" data-act="grip-len" value={gripTyped.len} onInput={(ev) => { const len = (ev.target as HTMLInputElement).value; setGripTyped((g) => ({ ...g, len })); }} onKeyDown={(ev) => { if (ev.key === 'Enter') gripByTyped(); }} />
                 {e.kind.type !== 'circle' && e.kind.type !== 'arc' && <><span class="lbl">{t('angL')}</span>
-                <input class="search" inputMode="decimal" dir="ltr" data-act="grip-ang" value={gripTyped.ang} onInput={(ev) => setGripTyped({ ...gripTyped, ang: (ev.target as HTMLInputElement).value })} onKeyDown={(ev) => { if (ev.key === 'Enter') gripByTyped(); }} /></>}
+                <input class="search" inputMode="decimal" dir="ltr" data-act="grip-ang" value={gripTyped.ang} onInput={(ev) => { const ang = (ev.target as HTMLInputElement).value; setGripTyped((g) => ({ ...g, ang })); }} onKeyDown={(ev) => { if (ev.key === 'Enter') gripByTyped(); }} /></>}
                 <button class="chip on" data-act="grip-apply" onClick={gripByTyped}><Icon name="check" size={16} /></button>
               </div>
             )}

@@ -1,7 +1,7 @@
 /** AutoCAD-style command aliases for the 2D viewer. */
 export type CmdAction =
   | { a: 'extents' } | { a: 'zoom'; f: number } | { a: 'zoomwin' }
-  | { a: 'tool'; t: 'dist' | 'chain' | 'area' | 'angle' | 'coord' | 'radius' | 'calib' | 'select' | 'pen' | 'hl' | 'line' | 'rect' | 'ellipse' | 'cloud' | 'arrow' | 'note' | 'dimlin' | 'dimali' | 'dimang' | 'dimrad' | 'dimdia' | 'dimcont' | 'dimbase' | 'selbox' | 'areatap' }
+  | { a: 'tool'; clear?: boolean; t: 'dist' | 'chain' | 'area' | 'angle' | 'coord' | 'radius' | 'calib' | 'select' | 'pen' | 'hl' | 'line' | 'rect' | 'ellipse' | 'cloud' | 'arrow' | 'note' | 'dimlin' | 'dimali' | 'dimang' | 'dimrad' | 'dimdia' | 'dimcont' | 'dimbase' | 'selbox' | 'areatap' }
   | { a: 'dimedit' } | { a: 'units'; u: string }
   | { a: 'layers' } | { a: 'layer'; op: 'on' | 'off' | 'iso'; name: string } | { a: 'alllayers'; on: boolean }
   | { a: 'find'; q: string } | { a: 'text'; on?: boolean } | { a: 'grid'; on?: boolean } | { a: 'snap'; on?: boolean }
@@ -263,7 +263,8 @@ export function parseCommand(raw: string): CmdAction | null {
     case 'D': case 'DST': case 'DDIM': case 'DIMSTYLE': return { a: 'dimstyle' };
     case 'RE': case 'REGEN': case 'REDRAW': case 'R': return { a: 'regen' };
     case 'OP': case 'OPTIONS': case 'SET': return { a: 'settings' };
-    case 'ESC': case 'P': case 'PAN': case 'CANCEL': return { a: 'tool', t: 'select' };
+    case 'ESC': case 'CANCEL': return { a: 'tool', t: 'select', clear: true };
+    case 'P': case 'PAN': return { a: 'tool', t: 'select' };
   }
   return null;
 }
