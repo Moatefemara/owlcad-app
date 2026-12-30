@@ -1,5 +1,6 @@
 // Mobile Chrome test of the 2.1–2.3 features on the pro fixture.
 // Usage: node tests/e2e/pro.mjs <baseUrl> <fixturesDir> <outDir>
+import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,7 +13,7 @@ const browser = await chromium.launch({
   channel: process.env.E2E_CHANNEL || 'chrome',
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 });
-const ctx = await browser.newContext({ viewport: { width: 412, height: 892 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ar-EG' });
+const ctx = await browser.newContext({ acceptDownloads: true, viewport: { width: 412, height: 892 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ar-EG' });
 const page = await ctx.newPage();
 page.on('console', (m) => { if (m.type() === 'error') report.errors.push(`[${m.type()}] ${m.text()}`); });
 page.on('pageerror', (e) => report.errors.push(`[pageerror] ${e.message}`));
@@ -33,6 +34,7 @@ const cmd = async (c) => {
   await page.keyboard.press('Enter');
   await wait(350);
 };
+let rec_xlsx = '';
 const canvasBox = async () => page.locator('.cv-overlay').boundingBox();
 
 await page.goto(base);
@@ -495,6 +497,10 @@ await step('take-off-and-tap-area', async () => {
   await wait(300);
   await shot('47-take-off');
   const len = await page.locator('.qto-cards b').first().innerText();
+  // the take-off as a real Excel workbook
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.locator('[data-act=qto-xlsx]').click()]);
+  const xp = await dl.path(); const head = readFileSync(xp).subarray(0, 2).toString('latin1');
+  rec_xlsx = `${dl.suggestedFilename()} ${head === 'PK' ? 'zip ok' : 'not a zip'} ${readFileSync(xp).length} bytes`;
   await page.locator('.sheet [data-act=areatap]').click();
   await wait(300);
   const b = await canvasBox();
@@ -509,7 +515,7 @@ await step('take-off-and-tap-area', async () => {
   }
   await shot('48-tap-area');
   await cmd('ESC');
-  return `${len} | ${toast}`;
+  return `${len} | ${toast} | ${rec_xlsx}`;
 });
 
 await step('leader-and-arabic-mtext', async () => {
@@ -739,6 +745,21 @@ await step('loupe-and-precise-placing', async () => {
   await cmd('PRECISE OFF');
   await cmd('ESC');
   return `place button ${waiting}`;
+});
+
+await step('compare-revisions', async () => {
+  await cmd('ESC');
+  await cmd('ZE');
+  await wait(600);
+  await page.setInputFiles('input[data-kind=compare]', join(dir, 'OWLCAD-pro-test-rev2.dxf'));
+  await page.waitForSelector('[data-act=compare-chip]', { timeout: 30000 });
+  await wait(1200);
+  await shot('78-compare');
+  const chip = await page.locator('[data-act=compare-chip]').innerText();
+  if (await page.locator('[data-act=compare-zoom]').count()) { await page.locator('[data-act=compare-zoom]').click(); await wait(900); await shot('79-compare-zoom'); }
+  await page.locator('[data-act=compare-chip] .icon-btn').last().click();
+  await wait(400);
+  return chip.replace(/\s+/g, ' ');
 });
 
 await step('launch-screen', async () => {

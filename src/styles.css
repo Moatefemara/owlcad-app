@@ -311,6 +311,10 @@ select.search option { background: var(--sheet-bg); color: var(--white); }
 .calib-row .segmented { flex: 1; min-width: 220px; }
 .compare-chip { position: absolute; bottom: calc(var(--safe-b) + 84px); inset-inline-start: 10px; display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 12px; border-radius: 12px; font-size: 12px; z-index: 4; max-width: 70vw; }
 .compare-chip i { width: 10px; height: 10px; border-radius: 3px; background: #ff4d4f; flex: none; }
+.compare-chip i.rem { background: #2ec46e; }
+.compare-chip .cmp-legend { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.compare-chip .cmp-legend b { font-weight: 700; }
+.compare-chip .cmp-name { color: var(--muted); }
 .compare-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .viewer:has(.hintbar) .compare-chip { bottom: calc(var(--safe-b) + 150px); }
 .toolbar { overflow-x: auto; scrollbar-width: none; }

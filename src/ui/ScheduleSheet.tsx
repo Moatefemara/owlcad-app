@@ -1,3 +1,4 @@
+import { xlsx, measured, XLSX_MIME } from '../tools/xlsx';
 import { useMemo, useState } from 'preact/hooks';
 import type { BimIndex } from '../viewer3d/bimIndex';
 import { catLabel, propLabel } from '../viewer3d/bimIndex';
@@ -36,6 +37,14 @@ export function ScheduleSheet({ index, ov, lang, t, hidden, name, onSelect, onCl
   }, [index, cat, cols, itemized, ov, lang, hidden, sortCol, desc]);
   const label = (c: string) => (BASE_COLS as readonly string[]).includes(c) ? t(c === 'Family' ? 'family' : c === 'Type' ? 'typeName' : c === 'Level' ? 'levelL' : c === 'Mark' ? 'markL' : 'schedCount') : propLabel(c, lang);
   const total = rows.reduce((a, r) => a + r.ids.length, 0);
+  const exportXlsx = async () => {
+    try {
+      const head = cols.map((c) => label(c));
+      const body = rows.map((r) => r.cells.map((c) => (c.num !== null && !c.own ? measured(c.text) : c.text)));
+      await saveFile(`${name.replace(/\.[^.]+$/, '')} - ${cat}.xlsx`, xlsx([{ name: cat, rows: [head, ...body], header: [0], rtl: lang === 'ar' }]), XLSX_MIME);
+      toast(t('saved'));
+    } catch (e: any) { toast(`${t('failed')}: ${e?.message ?? e}`); }
+  };
   const exportCsv = async () => {
     try {
       await saveFile(`${name.replace(/\.[^.]+$/, '')} - ${cat}.csv`, new Blob([scheduleCsv(cols, rows, label)], { type: 'text/csv' }), 'text/csv');
@@ -70,7 +79,8 @@ export function ScheduleSheet({ index, ov, lang, t, hidden, name, onSelect, onCl
         </div>
         <p class="muted small">{t('schedTotal')}: {total.toLocaleString('en-US')} · {rows.length.toLocaleString('en-US')} {t('schedRows')}{rows.length > 1500 ? ` · ${t('schedFirst')}` : ''}</p>
         <div class="row gap">
-          <button class="btn primary" onClick={exportCsv}><Icon name="csv" size={18} />{t('schedCsv')}</button>
+          <button class="btn primary" data-act="sched-xlsx" onClick={exportXlsx}><Icon name="excel" size={18} />Excel</button>
+          <button class="btn ghost" onClick={exportCsv}><Icon name="csv" size={18} />{t('schedCsv')}</button>
         </div>
         <p class="muted small">{t('schedNote')}</p>
       </div>

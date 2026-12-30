@@ -5,6 +5,9 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import { analyze, ROLES, type Role, type Motion } from './pieces';
 import { classifyParts } from './partMaterials';
 import { pbrForName, type ElementFinish, type PartFinish } from './rvtFinish';
@@ -366,6 +369,7 @@ export class Viewer3D {
     if (this.gtao) { const d = this.renderer.getDrawingBufferSize(new THREE.Vector2()); this.gtao.setSize(Math.max(1, d.x), Math.max(1, d.y)); }
     this.camera.aspect = Math.max(1e-3, r.width / Math.max(1, r.height));
     this.camera.updateProjectionMatrix();
+    this.planMat.resolution.set(Math.max(1, r.width), Math.max(1, r.height));
     this.requestRender();
   }
 
@@ -724,6 +728,94 @@ export class Viewer3D {
     if (this.pickSaved) { this.clip = this.pickSaved.clip; this.applyClip(); this.animateTo(this.pickSaved.pos, this.pickSaved.target, 300); }
     this.pickSaved = null;
     this.onWalkPick?.(false);
+  }
+  // ---------------------------------------------------------------- level plan
+  /** a floor plan of the model: seen from straight above, cut at a height over the level, cut edges drawn heavy */
+  plan: null | { level: number; cutH: number } = null;
+  onPlan?: (on: boolean) => void;
+  private planSaved: null | { pos: THREE.Vector3; target: THREE.Vector3; clip: any; mode: DisplayMode; bg: BimBg; fov: number; ao: boolean | undefined; ground: boolean } = null;
+  private planLines: LineSegments2 | null = null;
+  private planMat = new LineMaterial({ color: 0x0b0c0e, linewidth: 2.4, worldUnits: false });
+  startPlan(level: number, cutH = 1.2) {
+    if (this.walk.on) this.stopWalk();
+    if (this.walkPick !== null) this.cancelPick();
+    if (!this.planSaved) {
+      this.planSaved = { pos: this.camera.position.clone(), target: this.controls.target.clone(), clip: { x: [...this.clip.x], y: [...this.clip.y], z: [...this.clip.z] }, mode: this.opts.mode, bg: this.opts.bg, fov: this.camera.fov, ao: this.opts.ao, ground: !!this.ground?.visible };
+      if (this.opts.mode !== 'edges') this.setMode('edges');
+      this.setBackground('light');
+      this.opts.ao = false;
+      this.controls.enableRotate = false;
+      this.controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN } as any;
+      this.controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN } as any;
+    }
+    if (this.ground) this.ground.visible = false;
+    this.plan = { level, cutH };
+    const b = this.box, sy = (b.max.y - b.min.y) || 1;
+    const cut = level + cutH;
+    this.clip = { x: [0, 1], y: [Math.max(0, (level - 0.08 - b.min.y) / sy), Math.min(1, Math.max(0.01, (cut - b.min.y) / sy))], z: [0, 1] };
+    this.applyClip();
+    this.buildPlanLines(cut - 0.003);
+    const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3());
+    this.camera.fov = 12; this.camera.updateProjectionMatrix();
+    const span = Math.max(s.x, s.z / Math.max(0.3, this.camera.aspect)) * 1.08;
+    const dist = span / (2 * Math.tan(THREE.MathUtils.degToRad(6)));
+    this.camera.up.set(0, 1, 0);
+    this.animateTo(new THREE.Vector3(c.x, cut + dist, c.z + dist * 0.0001), new THREE.Vector3(c.x, level, c.z), 380);
+    this.onPlan?.(true);
+    this.requestRender();
+  }
+  setPlanCut(cutH: number) { if (this.plan) { this.plan.cutH = cutH; this.startPlan(this.plan.level, cutH); } }
+  stopPlan() {
+    if (!this.plan) return;
+    const sv = this.planSaved!;
+    this.plan = null; this.planSaved = null;
+    if (this.planLines) { this.scene.remove(this.planLines); this.planLines.geometry.dispose(); this.planLines = null; }
+    this.controls.enableRotate = true;
+    this.controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN } as any;
+    this.controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN } as any;
+    this.opts.ao = sv.ao;
+    this.camera.fov = sv.fov; this.camera.updateProjectionMatrix();
+    this.clip = sv.clip; this.applyClip();
+    if (sv.mode !== this.opts.mode) this.setMode(sv.mode);
+    this.setBackground(sv.bg);
+    if (this.ground) this.ground.visible = sv.ground;
+    this.animateTo(sv.pos, sv.target, 320);
+    this.onPlan?.(false);
+  }
+  /** where every visible solid crosses the cut plane: the heavy lines of a plan */
+  private buildPlanLines(y: number) {
+    if (this.planLines) { this.scene.remove(this.planLines); this.planLines.geometry.dispose(); this.planLines = null; }
+    const out: number[] = [];
+    const v = new THREE.Vector3(), bb = new THREE.Box3();
+    this.root.updateMatrixWorld(true);
+    this.root.traverse((o: any) => {
+      if (!o.isMesh || o.userData.__cat === 'IFCSPACE' || /room|space|area/i.test(String(o.userData.__cat ?? ''))) return;
+      if ((o.userData.__mat as any)?.transparent && (o.userData.__mat as any)?.opacity < 0.35) return;
+      for (let q: any = o; q; q = q.parent) if (!q.visible) return;
+      const g = o.geometry as THREE.BufferGeometry;
+      if (!g.boundingBox) g.computeBoundingBox();
+      bb.copy(g.boundingBox!).applyMatrix4(o.matrixWorld);
+      if (bb.min.y > y || bb.max.y < y) return;
+      const pos = g.attributes.position; const idx = g.index; const m = o.matrixWorld;
+      const w = new Float32Array(pos.count * 3);
+      for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos as any, i).applyMatrix4(m); w[i * 3] = v.x; w[i * 3 + 1] = v.y; w[i * 3 + 2] = v.z; }
+      const n = idx ? idx.count : pos.count;
+      for (let t = 0; t + 2 < n; t += 3) {
+        const ia = idx ? idx.getX(t) : t, ib = idx ? idx.getX(t + 1) : t + 1, ic = idx ? idx.getX(t + 2) : t + 2;
+        const P = [ia, ib, ic]; const hits: number[] = [];
+        for (let e = 0; e < 3; e++) {
+          const p = P[e] * 3, q = P[(e + 1) % 3] * 3; const dp = w[p + 1] - y, dq = w[q + 1] - y;
+          if ((dp < 0) !== (dq < 0)) { const k = dp / (dp - dq); hits.push(w[p] + (w[q] - w[p]) * k, y, w[p + 2] + (w[q + 2] - w[p + 2]) * k); }
+        }
+        if (hits.length === 6) out.push(...hits);
+      }
+    });
+    if (!out.length) return;
+    const geo = new LineSegmentsGeometry(); geo.setPositions(out);
+    const r = this.host.getBoundingClientRect(); this.planMat.resolution.set(Math.max(1, r.width), Math.max(1, r.height));
+    this.planLines = new LineSegments2(geo, this.planMat);
+    this.planLines.renderOrder = 10;
+    this.scene.add(this.planLines);
   }
   /** start walking at a point, on the floor under it, facing the most open direction */
   startWalkAt(p: THREE.Vector3, level?: number | null) {

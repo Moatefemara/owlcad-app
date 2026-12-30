@@ -293,6 +293,12 @@ for (const f of files) {
         await sleep(2500);
         cap(`${tag}f-${f}-walk`);
         await evaluate("document.querySelector('[data-act=exit-walk]')?.click(); 1");
+        await sleep(1500);
+        await evaluate("document.querySelector('.toolbar [data-act=plan]')?.click(); 1");
+        await waitFor('[data-act=plan-bar]', 20000).catch(() => {});
+        await sleep(4000);
+        cap(`${tag}g-${f}-plan`);
+        await evaluate("document.querySelector('[data-act=exit-plan]')?.click(); 1");
       }
       await sleep(1200);
     }

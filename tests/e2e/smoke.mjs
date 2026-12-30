@@ -12,7 +12,7 @@ const browser = await chromium.launch({
   channel: process.env.E2E_CHANNEL || 'chrome',
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 });
-const ctx = await browser.newContext({ viewport: { width: 412, height: 892 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ar-EG' });
+const ctx = await browser.newContext({ acceptDownloads: true, viewport: { width: 412, height: 892 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ar-EG' });
 const page = await ctx.newPage();
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') report.errors.push(`[${m.type()}] ${m.text()}`); });
 page.on('pageerror', (e) => report.errors.push(`[pageerror] ${e.message}`));
@@ -91,6 +91,10 @@ for (const f of files) {
         await wait(400);
         await shot(`${tag}-b2-schedule`);
         rec.schedule = await page.locator('.sched-table tbody tr').count();
+        if (await page.locator('[data-act=sched-xlsx]').count()) {
+          const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.locator('[data-act=sched-xlsx]').click()]).catch(() => [null]);
+          rec.schedXlsx = dl ? dl.suggestedFilename() : 'no download';
+        }
         await page.keyboard.press('Escape');
         await wait(300);
       }
@@ -189,6 +193,17 @@ for (const f of files) {
       rec.bim.walk = await page.locator('.joystick').count();
       await page.locator('[data-act=exit-walk]').click();
       await wait(600);
+      // the level plan cut from the model
+      await page.locator('.toolbar [data-act=plan]').click();
+      await page.waitForSelector('[data-act=plan-bar]', { timeout: 10000 });
+      await wait(1500);
+      await shot(`${tag}-m-plan`);
+      rec.bim.plan = await page.evaluate(() => !!window.__owl3d?.planLines);
+      await page.locator('[data-act=plan-cut]').nth(2).click();
+      await wait(1200);
+      await shot(`${tag}-m2-plan-cut`);
+      await page.locator('[data-act=exit-plan]').click();
+      await wait(800);
       rec.bim.settings = await page.evaluate(() => { try { const s = JSON.parse(localStorage.getItem('owlcad.settings') || 'null'); return s && { bimMode: s.bimMode, bimColors: s.bimColors, bimBg: s.bimBg, bimGrid: s.bimGrid }; } catch { return null; } });
     }
     rec.ok = true;

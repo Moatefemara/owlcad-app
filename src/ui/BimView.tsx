@@ -88,6 +88,7 @@ export function BimView({ model, fileKey, lang, t, light, settings, set, onBack,
   const [walking, setWalking] = useState(false);
   const [sunHour, setSunHour] = useState(14);
   const [picking, setPicking] = useState<{ levels: number[]; i: number } | null>(null);
+  const [planning, setPlanning] = useState<{ levels: number[]; i: number; cut: number } | null>(null);
   /** walk: first choose where it starts on the plan of a level */
   const toggleWalk = () => {
     const vw = v.current; if (!vw) return; setPanel(null);
@@ -97,6 +98,14 @@ export function BimView({ model, fileKey, lang, t, light, settings, set, onBack,
     const levels = vw.walkLevels();
     setPicking({ levels, i: 0 });
     vw.startPick(levels[0] ?? 0);
+  };
+  const togglePlan = () => {
+    const vw = v.current; if (!vw) return; setPanel(null);
+    if (vw.plan) { vw.stopPlan(); return; }
+    cancelWin(); setSel(null); selRef.current = null; vw.select(null);
+    const levels = vw.walkLevels();
+    setPlanning({ levels, i: 0, cut: 1.2 });
+    vw.startPlan(levels[0] ?? 0, 1.2);
   };
   const viewsKey = `owlcad.views3d.${fileKey}`;
   const [poses, setPoses] = useState<{ name: string; pose: any }[]>(() => { try { return JSON.parse(localStorage.getItem(`owlcad.views3d.${fileKey}`) || '[]'); } catch { return []; } });
@@ -251,6 +260,7 @@ export function BimView({ model, fileKey, lang, t, light, settings, set, onBack,
     viewer.onZoomWindowEnd = () => setWinZoom(false);
     viewer.onWalkChange = (on) => setWalking(on);
     viewer.onWalkPick = (on) => { if (!on) setPicking(null); };
+    viewer.onPlan = (on) => { if (!on) { setPlanning(null); setMeasuring(false); } };
     viewer.onTap = (hit) => {
       if (measuringRef.current) {
         if (hit) viewer.addMeasurePoint(hit.point);
@@ -384,7 +394,7 @@ export function BimView({ model, fileKey, lang, t, light, settings, set, onBack,
           <small>{model.format.toUpperCase()} · {total.toLocaleString('en-US')} {t('elements')}{index?.levels.length ? ` · ${index.levels.length} ${t('byLevel')}` : ''}</small>
         </div>
         <button class={`icon-btn ${panel === 'zoom' ? 'on' : ''}`} data-act="zoom" onClick={(e) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); document.documentElement.style.setProperty('--zx', `${r.left + r.width / 2}px`); document.documentElement.style.setProperty('--zy', `${r.bottom + 8}px`); setPanel(panel === 'zoom' ? null : 'zoom'); }} aria-label={t('zoomMenu')}><Icon name="zoom" /></button>
-        <button class="icon-btn" data-act="browser" onClick={() => setPanel('browser')} aria-label={t('browser')}><Icon name="layers" /></button>
+        <button class={`icon-btn ${panel === 'views' ? 'on' : ''}`} data-act="views" onClick={(e) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); document.documentElement.style.setProperty('--zx', `${r.left + r.width / 2}px`); document.documentElement.style.setProperty('--zy', `${r.bottom + 8}px`); setPanel(panel === 'views' ? null : 'views'); }} aria-label={t('views')}><Icon name="views" /></button>
         <button class="icon-btn" data-act="more" onClick={() => setPanel('more')} aria-label={t('more')}><Icon name="more" /></button>
       </header>
 
@@ -459,8 +469,27 @@ export function BimView({ model, fileKey, lang, t, light, settings, set, onBack,
         </div>
       )}
 
-      <nav class={`toolbar glass ${walking ? 'hidden' : ''}`}>
-        <ToolButton icon="views" label={t('views')} active={panel === 'views'} onClick={() => setPanel(panel === 'views' ? null : 'views')} />
+      {planning && !walking && (
+        <div class="hintbar glass plan-bar" data-act="plan-bar">
+          <span class="hint">{t('planHint')}</span>
+          {planning.levels.length > 1 && (
+            <div class="row gap wrap rot-in">
+              {planning.levels.map((y, i) => <button class={`chip ${planning.i === i ? 'on' : ''}`} data-act="plan-level" onClick={() => { setPlanning({ ...planning, i }); v.current?.startPlan(y, planning.cut); }}>{t('levelN')} {i + 1} <small dir="ltr">{(y - planning.levels[0] >= 0 ? '+' : '') + (y - planning.levels[0]).toFixed(2)}</small></button>)}
+            </div>
+          )}
+          <div class="row gap wrap">
+            <span class="muted small">{t('cutAt')}</span>
+            {[0.9, 1.2, 1.5, 2.1].map((c) => <button class={`chip ${planning.cut === c ? 'on' : ''}`} data-act="plan-cut" onClick={() => { setPlanning({ ...planning, cut: c }); v.current?.setPlanCut(c); }}><span dir="ltr">{c.toFixed(1)} m</span></button>)}
+          </div>
+          <div class="hint-actions">
+            <button class={`chip ${measuring ? 'on' : ''}`} data-act="plan-measure" onClick={() => setMeasuring(!measuring)}><Icon name="ruler" size={16} />{t('measure')}</button>
+            <button class="chip" data-act="exit-plan" onClick={() => v.current?.stopPlan()}><Icon name="close" size={16} />{t('exitPlan')}</button>
+          </div>
+        </div>
+      )}
+
+      <nav class={`toolbar glass ${walking || planning ? 'hidden' : ''}`}>
+        <ToolButton act="plan" icon="plan" label={t('planShort')} active={!!planning} onClick={togglePlan} />
         <ToolButton icon="display" label={t('display')} active={panel === 'display'} onClick={() => setPanel(panel === 'display' ? null : 'display')} />
         <ToolButton icon="section" label={t('section')} active={panel === 'section' || clipActive} onClick={() => setPanel('section')} />
         <ToolButton icon="ruler" label={t('measure')} active={measuring} onClick={() => { cancelWin(); setMeasuring(!measuring); setPanel(null); }} />

@@ -1,3 +1,5 @@
+import { diffScenes } from '../engine/cad/diff';
+import { xlsx, measured, XLSX_MIME } from '../tools/xlsx';
 import { useEffect, useMemo, useRef, useState, useCallback } from 'preact/hooks';
 import type { CadScene, CadLayout } from '../engine/cad/types';
 import type { StyleResult } from '../engine/cad/styles';
@@ -131,6 +133,7 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
   const [viewName, setViewName] = useState('');
   const compareIn = useRef<HTMLInputElement>(null);
   const [compareName, setCompareName] = useState<string | null>(null);
+  const [compareStat, setCompareStat] = useState<{ added: number; removed: number; box: [number, number, number, number] | null } | null>(null);
 
   const persist = useCallback(() => {
     const v = viewer.current;
@@ -962,9 +965,16 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
     }
     return rows;
   };
-  const qtoExport = async (how: 'copy' | 'csv') => {
+  const qtoExport = async (how: 'copy' | 'csv' | 'xlsx') => {
     const rows = qtoRows();
     if (!rows.length) return;
+    if (how === 'xlsx') {
+      const header: number[] = [];
+      rows.forEach((r, i) => { if (r.length === 1) header.push(i, i + 1); });
+      const cells = rows.map((r) => r.map((c) => (typeof c === 'string' ? measured(c) : c)));
+      try { await saveFile(`${scene.name.replace(/\.[^.]+$/, '')}-QTO.xlsx`, xlsx([{ name: t('qto'), rows: [[scene.name], [], ...cells], header: header.map((i) => i + 2), title: scene.name, rtl: lang === 'ar' }]), XLSX_MIME); toast(t('saved')); } catch (e: any) { toast(`${t('failed')}: ${e?.message ?? e}`); }
+      return;
+    }
     if (how === 'copy') { try { await navigator.clipboard.writeText(rows.map((r) => r.join('\t')).join('\n')); toast(t('copied')); } catch {} return; }
     try { await saveFile(`${scene.name.replace(/\.[^.]+$/, '')}-QTO.csv`, new Blob([toCsv(rows)], { type: 'text/csv' }), 'text/csv'); toast(t('saved')); } catch (e: any) { toast(`${t('failed')}: ${e?.message ?? e}`); }
   };
@@ -1091,9 +1101,18 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
       for (const o of v.xrefs.filter((x) => x.key.startsWith('compare#'))) v.removeXref(o.key);
       const xs = await cadXref(await f.arrayBuffer(), f.name, bgColor(settings));
       const placed = placeXref(xs, [1, 0, 0, 1, 0, 0], scene.origin, f.name);
-      v.addXref({ key: `compare#${f.name}`, name: f.name, gpu: v.renderer.makeGpu(placed), scene: placed, visible: placed.layers.map(() => true), shown: true, tint: [255, 77, 79] });
+      // only what changed: red is new in the other drawing, green is gone from it
+      const d = diffScenes(scene, placed, f.name);
+      for (const [k, sc, tint] of [['rem', d.removed, [46, 196, 110]], ['add', d.added, [255, 77, 79]]] as const) {
+        if (sc.segs.length || sc.texts.length) v.addXref({ key: `compare#${k}#${f.name}`, name: f.name, gpu: v.renderer.makeGpu(sc), scene: sc, visible: sc.layers.map(() => true), shown: true, tint: [...tint] as [number, number, number] });
+      }
+      const added = d.addedSegs + d.addedTexts, removed = d.removedSegs + d.removedTexts;
+      const ex = [d.added, d.removed].filter((x) => x.segs.length).map((x) => x.extents);
+      const box: [number, number, number, number] | null = ex.length ? [Math.min(...ex.map((x) => x.minX)), Math.min(...ex.map((x) => x.minY)), Math.max(...ex.map((x) => x.maxX)), Math.max(...ex.map((x) => x.maxY))] : null;
+      setCompareStat({ added, removed, box });
       setCompareName(f.name);
       setPanel(null);
+      toast(added + removed ? `${t('compareFound')}: +${added} / −${removed}` : t('compareSame'));
     } catch (e: any) { toast(`${t('failed')}: ${String(e?.message ?? e).slice(0, 120)}`); }
     finally { setBusy(''); }
   };
@@ -1101,7 +1120,7 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
     const v = viewer.current;
     if (!v) return;
     for (const o of v.xrefs.filter((x) => x.key.startsWith('compare#'))) v.removeXref(o.key);
-    setCompareName(null);
+    setCompareName(null); setCompareStat(null);
   };
   const saveView = (name: string) => {
     const v = viewer.current;
@@ -1394,7 +1413,13 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
       )}
 
       {compareName && (
-        <div class="compare-chip glass"><i /><span dir="auto">{t('compareOn')}: {compareName}</span><button class="icon-btn sm" onClick={endCompare} aria-label={t('close')}><Icon name="close" size={16} /></button></div>
+        <div class="compare-chip glass" data-act="compare-chip">
+          <span class="cmp-legend"><i class="add" />{t('compareNew')} <b dir="ltr">{compareStat?.added ?? 0}</b></span>
+          <span class="cmp-legend"><i class="rem" />{t('compareGone')} <b dir="ltr">{compareStat?.removed ?? 0}</b></span>
+          <span class="cmp-name" dir="auto">{compareName}</span>
+          {compareStat?.box && <button class="icon-btn sm" data-act="compare-zoom" onClick={() => { const b = compareStat.box!; const pad = Math.max(b[2] - b[0], b[3] - b[1]) * 0.08 + 1e-3; viewer.current?.zoomToBox(b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad); }} aria-label={t('compareZoom')}><Icon name="zoom" size={16} /></button>}
+          <button class="icon-btn sm" onClick={endCompare} aria-label={t('close')}><Icon name="close" size={16} /></button>
+        </div>
       )}
 
       {(isDraw || isPickEdit) && (
@@ -1892,6 +1917,7 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
               </button>
             ))}
           </div>
+          <button class="pop-item" data-act="compare" onClick={() => { setPanel(null); compareIn.current?.click(); }}><Icon name="compare" /> {t('compare')}</button>
           <hr />
           <div class="mk-style">
             <div class="mk-colors">{MARKUP_COLORS.map((c) => <button class={`mk-sw ${settings.markupColor === c ? 'on' : ''}`} style={{ background: c }} onClick={() => set({ markupColor: c })} aria-label={c} />)}</div>
@@ -2048,7 +2074,8 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
             <div class="row gap wrap" style={{ marginTop: '10px' }}>
               <button class="btn ghost" onClick={qtoFromSelection}><Icon name="undo" size={18} /> {t('qtoSelection')}</button>
               <button class="btn ghost" data-act="qto-copy" onClick={() => qtoExport('copy')}><Icon name="copy" size={18} /> {t('copyTable')}</button>
-              <button class="btn ghost" data-act="qto-csv" onClick={() => qtoExport('csv')}><Icon name="csv" size={18} /> CSV / Excel</button>
+              <button class="btn primary" data-act="qto-xlsx" onClick={() => qtoExport('xlsx')}><Icon name="excel" size={18} /> Excel</button>
+              <button class="btn ghost" data-act="qto-csv" onClick={() => qtoExport('csv')}><Icon name="csv" size={18} /> CSV</button>
             </div>
           </div>
         </Sheet>

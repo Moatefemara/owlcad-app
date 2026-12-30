@@ -38,6 +38,8 @@ const P: Record<string, string> = {
   cube: 'M12 2 3 7v10l9 5 9-5V7l-9-5zM3 7l9 5 9-5M12 12v10',
   section: 'M4 4h16v16H4zM4 12h16M8 4v16',
   views: 'M12 2 3 7l9 5 9-5-9-5zM12 12v10M3 7v10l9 5',
+  excel: 'M4 3h11l5 5v13H4zM15 3v5h5M8 11l5 6M13 11l-5 6',
+  plan: 'M3 3h18v18H3zM3 12h7M14 12h7M10 3v5M10 12v9M14 12V8h7',
   display: 'M12 3a9 9 0 1 0 0 18V3z',
   text: 'M5 6V4h14v2M12 4v16M9 20h6',
   grid: 'M4 4h16v16H4zM4 10h16M4 16h16M10 4v16M16 4v16',
