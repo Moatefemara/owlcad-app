@@ -50,17 +50,18 @@ function tileTex() {
     // a faint unevenness inside the tile, then the joint around it
     const r = rnd(7);
     for (let i = 0; i < 900; i++) { const v = 120 + r() * 16; c.fillStyle = `rgb(${v},${v},${v})`; c.fillRect(r() * s, r() * s, 3, 3); }
-    c.fillStyle = 'rgb(40,40,40)';
-    const j = 3;
+    // the joint reads as a line at phone distance, so it is drawn wider than a real 3 mm joint
+    c.fillStyle = 'rgb(28,28,28)';
+    const j = 6;
     c.fillRect(0, 0, s, j); c.fillRect(0, 0, j, s);
-    c.fillStyle = 'rgb(150,150,150)'; c.fillRect(0, j, s, 1); c.fillRect(j, 0, 1, s);
+    c.fillStyle = 'rgb(156,156,156)'; c.fillRect(0, j, s, 2); c.fillRect(j, 0, 2, s);
   });
 }
 function woodTex() {
   return canvasTex('wood', (c, s) => {
     const r = rnd(11);
     for (let y = 0; y < s; y++) {
-      const v = 128 + Math.sin(y * 0.21 + Math.sin(y * 0.047) * 4) * 14 + (r() - 0.5) * 10;
+      const v = 128 + Math.sin(y * 0.21 + Math.sin(y * 0.047) * 4) * 24 + (r() - 0.5) * 14;
       c.fillStyle = `rgb(${v},${v},${v})`; c.fillRect(0, y, s, 1);
     }
     for (let i = 0; i < 40; i++) { const y = r() * s, v = 100 + r() * 20; c.fillStyle = `rgba(${v},${v},${v},0.5)`; c.fillRect(0, y, s, 1); }
@@ -83,7 +84,7 @@ export function applyLook(m: THREE.MeshStandardMaterial, l: Look): boolean {
   if (!tex) return false;
   // pattern size in metres along the face, and how strongly it shows
   const scale = l.kind === 'tile' ? new THREE.Vector2(l.w, l.h) : l.kind === 'wood' ? new THREE.Vector2(1.6, 0.42) : new THREE.Vector2(0.9, 0.9);
-  const amount = l.kind === 'tile' ? 0.42 : l.kind === 'wood' ? 0.55 : 0.4;
+  const amount = l.kind === 'tile' ? 0.5 : l.kind === 'wood' ? 0.7 : 0.45;
   m.onBeforeCompile = (sh) => {
     sh.uniforms.tLook = { value: tex };
     sh.uniforms.uLookScale = { value: scale };
