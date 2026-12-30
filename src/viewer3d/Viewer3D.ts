@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { cutWallOpenings } from './wallOpenings';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -386,10 +387,18 @@ export class Viewer3D {
   }
 
   // ---------------------------------------------------------------- loading
+  /** walls that got their door / window openings cut on load */
+  wallCuts = 0;
+
   async loadGlb(glb: ArrayBuffer) {
     const loader = new GLTFLoader();
     const gltf = await new Promise<any>((res, rej) => loader.parse(glb, '', res, rej));
     const model = gltf.scene as THREE.Object3D;
+    // doors and windows buried in solid box walls: cut their openings (Revit shows them cut)
+    try {
+      const catOf = (o: any) => String(o.userData?.ifcType ?? o.parent?.userData?.ifcType ?? '').toUpperCase();
+      this.wallCuts = cutWallOpenings(model, catOf);
+    } catch { this.wallCuts = 0; }
     let fake = 1_000_000;
     model.traverse((o: any) => {
       if (!o.isMesh) return;

@@ -89,6 +89,12 @@ function suggest(e: BimElement, mats: FileMat[]): PartFinish | undefined {
   // a wall, floor or ceiling type names its build-up: "Concrete slab 200mm"
   if (/^(Walls|Floors|Roofs|Ceilings|Structural)/.test(cat)) {
     const t = `${e.type} ${e.family}`.toLowerCase();
+    // block, brick and concrete walls, columns and beams are plastered and painted in the finished
+    // building, the way Revit shows them once painted: the model's own paint or plaster finish, else
+    // the viewer's light wall finish, never the grey of bare blocks
+    if (/^(Walls|Structural Columns|Structural Framing)/.test(cat) && /masonry|brick|block|concrete|cmu/.test(t)) {
+      return pf(findMat(mats, /kemazet|paint|emulsion|دهان/i, /plaster(?!.*board)|محار/i), 'suggested');
+    }
     for (const k of ['concrete', 'ceramic', 'gypsum', 'plaster', 'brick', 'masonry', 'timber', 'steel', 'marble', 'granite', 'stone', 'tile']) {
       if (!t.includes(k)) continue;
       const hit = mats.filter((x) => x.name.toLowerCase().includes(k)).sort((a, b) => Number(/^[A-Z0-9]{1,4}[ _-]/.test(b.name)) - Number(/^[A-Z0-9]{1,4}[ _-]/.test(a.name)))[0];
