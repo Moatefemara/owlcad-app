@@ -1,0 +1,198 @@
+{
+  "results": [
+    {
+      "name": "drawing opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "line: three grips",
+      "ok": true,
+      "detail": "start,end,mid"
+    },
+    {
+      "name": "line: no grip hidden under the panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "line: grips sit on the drawn lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "line: end grip lands where the finger let go",
+      "ok": true,
+      "detail": "12.00,3.00"
+    },
+    {
+      "name": "line after drag: grips sit on the drawn lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "line: undo puts the end back",
+      "ok": true,
+      "detail": "10.00,0.00"
+    },
+    {
+      "name": "polyline: grips sit on the drawn lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "polyline: no grip hidden under the panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "polyline: vertex lands where the finger let go",
+      "ok": true,
+      "detail": "0.00,10.00 12.00,11.00 10.00,16.00"
+    },
+    {
+      "name": "polyline: the other vertices stay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "polyline: add vertex",
+      "ok": true,
+      "detail": "3 → 4"
+    },
+    {
+      "name": "polyline: hot grip shows the length bar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "polyline: typed length and angle",
+      "ok": true,
+      "detail": "0.00,10.00 6.00,10.50 12.00,11.00 12.00,14.00"
+    },
+    {
+      "name": "closed polyline with an arc: grips sit on the drawn lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mirrored polyline: grips sit on the drawn lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mirrored polyline: vertex lands where the finger let go",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mirrored polyline after drag: grips sit on the drawn lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "arc: grips sit on the drawn lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mirrored arc: grips sit on the drawn lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mirrored arc: end lands where the finger let go",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mirrored arc after drag: grips sit on the drawn lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "circle: radius from the quadrant grip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "spline: control point grips",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "spline: control point moved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "block: base grip at its insertion point",
+      "ok": true,
+      "detail": "5.00,25.00"
+    },
+    {
+      "name": "block: moved by its base grip",
+      "ok": true,
+      "detail": "7.00,26.00"
+    },
+    {
+      "name": "explode: a line of the block takes its own grips",
+      "ok": true,
+      "detail": "start,end,mid"
+    },
+    {
+      "name": "exploded line: grips sit on the drawn lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "text: base grip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zoomed out: a tap still selects the line",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "edits are saved with the drawing",
+      "ok": true,
+      "detail": "9 edits"
+    }
+  ],
+  "log": [
+    "ok   drawing opens ",
+    "ok   line: three grips start,end,mid",
+    "ok   line: no grip hidden under the panel ",
+    "ok   line: grips sit on the drawn lines ",
+    "ok   line: end grip lands where the finger let go 12.00,3.00",
+    "ok   line after drag: grips sit on the drawn lines ",
+    "ok   line: undo puts the end back 10.00,0.00",
+    "ok   polyline: grips sit on the drawn lines ",
+    "ok   polyline: no grip hidden under the panel ",
+    "ok   polyline: vertex lands where the finger let go 0.00,10.00 12.00,11.00 10.00,16.00",
+    "ok   polyline: the other vertices stay ",
+    "ok   polyline: add vertex 3 → 4",
+    "ok   polyline: hot grip shows the length bar ",
+    "ok   polyline: typed length and angle 0.00,10.00 6.00,10.50 12.00,11.00 12.00,14.00",
+    "ok   closed polyline with an arc: grips sit on the drawn lines ",
+    "ok   mirrored polyline: grips sit on the drawn lines ",
+    "ok   mirrored polyline: vertex lands where the finger let go ",
+    "ok   mirrored polyline after drag: grips sit on the drawn lines ",
+    "ok   arc: grips sit on the drawn lines ",
+    "ok   mirrored arc: grips sit on the drawn lines ",
+    "ok   mirrored arc: end lands where the finger let go ",
+    "ok   mirrored arc after drag: grips sit on the drawn lines ",
+    "ok   circle: radius from the quadrant grip ",
+    "ok   spline: control point grips 4",
+    "ok   spline: control point moved ",
+    "ok   block: base grip at its insertion point 5.00,25.00",
+    "ok   block: moved by its base grip 7.00,26.00",
+    "ok   explode: a line of the block takes its own grips start,end,mid",
+    "ok   exploded line: grips sit on the drawn lines ",
+    "ok   text: base grip ",
+    "ok   zoomed out: a tap still selects the line 3",
+    "ok   edits are saved with the drawing 9 edits"
+  ]
+}

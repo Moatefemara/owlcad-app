@@ -1,0 +1,210 @@
+{
+  "steps": [
+    {
+      "name": "open-pro-fixture",
+      "ok": true,
+      "note": "DXF AC1032 · mm · 100%"
+    },
+    {
+      "name": "lineweights-off",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "display-popover",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "layout",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "attach-xref-and-image",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "dimensions",
+      "ok": true,
+      "note": "0"
+    },
+    {
+      "name": "dimstyle-sheet",
+      "ok": true,
+      "note": "DIMTXT 450"
+    },
+    {
+      "name": "measure-chain-and-results",
+      "ok": true,
+      "note": "8,980 mm"
+    },
+    {
+      "name": "window-select",
+      "ok": true,
+      "note": "45 objects, dock 1"
+    },
+    {
+      "name": "props-dock-toggle-and-change-colour",
+      "ok": true,
+      "note": "hidden 0"
+    },
+    {
+      "name": "move-with-snap-and-undo",
+      "ok": true,
+      "note": "45 -> 45"
+    },
+    {
+      "name": "lasso-select-and-erase",
+      "ok": true,
+      "note": "15"
+    },
+    {
+      "name": "select-all-and-tools-menu",
+      "ok": true,
+      "note": "47"
+    },
+    {
+      "name": "hold-and-drag-window",
+      "ok": true,
+      "note": "6"
+    },
+    {
+      "name": "quick-select",
+      "ok": true,
+      "note": "12"
+    },
+    {
+      "name": "dims-select-move-delete",
+      "ok": true,
+      "note": "8,824 mm, style picker 1"
+    },
+    {
+      "name": "measure-to-dimension",
+      "ok": true,
+      "note": "10,604 mm"
+    },
+    {
+      "name": "file-dimstyles",
+      "ok": true,
+      "note": "13 styles listed"
+    },
+    {
+      "name": "draw-lines-pline-circle-rect-text",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "trim-offset-fillet",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "name": "mirror-and-scale-selection",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "name": "plot-sheet",
+      "ok": true,
+      "note": "420×297 mm · 200 dpi · 3307×2339px · OWLCAD-pro-test - A3.pdf"
+    },
+    {
+      "name": "hatch-select-and-edit",
+      "ok": true,
+      "note": "SOLID\n11 تهشيرات · مساحة 1.76 m² -> ANSI37\n11 تهشيرات · مساحة 1.76 m²"
+    },
+    {
+      "name": "hatch-display-toggle",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "name": "hatch-new-from-rectangle",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "name": "markup-highlighter",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "take-off-and-tap-area",
+      "ok": true,
+      "note": "322,264 mm | + 4.76 m² | OWLCAD-pro-test-QTO.xlsx zip ok 7904 bytes"
+    },
+    {
+      "name": "leader-and-arabic-mtext",
+      "ok": true,
+      "note": "mtext chip on: true"
+    },
+    {
+      "name": "markup-cloud-edit-and-export",
+      "ok": false,
+      "note": "page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('.props-dock .mk-colors') to be visible\n"
+    },
+    {
+      "name": "dimscale-and-zoom-menu",
+      "ok": true,
+      "note": "1"
+    },
+    {
+      "name": "saved-view",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "settings-page",
+      "ok": true,
+      "note": "تحديد,رسم,تعديل,أبعاد,قياس,ماركب"
+    },
+    {
+      "name": "light-ui-and-bg",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "persisted-after-reload",
+      "ok": true,
+      "note": "light"
+    },
+    {
+      "name": "complex-linetypes-and-hatch",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "name": "grips-drag-vertex-and-typed-length",
+      "ok": false,
+      "note": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-act=grip-apply]')\n    - locator resolved to <button class=\"chip on\" data-act=\"grip-apply\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible,"
+    },
+    {
+      "name": "join-lines",
+      "ok": true,
+      "note": "join offered 1 · اتدمجوا في بولي لاين واحدة"
+    },
+    {
+      "name": "loupe-and-precise-placing",
+      "ok": true,
+      "note": "place button 1"
+    },
+    {
+      "name": "compare-revisions",
+      "ok": true,
+      "note": "جديد 1 اتشال 1"
+    },
+    {
+      "name": "launch-screen",
+      "ok": true,
+      "note": "Your drawings. Your models. In your pocket."
+    },
+    {
+      "name": "whats-new-after-update",
+      "ok": true,
+      "note": "7 items · bar select,draw,modify,dims,measure,qto,markup,display · 3D realistic · seen 2.10.0"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,31 @@
+pid 2855
+target https://localhost/
+ua Mozilla/5.0 (Linux; Android 14; Android SDK built for x86_64 Build/UE1A.230829.036.A1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36
+webgl2 true
+architectural-2024.rvt opened in 4260 ms: RVT · 0 عناصر
+Dynblocks.dwg opened in 3165 ms: DWG AC1032 · in · 100%
+example_2018.dwg opened in 310 ms: DWG AC1032 · mm · 100%
+linetypes-complex.dxf opened in 306 ms: DXF AC1032 · m · 100%
+OWLCAD-pro-test.dxf opened in 974 ms: DXF AC1032 · mm · 100%
+layout title: OWLCAD-pro-test.dxf — A3 Sheet
+command OSNAP OFF: line true
+command DLI: line true
+command ESC: line true
+dimension selected: 8,893 mm
+command L: line true
+command C: line true
+command TEXT: line true
+command TR: line true
+command PLOT: line true
+plot: 420×297 mm · 200 dpi · 3307×2339px
+command ESC: line true
+command PL: line true
+command ESC: line true
+grips: 5, hot bar true
+command ESC: line true
+command L: line true
+command ESC: line true
+command QTO: line true
+OWLCAD-room-sample.glb opened in 7 ms: GLB · 0 عناصر
+AC20-FZK-Haus.ifc opened in 5151 ms: IFC · 83 عناصر
+compare: جديد 1 اتشال 1

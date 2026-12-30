@@ -1,0 +1,54 @@
+{
+  "result": {
+    "before": {
+      "uiTheme": "midnight",
+      "accent": "#DADDE1",
+      "seen": "2.9.0",
+      "recent": [
+        "OWLCAD-pro-test.dxf",
+        "arabic-schedule.dxf"
+      ],
+      "edits": [
+        1
+      ],
+      "measures": [
+        0
+      ]
+    },
+    "after": {
+      "uiTheme": "midnight",
+      "accent": "#DADDE1",
+      "seen": "2.9.0",
+      "recent": [
+        "OWLCAD-pro-test.dxf",
+        "arabic-schedule.dxf"
+      ],
+      "edits": [
+        1
+      ],
+      "measures": [
+        0
+      ]
+    },
+    "version": "v2.10.0",
+    "whatsNew": true,
+    "reopened": true,
+    "editsOnScreen": null,
+    "schedule": {
+      "texts": 32,
+      "shx": 12,
+      "sample": [
+        "جدول الأبواب والشبابيك",
+        "النموذج",
+        "المقاس"
+      ]
+    }
+  },
+  "log": [
+    "old version v2.9.0",
+    "theme switched in old version: true",
+    "before {\"uiTheme\":\"midnight\",\"accent\":\"#DADDE1\",\"seen\":\"2.9.0\",\"recent\":[\"OWLCAD-pro-test.dxf\",\"arabic-schedule.dxf\"],\"edits\":[1],\"measures\":[0]}",
+    "after {\"uiTheme\":\"midnight\",\"accent\":\"#DADDE1\",\"seen\":\"2.9.0\",\"recent\":[\"OWLCAD-pro-test.dxf\",\"arabic-schedule.dxf\"],\"edits\":[1],\"measures\":[0]}",
+    "schedule {\"texts\":32,\"shx\":12,\"sample\":[\"جدول الأبواب والشبابيك\",\"النموذج\",\"المقاس\"]}"
+  ]
+}

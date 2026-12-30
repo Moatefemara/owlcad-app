@@ -1,0 +1,805 @@
+--------- beginning of main
+12-30 23:36:24.818  2855  2855 D SplashScreenView: Build android.window.SplashScreenView{2c518e9 V.E...... ......ID 0,0-0,0}
+12-30 23:36:24.818  2855  2855 D SplashScreenView: Icon: view: androidx.appcompat.widget.AppCompatImageView{8b8c96e V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: android.graphics.drawable.BitmapDrawable@b0f53b3 size: 192
+12-30 23:36:24.818  2855  2855 D SplashScreenView: Branding: view: android.view.View{d21780f G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+--------- beginning of system
+12-30 23:36:24.833   509  1427 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10143; state: ENABLED
+12-30 23:36:24.833   509  1427 I ImeTracker: com.owlcad.app:c44980af: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-30 23:36:24.833   509  1427 I ImeTracker: com.owlcad.app:c44980af: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 23:36:24.913   805   852 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@84ac9ce
+12-30 23:36:24.914   509  1427 D CoreBackPreview: Window{d023407 u0 Splash Screen com.owlcad.app}: Setting back callback null
+12-30 23:36:24.914   509  1427 W InputManager-JNI: Input channel object 'd023407 Splash Screen com.owlcad.app (client)' was disposed without first being removed with the input manager!
+12-30 23:36:24.920  2855  2855 D SplashScreenView: remove starting view
+12-30 23:36:25.028  2942  2942 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:25.028  2942  2942 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:25.157   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:25.157  2942  2945 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+12-30 23:36:25.349     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:25.258  2804  2805 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-30 23:36:25.258  2804  2805 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-30 23:36:25.450     0     0 I servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+12-30 23:36:25.454     0     0 I servicemanager: Unregistering artd
+12-30 23:36:25.455     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-30 23:36:25.263  2804  2805 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+12-30 23:36:25.459     0     0 I init    : Service 'artd' (pid 2804) exited with status 0 oneshot service took 2.323000 seconds in background
+12-30 23:36:25.461     0     0 I init    : Sending signal 9 to service 'artd' (pid 2804) process group...
+12-30 23:36:25.462     0     0 I libprocessgroup: Successfully killed process cgroup uid 1082 pid 2804 in 0ms
+12-30 23:36:25.843  2948  2948 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:25.843  2948  2948 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:25.985   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:25.985  2948  2949 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:26.177     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:26.026   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:36:26.400   509  1916 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 23:36:27.183  2952  2952 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:27.183  2952  2952 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:27.343   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:27.343  2952  2953 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:27.534     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:27.543   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:36:28.015  2956  2956 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:28.015  2956  2956 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:28.024   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:28.025  2956  2957 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:28.215     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:28.530  2960  2960 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:28.531  2960  2960 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:28.663   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:28.664  2960  2961 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:28.856     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:29.281  2964  2964 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:29.281  2964  2964 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:29.303   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:29.303  2964  2965 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:29.495     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:29.936  2968  2968 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:29.937  2968  2968 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:30.090   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:30.090  2968  2969 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:30.283     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:30.563  2855  2874 D EGL_emulation: app_time_stats: avg=1923.06ms min=35.89ms max=5646.79ms count=3
+12-30 23:36:30.566  2855  2855 I Choreographer: Skipped 338 frames!  The application may be doing too much work on its main thread.
+12-30 23:36:30.712  2855  2870 I OpenGLRenderer: Davey! duration=5742ms; Flags=0, FrameTimelineVsyncId=23212, IntendedVsync=215286063982, Vsync=215286063982, InputEventId=0, HandleInputStart=215295455640, AnimationStart=215295459065, PerformTraversalsStart=215365995195, DrawStart=215368558481, FrameDeadline=215402730644, FrameInterval=215295435290, FrameStartTime=16666666, SyncQueued=215369408286, SyncStart=215377416495, IssueDrawCommandsStart=215379700735, SwapBuffers=221022910148, FrameCompleted=221036274981, DequeueBufferDuration=4827, QueueBufferDuration=154450, GpuCompleted=221036274981, SwapBuffersCompleted=221024501647, DisplayPresentTime=0, CommandSubmissionCompleted=221022910148, 
+12-30 23:36:30.733  2855  2970 D ProfileInstaller: Installing profile for com.owlcad.app
+12-30 23:36:30.796  2855  2870 I OpenGLRenderer: Davey! duration=5724ms; Flags=0, FrameTimelineVsyncId=23287, IntendedVsync=215386063978, Vsync=221019397086, InputEventId=0, HandleInputStart=221027451994, AnimationStart=221027454939, PerformTraversalsStart=221030570316, DrawStart=221030759337, FrameDeadline=221202730412, FrameInterval=221026743169, FrameStartTime=16666666, SyncQueued=221031256207, SyncStart=221173961778, IssueDrawCommandsStart=221176515990, SwapBuffers=221249271304, FrameCompleted=221252936389, DequeueBufferDuration=3075, QueueBufferDuration=220338, GpuCompleted=221252936389, SwapBuffersCompleted=221249845619, DisplayPresentTime=0, CommandSubmissionCompleted=221249271304, 
+12-30 23:36:30.886  2973  2973 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:30.886  2973  2973 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:30.891   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:30.891  2973  2974 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:31.084     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:31.013   509   529 D OomAdjuster: Not killing cached processes
+12-30 23:36:31.392  2977  2977 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:31.392  2977  2977 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:31.398   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:31.398  2977  2978 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:31.591     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:31.865  2981  2981 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:31.865  2981  2981 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:31.871   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:31.872  2981  2982 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:32.064     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:32.341  2985  2985 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:32.342  2985  2985 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:32.353   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:32.354  2985  2986 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:32.546     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:32.833  2989  2989 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:32.833  2989  2989 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:32.839   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:32.839  2989  2990 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:33.032     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:33.181     0     0 I logd    : start watching /data/system/packages.list ...
+12-30 23:36:33.182     0     0 I logd    : ReadPackageList, total packages: 149
+12-30 23:36:33.106   509   793 W FileUtils: Failed to chmod(AtomicFile[/data/system_de/0/system/game-manager-service.xml]): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+12-30 23:36:33.148   509   590 D ActivityManager: freezing 1442 com.android.documentsui
+12-30 23:36:33.148   509   590 D ActivityManager: freezing 1797 android.process.media
+12-30 23:36:33.844   155  2808 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-30 23:36:36.307  2993  2993 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:36.307  2993  2993 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:36.313   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:36.313  2993  2994 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:36.506     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:36.531  2855  2874 D EGL_emulation: app_time_stats: avg=321.56ms min=2.62ms max=5503.96ms count=18
+12-30 23:36:37.525   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:36:38.058  2999  2999 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:38.058  2999  2999 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:38.257     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:38.064   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:38.064  2999  3000 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:38.147  2855  2874 D EGL_emulation: app_time_stats: avg=402.44ms min=8.27ms max=1013.82ms count=4
+12-30 23:36:39.128   509   591 D OomAdjuster: Not killing cached processes
+12-30 23:36:39.151  2855  2874 D EGL_emulation: app_time_stats: avg=143.47ms min=12.28ms max=901.07ms count=7
+12-30 23:36:40.576  3005  3005 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:40.576  3005  3005 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:40.581   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:40.581  3005  3006 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:40.774     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:40.647  2855  2874 D EGL_emulation: app_time_stats: avg=186.94ms min=15.14ms max=1228.37ms count=8
+12-30 23:36:41.531  2855  2885 D Capacitor: Handling local request: https://localhost/?splash=1
+12-30 23:36:41.542  2855  2885 D Capacitor: Handling local request: https://localhost/assets/index-Di6RleyH.js
+12-30 23:36:41.542  2855  2887 D Capacitor: Handling local request: https://localhost/assets/index-B92D5E54.css
+12-30 23:36:41.561  2855  2865 W System  : A resource failed to call release. 
+12-30 23:36:41.591  2855  2885 D Capacitor: Handling local request: https://localhost/assets/noto-sans-arabic-arabic-400-normal-AAMxebZb.woff2
+12-30 23:36:41.592  2855  2887 D Capacitor: Handling local request: https://localhost/assets/noto-sans-arabic-arabic-700-normal-3CqrwsiZ.woff2
+12-30 23:36:41.596  2855  2885 D Capacitor: Handling local request: https://localhost/brand/owlcad-mark-l2.png
+12-30 23:36:41.596  2855  2887 D Capacitor: Handling local request: https://localhost/brand/owlcad-word-dark.svg
+12-30 23:36:41.599  2855  2885 D Capacitor: Handling local request: https://localhost/brand/owlcad-mark-l1.png
+12-30 23:36:41.618  2855  2887 D Capacitor: Handling local request: https://localhost/assets/esm-Ne-8MzbK.js
+12-30 23:36:41.623  2855  2887 D Capacitor: Handling local request: https://localhost/assets/esm-DK3ZTreQ.js
+12-30 23:36:41.623  2855  2855 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 31031595, pluginId: OpenWith, methodName: addListener
+12-30 23:36:41.624  2855  2855 V Capacitor: callback: 31031595, pluginId: OpenWith, methodName: addListener, methodData: {"eventName":"fileOpened"}
+12-30 23:36:41.912  3009  3009 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:41.912  3009  3009 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:41.966   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:41.966  3009  3010 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:42.159     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:42.124  2855  2874 D EGL_emulation: app_time_stats: avg=1476.22ms min=1476.22ms max=1476.22ms count=1
+12-30 23:36:42.131  2855  2855 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 31031596, pluginId: OpenWith, methodName: getPendingFile
+12-30 23:36:42.131  2855  2855 V Capacitor: callback: 31031596, pluginId: OpenWith, methodName: getPendingFile, methodData: {}
+12-30 23:36:42.134  2855  2855 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 31031597, pluginId: StatusBar, methodName: setStyle
+12-30 23:36:42.134  2855  2855 V Capacitor: callback: 31031597, pluginId: StatusBar, methodName: setStyle, methodData: {"style":"DARK"}
+12-30 23:36:42.135  2855  2855 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 31031598, pluginId: App, methodName: addListener
+12-30 23:36:42.135  2855  2855 V Capacitor: callback: 31031598, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-30 23:36:42.135  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint (unset) for first_image_paint 0.111 s
+12-30 23:36:42.143  2855  2885 D Capacitor: Handling local request: https://localhost/favicon.png
+12-30 23:36:42.202  2855  2855 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-30 23:36:42.203  2855  2855 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 31031599, pluginId: StatusBar, methodName: setBackgroundColor
+12-30 23:36:42.203  2855  2855 V Capacitor: callback: 31031599, pluginId: StatusBar, methodName: setBackgroundColor, methodData: {"color":"#0E0F10"}
+12-30 23:36:42.203  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:36:42.222   509  1842 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10143; state: ENABLED
+12-30 23:36:42.234  2855  2855 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-30 23:36:42.236  2855  2885 D Capacitor: Handling local request: https://localhost/assets/esm-C03M-h0Q.js
+12-30 23:36:42.241  2855  2855 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 31031600, pluginId: SplashScreen, methodName: hide
+12-30 23:36:42.242  2855  2855 V Capacitor: callback: 31031600, pluginId: SplashScreen, methodName: hide, methodData: {}
+12-30 23:36:42.249  2855  2855 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-30 23:36:42.255  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:36:42.362  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:36:42.541  3013  3013 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:42.541  3013  3013 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:42.551   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:42.551  3013  3014 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:42.743     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:43.091  3017  3017 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:43.096  3017  3017 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:43.105   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:43.105  3017  3018 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:43.296     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:43.131  2855  2874 D EGL_emulation: app_time_stats: avg=13.56ms min=8.02ms max=65.28ms count=56
+12-30 23:36:43.595  3021  3021 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:43.596  3021  3021 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:43.602   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:43.602  3021  3022 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:43.794     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:44.062  3025  3025 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:44.062  3025  3025 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:44.261     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:44.068   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:44.068  3025  3026 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:44.482  3029  3029 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:44.482  3029  3029 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:44.489   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:44.489  3029  3030 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:44.682     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:47.526   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:36:47.547   805   856 D EGL_emulation: app_time_stats: avg=30001.28ms min=30001.28ms max=30001.28ms count=1
+12-30 23:36:48.381  2855  2885 D Capacitor: Handling local request: https://localhost/engines/rvt/rvt-worker.js
+12-30 23:36:48.389  2855  2887 D Capacitor: Handling local request: https://localhost/engines/rvt/rvt_bg.wasm
+12-30 23:36:48.549  2855  2874 D EGL_emulation: app_time_stats: avg=157.50ms min=3.20ms max=4637.33ms count=33
+12-30 23:36:48.550  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:36:48.646  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:36:48.761  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:36:48.895  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:36:49.176   509   590 D ActivityManager: freezing 807 com.android.permissioncontroller
+12-30 23:36:49.893  2855  2874 D EGL_emulation: app_time_stats: avg=41.03ms min=2.28ms max=948.01ms count=25
+12-30 23:36:49.895  2855  2855 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+12-30 23:36:49.913  2855  2870 I OpenGLRenderer: Davey! duration=969ms; Flags=0, FrameTimelineVsyncId=24799, IntendedVsync=239386063018, Vsync=239386063018, InputEventId=0, HandleInputStart=239389917227, AnimationStart=239389918499, PerformTraversalsStart=239391653591, DrawStart=239391768212, FrameDeadline=239452729682, FrameInterval=239389907332, FrameStartTime=16666666, SyncQueued=239392195197, SyncStart=239406630970, IssueDrawCommandsStart=239406663338, SwapBuffers=240353723260, FrameCompleted=240369564369, DequeueBufferDuration=7471, QueueBufferDuration=336631, GpuCompleted=240369564369, SwapBuffersCompleted=240355067761, DisplayPresentTime=0, CommandSubmissionCompleted=240353723260, 
+12-30 23:36:50.107  2855  2870 I OpenGLRenderer: Davey! duration=1124ms; Flags=0, FrameTimelineVsyncId=24815, IntendedVsync=239419396350, Vsync=240352729646, InputEventId=0, HandleInputStart=240356390043, AnimationStart=240356392697, PerformTraversalsStart=240357687815, DrawStart=240357816917, FrameDeadline=240419396310, FrameInterval=240355815007, FrameStartTime=16666666, SyncQueued=240358136813, SyncStart=240374652933, IssueDrawCommandsStart=240374695406, SwapBuffers=240377899045, FrameCompleted=240560616237, DequeueBufferDuration=127178951, QueueBufferDuration=3762301, GpuCompleted=240433379039, SwapBuffersCompleted=240560616237, DisplayPresentTime=0, CommandSubmissionCompleted=240377899045, 
+12-30 23:36:51.449  2855  2874 D EGL_emulation: app_time_stats: avg=71.03ms min=13.75ms max=832.55ms count=18
+12-30 23:36:51.450  2855  2855 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+12-30 23:36:51.471  2855  2870 I OpenGLRenderer: Davey! duration=850ms; Flags=0, FrameTimelineVsyncId=24971, IntendedVsync=241052729618, Vsync=241052729618, InputEventId=0, HandleInputStart=241058885101, AnimationStart=241058887094, PerformTraversalsStart=241061228879, DrawStart=241061362328, FrameDeadline=241119396282, FrameInterval=241058869397, FrameStartTime=16666666, SyncQueued=241061689645, SyncStart=241077889067, IssueDrawCommandsStart=241078244556, SwapBuffers=241886087439, FrameCompleted=241919543808, DequeueBufferDuration=4496, QueueBufferDuration=367857, GpuCompleted=241919543808, SwapBuffersCompleted=241910470041, DisplayPresentTime=0, CommandSubmissionCompleted=241886087439, 
+12-30 23:36:51.517  2855  3002 I OpenGLRenderer: Davey! duration=863ms; Flags=0, FrameTimelineVsyncId=24987, IntendedVsync=241086062950, Vsync=241902729584, InputEventId=0, HandleInputStart=241911525542, AnimationStart=241911527285, PerformTraversalsStart=241912280466, DrawStart=241912386123, FrameDeadline=241969396248, FrameInterval=241911277273, FrameStartTime=16666666, SyncQueued=241912652890, SyncStart=241932616822, IssueDrawCommandsStart=241932656551, SwapBuffers=241942780720, FrameCompleted=241969613700, DequeueBufferDuration=3485, QueueBufferDuration=173898, GpuCompleted=241969613700, SwapBuffersCompleted=241955895982, DisplayPresentTime=0, CommandSubmissionCompleted=241942780720, 
+12-30 23:36:52.634  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:36:52.653  2855  2874 D EGL_emulation: app_time_stats: avg=40.62ms min=14.07ms max=263.66ms count=17
+12-30 23:36:53.064   509   583 D OomAdjuster: Not killing cached processes
+12-30 23:36:53.104  2855  2870 I OpenGLRenderer: Davey! duration=799ms; Flags=0, FrameTimelineVsyncId=25136, IntendedVsync=242669396220, Vsync=243086062870, InputEventId=0, HandleInputStart=243096125590, AnimationStart=243096128604, PerformTraversalsStart=243096773364, DrawStart=243097083365, FrameDeadline=243152729534, FrameInterval=243095745934, FrameStartTime=16666666, SyncQueued=243097554677, SyncStart=243114695675, IssueDrawCommandsStart=243117961987, SwapBuffers=243475129867, FrameCompleted=243486204822, DequeueBufferDuration=2914, QueueBufferDuration=421468, GpuCompleted=243486204822, SwapBuffersCompleted=243475978500, DisplayPresentTime=0, CommandSubmissionCompleted=243475129867, 
+12-30 23:36:53.923  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:36:54.075  2855  2874 D EGL_emulation: app_time_stats: avg=355.12ms min=15.43ms max=954.79ms count=4
+12-30 23:36:55.951  2855  2874 D EGL_emulation: app_time_stats: avg=622.73ms min=11.10ms max=1178.78ms count=3
+12-30 23:36:57.007  3034  3034 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:57.007  3034  3034 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:57.012   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:57.012  3034  3035 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:57.205     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:57.093  2855  2874 D EGL_emulation: app_time_stats: avg=1141.67ms min=1141.67ms max=1141.67ms count=1
+12-30 23:36:57.163  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:36:57.354   326  3037 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10143 0}
+12-30 23:36:57.355   326  3038 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-30 23:36:57.355   326  3038 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x719f338967d0
+12-30 23:36:57.355   326  3038 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-30 23:36:57.355   326  3039 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-30 23:36:57.355   326  3039 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x719f438967f0
+12-30 23:36:57.355   326  3039 I resolv  : doQuery: rcode=0, ancount=8, return value=177
+12-30 23:36:57.525   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:36:57.876   509  1842 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10143; state: ENABLED
+12-30 23:36:58.312  3042  3042 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:36:58.312  3042  3042 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:36:58.317   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:36:58.317  3042  3043 I Gralloc4: mapper 4.x is not supported
+12-30 23:36:58.510     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:36:58.404  2855  2874 D EGL_emulation: app_time_stats: avg=92.39ms min=11.68ms max=1062.52ms count=14
+12-30 23:36:59.067   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:36:59.112  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:36:59.315     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-30 23:37:00.032   805   856 D EGL_emulation: app_time_stats: avg=12484.94ms min=12484.94ms max=12484.94ms count=1
+12-30 23:37:00.831  3046  3046 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:00.831  3046  3046 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:00.836   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:00.837  3046  3047 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:01.029     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:00.923  2855  2874 D EGL_emulation: app_time_stats: avg=125.06ms min=10.30ms max=1659.80ms count=20
+12-30 23:37:01.615  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:02.071   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:37:02.332  2855  2874 D EGL_emulation: app_time_stats: avg=91.12ms min=8.15ms max=445.06ms count=15
+12-30 23:37:02.611  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:03.074   509   590 D ActivityManager: freezing 1548 com.android.keychain
+12-30 23:37:03.075   509   590 D ActivityManager: freezing 1010 com.android.settings
+12-30 23:37:03.075   509   590 D ActivityManager: freezing 2111 com.android.dynsystem:dynsystem
+12-30 23:37:03.075   509   590 D ActivityManager: freezing 2089 com.android.dynsystem
+12-30 23:37:03.076   509   590 D ActivityManager: freezing 2021 com.android.localtransport
+12-30 23:37:05.075   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:37:05.355  3050  3050 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:05.356  3050  3050 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:05.361   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:05.362  3050  3051 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:05.554     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:05.437  2855  2874 D EGL_emulation: app_time_stats: avg=278.17ms min=9.03ms max=2668.77ms count=11
+12-30 23:37:06.834  2855  2874 D EGL_emulation: app_time_stats: avg=81.48ms min=10.39ms max=668.26ms count=17
+12-30 23:37:07.525   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:37:08.078   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:37:09.268  3054  3054 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:09.268  3054  3054 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:09.274   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:09.274  3054  3055 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:09.467     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:09.354  2855  2874 D EGL_emulation: app_time_stats: avg=2519.99ms min=2519.99ms max=2519.99ms count=1
+12-30 23:37:09.686  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:10.877  3058  3058 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:10.877  3058  3058 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:10.883   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:10.883  3058  3059 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:11.076     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:11.088  2855  2874 D EGL_emulation: app_time_stats: avg=57.82ms min=9.35ms max=803.78ms count=29
+12-30 23:37:11.089  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:12.298  2855  2874 D EGL_emulation: app_time_stats: avg=36.01ms min=8.97ms max=386.58ms count=33
+12-30 23:37:13.741  2855  2885 D Capacitor: Handling local request: https://localhost/brand/owlcad-mark-l2.png
+12-30 23:37:13.742  2855  2887 D Capacitor: Handling local request: https://localhost/brand/owlcad-word-dark.svg
+12-30 23:37:13.894  2855  2874 D EGL_emulation: app_time_stats: avg=1595.90ms min=1595.90ms max=1595.90ms count=1
+12-30 23:37:13.895  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:14.720  2855  2885 D Capacitor: Handling local request: https://localhost/assets/cad.worker-DJxFDC16.js
+12-30 23:37:14.738  2855  2887 D Capacitor: Handling local request: https://localhost/assets/cadkit_wasm_bg-BgzOTEBX.wasm
+12-30 23:37:14.813  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:14.899  2855  2874 D EGL_emulation: app_time_stats: avg=91.34ms min=14.74ms max=703.45ms count=11
+12-30 23:37:15.715  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:15.900  2855  2874 D EGL_emulation: app_time_stats: avg=16.66ms min=13.62ms max=19.07ms count=60
+12-30 23:37:16.062  2855  2885 D Capacitor: Handling local request: https://localhost/fonts/shx/manifest.json
+12-30 23:37:16.167  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:16.281  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:16.901  2855  2874 D EGL_emulation: app_time_stats: avg=16.67ms min=13.50ms max=20.31ms count=60
+12-30 23:37:16.969  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:17.182  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:17.525   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:37:17.874  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:17.997  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:19.656  2855  2874 D EGL_emulation: app_time_stats: avg=61.20ms min=14.71ms max=1855.25ms count=45
+12-30 23:37:19.656  2855  2855 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+12-30 23:37:20.093   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:37:20.929  2855  2869 I OpenGLRenderer: Davey! duration=1766ms; Flags=0, FrameTimelineVsyncId=35259, IntendedVsync=268352728526, Vsync=268352728526, InputEventId=0, HandleInputStart=268353100838, AnimationStart=268353103662, PerformTraversalsStart=268353552020, DrawStart=268353680601, FrameDeadline=268369395192, FrameInterval=268353082401, FrameStartTime=16666666, SyncQueued=268353979987, SyncStart=268354000838, IssueDrawCommandsStart=268354023211, SwapBuffers=270068177654, FrameCompleted=270119575742, DequeueBufferDuration=3264, QueueBufferDuration=334779, GpuCompleted=270119575742, SwapBuffersCompleted=270116747548, DisplayPresentTime=0, CommandSubmissionCompleted=270068177654, 
+12-30 23:37:20.931  2855  2874 D EGL_emulation: app_time_stats: avg=1275.60ms min=1275.60ms max=1275.60ms count=1
+12-30 23:37:20.955  2855  2869 I OpenGLRenderer: Davey! duration=1287ms; Flags=0, FrameTimelineVsyncId=35287, IntendedVsync=269402728484, Vsync=269402728484, InputEventId=0, HandleInputStart=269403123501, AnimationStart=269403126335, PerformTraversalsStart=269403613050, DrawStart=269403753879, FrameDeadline=270152728454, FrameInterval=269403104463, FrameStartTime=16666666, SyncQueued=269404050200, SyncStart=270116841818, IssueDrawCommandsStart=270118332417, SwapBuffers=271390482613, FrameCompleted=271403048922, DequeueBufferDuration=5217, QueueBufferDuration=294388, GpuCompleted=271403048922, SwapBuffersCompleted=271392641637, DisplayPresentTime=0, CommandSubmissionCompleted=271390482613, 
+12-30 23:37:21.005  3065  3065 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:21.006  3065  3065 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:21.063  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:21.678   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:21.678  3065  3066 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:21.871     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:21.695  2855  2870 I OpenGLRenderer: Davey! duration=717ms; Flags=0, FrameTimelineVsyncId=35863, IntendedVsync=271436061736, Vsync=271436061736, InputEventId=0, HandleInputStart=271437228042, AnimationStart=271437230516, PerformTraversalsStart=271437621307, DrawStart=271437728357, FrameDeadline=271452728402, FrameInterval=271437213280, FrameStartTime=16666666, SyncQueued=271437976676, SyncStart=271437994343, IssueDrawCommandsStart=271438013321, SwapBuffers=272149831294, FrameCompleted=272153953801, DequeueBufferDuration=3004, QueueBufferDuration=133098, GpuCompleted=272153953801, SwapBuffersCompleted=272150296707, DisplayPresentTime=0, CommandSubmissionCompleted=272149831294, 
+12-30 23:37:21.838  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:21.949  2855  2874 D EGL_emulation: app_time_stats: avg=126.91ms min=25.78ms max=757.66ms count=8
+12-30 23:37:22.982  3069  3069 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:22.982  3069  3069 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:22.987   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:22.987  3069  3070 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:23.180     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:23.073  2855  2874 D EGL_emulation: app_time_stats: avg=562.20ms min=31.41ms max=1093.00ms count=2
+12-30 23:37:24.613  2855  2874 D EGL_emulation: app_time_stats: avg=71.53ms min=10.22ms max=820.56ms count=21
+12-30 23:37:24.614  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:24.614  2855  2855 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+12-30 23:37:25.369   790   790 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-30 23:37:25.552  3073  3073 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:25.553  3073  3073 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:26.098   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:37:26.222   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:26.412     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:26.222  3073  3074 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:26.233  2855  2874 D EGL_emulation: app_time_stats: avg=809.74ms min=19.08ms max=1600.41ms count=2
+12-30 23:37:26.235  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:26.236  2855  2855 I Choreographer: Skipped 95 frames!  The application may be doing too much work on its main thread.
+12-30 23:37:26.248  2855  2870 I OpenGLRenderer: Davey! duration=2234ms; Flags=0, FrameTimelineVsyncId=36243, IntendedVsync=274452728282, Vsync=275069394924, InputEventId=0, HandleInputStart=275075738788, AnimationStart=275075741442, PerformTraversalsStart=275076853754, DrawStart=275076974794, FrameDeadline=275136061588, FrameInterval=275075228499, FrameStartTime=16666666, SyncQueued=275077310714, SyncStart=275093407178, IssueDrawCommandsStart=275093839321, SwapBuffers=276693234103, FrameCompleted=276703611149, DequeueBufferDuration=2794, QueueBufferDuration=146128, GpuCompleted=276703611149, SwapBuffersCompleted=276694190948, DisplayPresentTime=0, CommandSubmissionCompleted=276693234103, 
+12-30 23:37:26.290  2855  2885 D Capacitor: Handling local request: https://localhost/brand/owlcad-mark-l2.png
+12-30 23:37:26.290  2855  2887 D Capacitor: Handling local request: https://localhost/brand/owlcad-word-dark.svg
+12-30 23:37:26.396  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:27.248  2855  2874 D EGL_emulation: app_time_stats: avg=92.26ms min=13.17ms max=774.17ms count=11
+12-30 23:37:27.344  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:27.526   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:37:28.672  2855  2874 D EGL_emulation: app_time_stats: avg=712.14ms min=41.13ms max=1383.15ms count=2
+12-30 23:37:28.673  2855  2855 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
+12-30 23:37:28.692  2855  2868 I OpenGLRenderer: Davey! duration=1316ms; Flags=0, FrameTimelineVsyncId=36454, IntendedVsync=277819394814, Vsync=277819394814, InputEventId=0, HandleInputStart=277819630591, AnimationStart=277819632904, PerformTraversalsStart=277819906221, DrawStart=277820010176, FrameDeadline=277836061480, FrameInterval=277819616440, FrameStartTime=16666666, SyncQueued=277820212527, SyncStart=277820253608, IssueDrawCommandsStart=277820277303, SwapBuffers=279132630180, FrameCompleted=279136232205, DequeueBufferDuration=5037, QueueBufferDuration=366566, GpuCompleted=279136232205, SwapBuffersCompleted=279133748735, DisplayPresentTime=0, CommandSubmissionCompleted=279132630180, 
+12-30 23:37:29.102   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:37:29.170  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:30.477  3077  3077 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:30.477  3077  3077 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:30.483   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:30.483  3077  3078 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:30.676     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:30.574  2855  2874 D EGL_emulation: app_time_stats: avg=633.77ms min=19.91ms max=1126.91ms count=3
+12-30 23:37:31.781  3081  3081 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:31.781  3081  3081 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:31.788   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:31.788  3081  3082 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:31.981     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:31.873  2855  2874 D EGL_emulation: app_time_stats: avg=161.92ms min=20.14ms max=1103.21ms count=8
+12-30 23:37:32.106   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:37:33.055  2855  2874 D EGL_emulation: app_time_stats: avg=57.59ms min=10.91ms max=446.29ms count=20
+12-30 23:37:34.295  3085  3085 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:34.296  3085  3085 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:34.301   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:34.301  3085  3086 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:34.494     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:34.346  2855  2885 D Capacitor: Handling local request: https://localhost/brand/owlcad-mark-l2.png
+12-30 23:37:34.346  2855  2887 D Capacitor: Handling local request: https://localhost/brand/owlcad-word-dark.svg
+12-30 23:37:34.399  2855  2874 D EGL_emulation: app_time_stats: avg=335.85ms min=17.78ms max=627.11ms count=4
+12-30 23:37:34.452  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:35.328  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:35.653  2855  2874 D EGL_emulation: app_time_stats: avg=156.80ms min=14.23ms max=413.73ms count=8
+12-30 23:37:37.525   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:37:38.520  3089  3089 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:38.520  3089  3089 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:38.526   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:38.526  3089  3090 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:38.719     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:38.626  2855  2874 D EGL_emulation: app_time_stats: avg=1486.04ms min=955.73ms max=2016.36ms count=2
+12-30 23:37:39.821  3093  3093 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:39.821  3093  3093 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:39.827   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:39.827  3093  3094 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:40.020     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:39.923  2855  2874 D EGL_emulation: app_time_stats: avg=144.13ms min=22.33ms max=1087.10ms count=9
+12-30 23:37:40.979  2855  2874 D EGL_emulation: app_time_stats: avg=47.35ms min=10.93ms max=348.01ms count=22
+12-30 23:37:42.343  3097  3097 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:42.344  3097  3097 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:42.349   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:42.349  3097  3098 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:42.542     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:42.454  2855  2874 D EGL_emulation: app_time_stats: avg=210.72ms min=17.30ms max=1166.00ms count=7
+12-30 23:37:43.373  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:44.172  2855  2874 D EGL_emulation: app_time_stats: avg=245.41ms min=15.98ms max=848.26ms count=7
+12-30 23:37:44.173  2855  2855 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+12-30 23:37:44.188  2855  2870 I OpenGLRenderer: Davey! duration=797ms; Flags=0, FrameTimelineVsyncId=37909, IntendedVsync=293836060840, Vsync=293836060840, InputEventId=0, HandleInputStart=293836326802, AnimationStart=293836328976, PerformTraversalsStart=293836873095, DrawStart=293836982028, FrameDeadline=293852727506, FrameInterval=293836311490, FrameStartTime=16666666, SyncQueued=293837247873, SyncStart=293837265630, IssueDrawCommandsStart=293837285179, SwapBuffers=294623972132, FrameCompleted=294633369550, DequeueBufferDuration=3305, QueueBufferDuration=440936, GpuCompleted=294633250683, SwapBuffersCompleted=294633369550, DisplayPresentTime=0, CommandSubmissionCompleted=294623972132, 
+12-30 23:37:47.249  3101  3101 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:47.249  3101  3101 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:47.255   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:47.255  3101  3102 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:47.448     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:47.360  2855  2874 D EGL_emulation: app_time_stats: avg=1062.11ms min=15.29ms max=2721.06ms count=3
+12-30 23:37:47.530   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:37:48.550  3105  3105 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:48.550  3105  3105 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:48.556   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:48.556  3105  3106 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:48.749     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:48.641  2855  2874 D EGL_emulation: app_time_stats: avg=141.22ms min=20.29ms max=1068.68ms count=9
+12-30 23:37:49.734  2855  2874 D EGL_emulation: app_time_stats: avg=51.10ms min=11.65ms max=347.56ms count=21
+12-30 23:37:51.068  3109  3109 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:51.068  3109  3109 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:51.073   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:51.074  3109  3110 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:51.266     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:51.216  2855  2874 D EGL_emulation: app_time_stats: avg=246.92ms min=19.26ms max=1206.48ms count=6
+12-30 23:37:51.234  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:51.831  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:55.776  3113  3113 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:55.776  3113  3113 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:55.781   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:55.781  3113  3114 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:55.974     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:55.853  2855  2874 D EGL_emulation: app_time_stats: avg=461.84ms min=12.84ms max=4024.55ms count=10
+12-30 23:37:56.544  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:37:57.527   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:37:57.971  2855  2874 D EGL_emulation: app_time_stats: avg=161.59ms min=9.92ms max=1458.44ms count=13
+12-30 23:37:59.315     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-30 23:37:59.697  3117  3117 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:37:59.697  3117  3117 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:37:59.702   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:37:59.702  3117  3118 I Gralloc4: mapper 4.x is not supported
+12-30 23:37:59.895     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:37:59.790  2855  2874 D EGL_emulation: app_time_stats: avg=77.63ms min=12.90ms max=892.70ms count=23
+12-30 23:38:00.031   805   856 D EGL_emulation: app_time_stats: avg=59999.59ms min=59999.59ms max=59999.59ms count=1
+12-30 23:38:00.848   509   509 I ResourceTimer: GetResourceValue count=3885 pvalues=1000,6000,8000,35000
+12-30 23:38:00.848   509   509 I ResourceTimer: RetrieveAttributes count=5580 pvalues=1000,1000,1000,5000
+12-30 23:38:01.167  2855  2885 D Capacitor: Handling local request: https://localhost/brand/owlcad-mark-l2.png
+12-30 23:38:01.171  2855  2885 D Capacitor: Handling local request: https://localhost/brand/owlcad-word-dark.svg
+12-30 23:38:01.222  2855  2874 D EGL_emulation: app_time_stats: avg=58.40ms min=10.56ms max=578.35ms count=24
+12-30 23:38:01.407  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:02.428  3121  3121 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:38:02.428  3121  3121 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:38:02.434   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:38:02.434  3121  3122 I Gralloc4: mapper 4.x is not supported
+12-30 23:38:02.627     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:38:02.521  2855  2874 D EGL_emulation: app_time_stats: avg=258.55ms min=2.84ms max=1060.86ms count=5
+12-30 23:38:03.541  2855  2874 D EGL_emulation: app_time_stats: avg=1019.05ms min=1019.05ms max=1019.05ms count=1
+12-30 23:38:03.592  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:03.788   326  3124 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10143 0}
+12-30 23:38:03.789   326  3125 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-30 23:38:03.789   326  3126 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-30 23:38:03.789   326  3125 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x719f338967d0
+12-30 23:38:03.789   326  3125 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-30 23:38:03.796   326  3126 I resolv  : res_nsend: used send_dg 177 terrno: 0
+12-30 23:38:03.796   326  3126 I resolv  : doQuery: rcode=0, ancount=8, return value=177
+12-30 23:38:04.361  2855  2855 I ImeTracker: com.owlcad.app:f1c91044: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-30 23:38:04.362   509  1612 I ImeTracker: com.owlcad.app:f1c91044: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 23:38:04.453  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:04.542  2855  2874 D EGL_emulation: app_time_stats: avg=62.03ms min=15.37ms max=328.56ms count=16
+12-30 23:38:05.151   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:38:05.907  2855  2874 D EGL_emulation: app_time_stats: avg=113.19ms min=16.50ms max=625.25ms count=12
+12-30 23:38:06.112  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:06.797  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:07.055  2855  2874 D EGL_emulation: app_time_stats: avg=94.55ms min=11.47ms max=556.18ms count=12
+12-30 23:38:07.129  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:07.260  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:07.526   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:38:08.376  2855  2874 D EGL_emulation: app_time_stats: avg=101.39ms min=19.64ms max=511.33ms count=13
+12-30 23:38:09.018   326   365 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.07ms>
+12-30 23:38:09.018   326   365 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-30 23:38:09.018   326   365 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.02ms>
+12-30 23:38:09.018   326   365 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-30 23:38:09.104  2855  2855 W cr_AwAutofillManager: Autofill is disabled: AutofillManager isn't available in given Context.
+12-30 23:38:09.196  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:09.361  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:09.378   509   528 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-30 23:38:09.379   509   528 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-30 23:38:09.379   509   528 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-30 23:38:09.380   509   528 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-30 23:38:10.213  3129  3129 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:38:10.213  3129  3129 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:38:10.219   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:38:10.219  3129  3130 I Gralloc4: mapper 4.x is not supported
+12-30 23:38:10.412     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:38:10.519  2855  2874 D EGL_emulation: app_time_stats: avg=178.22ms min=10.23ms max=1270.30ms count=12
+12-30 23:38:11.529  2855  2874 D EGL_emulation: app_time_stats: avg=71.85ms min=19.62ms max=502.24ms count=14
+12-30 23:38:12.526  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:12.752  2855  2874 D EGL_emulation: app_time_stats: avg=406.60ms min=12.55ms max=773.64ms count=3
+12-30 23:38:12.765  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:12.897  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:13.768  2855  2874 D EGL_emulation: app_time_stats: avg=67.24ms min=18.46ms max=269.71ms count=15
+12-30 23:38:13.819  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:14.261  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:14.778  2855  2874 D EGL_emulation: app_time_stats: avg=58.35ms min=11.82ms max=433.55ms count=17
+12-30 23:38:14.847  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:15.114  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:15.429   509   526 I GnssLocationProvider: WakeLock acquired by handleDownloadPsdsData()
+12-30 23:38:15.429   509  3131 E GnssPsdsDownloader: No Long-Term PSDS servers were specified in the GnssConfiguration
+12-30 23:38:15.997  2855  2874 D EGL_emulation: app_time_stats: avg=93.45ms min=18.84ms max=442.04ms count=13
+12-30 23:38:16.061  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:17.011  2855  2874 D EGL_emulation: app_time_stats: avg=77.78ms min=14.81ms max=419.86ms count=13
+12-30 23:38:17.494  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:17.527   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:38:17.927  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:18.165  2855  2874 D EGL_emulation: app_time_stats: avg=96.16ms min=17.40ms max=480.20ms count=12
+12-30 23:38:21.480  3134  3134 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:38:21.481  3134  3134 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:38:21.486   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:38:21.486  3134  3135 I Gralloc4: mapper 4.x is not supported
+12-30 23:38:21.679     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:38:21.794  2855  2874 D EGL_emulation: app_time_stats: avg=907.20ms min=19.20ms max=3531.03ms count=4
+12-30 23:38:22.702  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:22.797  2855  2874 D EGL_emulation: app_time_stats: avg=58.20ms min=14.08ms max=520.10ms count=17
+12-30 23:38:23.345  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:25.613  3138  3138 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:38:25.613  3138  3138 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:38:25.618   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:38:25.619  3138  3139 I Gralloc4: mapper 4.x is not supported
+12-30 23:38:25.811     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:38:25.917  2855  2874 D EGL_emulation: app_time_stats: avg=445.17ms min=13.39ms max=2480.40ms count=7
+12-30 23:38:26.744  2855  2855 W cr_AwAutofillManager: Autofill is disabled: AutofillManager isn't available in given Context.
+12-30 23:38:26.744  2855  2855 W cr_AwAutofillManager: Autofill is disabled: AutofillManager isn't available in given Context.
+12-30 23:38:26.911  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:26.934  2855  2874 D EGL_emulation: app_time_stats: avg=77.95ms min=18.33ms max=502.08ms count=13
+12-30 23:38:27.557   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:38:27.559   805   856 D EGL_emulation: app_time_stats: avg=27527.68ms min=27527.68ms max=27527.68ms count=1
+12-30 23:38:27.601  2855  2855 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-30 23:38:29.900  3143  3143 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:38:29.900  3143  3143 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:38:29.905   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:38:29.905  3143  3144 I Gralloc4: mapper 4.x is not supported
+12-30 23:38:30.098     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:38:30.001  2855  2874 D EGL_emulation: app_time_stats: avg=613.12ms min=14.81ms max=2355.20ms count=5
+12-30 23:38:31.407  2855  2874 D EGL_emulation: app_time_stats: avg=127.09ms min=11.71ms max=686.77ms count=11
+12-30 23:38:32.423  2855  2874 D EGL_emulation: app_time_stats: avg=77.80ms min=12.34ms max=651.22ms count=13
+12-30 23:38:32.652   509  1612 D WifiNl80211Manager: Scan result ready event
+12-30 23:38:32.652   509  1612 D WifiNative: Scan result ready event
+12-30 23:38:33.828  2855  2874 D EGL_emulation: app_time_stats: avg=87.25ms min=11.24ms max=528.22ms count=16
+12-30 23:38:33.898  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:34.164  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:34.432  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:35.525  2855  2874 D EGL_emulation: app_time_stats: avg=242.36ms min=26.64ms max=903.72ms count=7
+12-30 23:38:36.541  2855  2874 D EGL_emulation: app_time_stats: avg=84.16ms min=17.39ms max=722.51ms count=12
+12-30 23:38:37.526   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:38:37.802  2855  2855 W cr_AwAutofillManager: Autofill is disabled: AutofillManager isn't available in given Context.
+12-30 23:38:37.802  2855  2855 W cr_AwAutofillManager: Autofill is disabled: AutofillManager isn't available in given Context.
+12-30 23:38:38.018  2855  2874 D EGL_emulation: app_time_stats: avg=120.91ms min=9.47ms max=673.90ms count=12
+12-30 23:38:38.019  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:38.172  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:38.714  3147  3147 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:38:38.714  3147  3147 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:38:38.720   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:38:38.720  3147  3148 I Gralloc4: mapper 4.x is not supported
+12-30 23:38:38.913     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:38:38.878  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:39.378  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:39.755  2855  2874 D EGL_emulation: app_time_stats: avg=144.71ms min=30.30ms max=948.14ms count=12
+12-30 23:38:40.608  3151  3151 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:38:40.608  3151  3151 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:38:40.614   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:38:40.614  3151  3152 I Gralloc4: mapper 4.x is not supported
+12-30 23:38:40.807     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:38:40.763  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:40.787  2855  2874 D EGL_emulation: app_time_stats: avg=102.87ms min=15.89ms max=575.28ms count=10
+12-30 23:38:41.795  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:42.232  2855  2874 D EGL_emulation: app_time_stats: avg=481.50ms min=17.13ms max=1359.05ms count=3
+12-30 23:38:42.280  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:43.395  3155  3155 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:38:43.396  3155  3155 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:38:43.402   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:38:43.402  3155  3156 I Gralloc4: mapper 4.x is not supported
+12-30 23:38:43.595     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:38:43.503  2855  2874 D EGL_emulation: app_time_stats: avg=635.41ms min=430.03ms max=840.78ms count=2
+12-30 23:38:44.911  2855  2874 D EGL_emulation: app_time_stats: avg=469.42ms min=55.09ms max=1289.76ms count=3
+12-30 23:38:45.913  2855  2874 D EGL_emulation: app_time_stats: avg=58.61ms min=13.51ms max=539.51ms count=17
+12-30 23:38:47.274  2855  2874 D EGL_emulation: app_time_stats: avg=112.79ms min=9.65ms max=634.36ms count=12
+12-30 23:38:47.536   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:38:48.725  2855  2874 D EGL_emulation: app_time_stats: avg=131.09ms min=12.30ms max=682.85ms count=11
+12-30 23:38:48.750  2855  3002 I OpenGLRenderer: Davey! duration=700ms; Flags=0, FrameTimelineVsyncId=44818, IntendedVsync=358502724920, Vsync=358502724920, InputEventId=0, HandleInputStart=358503350741, AnimationStart=358503354096, PerformTraversalsStart=358504077917, DrawStart=358504202132, FrameDeadline=358536058252, FrameInterval=358503328928, FrameStartTime=16666666, SyncQueued=358504470211, SyncStart=358504585719, IssueDrawCommandsStart=358504604527, SwapBuffers=359185526773, FrameCompleted=359202959371, DequeueBufferDuration=6320, QueueBufferDuration=531972, GpuCompleted=359202959371, SwapBuffersCompleted=359187503180, DisplayPresentTime=0, CommandSubmissionCompleted=359185526773, 
+12-30 23:38:49.459  3159  3159 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:38:49.460  3159  3159 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:38:49.465   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:38:49.466  3159  3160 I Gralloc4: mapper 4.x is not supported
+12-30 23:38:49.658     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:38:49.610  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:49.770  2855  2874 D EGL_emulation: app_time_stats: avg=149.03ms min=23.98ms max=572.07ms count=7
+12-30 23:38:50.680  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:50.777  2855  2874 D EGL_emulation: app_time_stats: avg=54.54ms min=11.23ms max=498.04ms count=18
+12-30 23:38:51.927  2855  2874 D EGL_emulation: app_time_stats: avg=1150.00ms min=1150.00ms max=1150.00ms count=1
+12-30 23:38:52.976  2855  2874 D EGL_emulation: app_time_stats: avg=95.12ms min=15.14ms max=520.77ms count=11
+12-30 23:38:55.906  3163  3163 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:38:55.906  3163  3163 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:38:55.917   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:38:55.917  3163  3164 I Gralloc4: mapper 4.x is not supported
+12-30 23:38:56.110     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:38:55.987  2855  2874 D EGL_emulation: app_time_stats: avg=752.81ms min=19.81ms max=2772.83ms count=4
+12-30 23:38:56.272   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:38:56.471  2855  2887 D Capacitor: Handling local request: https://localhost/brand/owlcad-mark-l2.png
+12-30 23:38:56.471  2855  2885 D Capacitor: Handling local request: https://localhost/brand/owlcad-word-dark.svg
+12-30 23:38:56.575  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:38:57.358  2855  2874 D EGL_emulation: app_time_stats: avg=112.50ms min=9.33ms max=820.80ms count=12
+12-30 23:38:57.546   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:38:57.618   805   856 D EGL_emulation: app_time_stats: avg=30058.93ms min=30058.93ms max=30058.93ms count=1
+12-30 23:38:58.376  2855  2874 D EGL_emulation: app_time_stats: avg=37.67ms min=13.50ms max=196.48ms count=26
+12-30 23:38:59.315     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-30 23:38:59.445  2855  2874 D EGL_emulation: app_time_stats: avg=178.06ms min=18.43ms max=971.72ms count=6
+12-30 23:38:59.446  2855  2855 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+12-30 23:38:59.469  2855  3002 I OpenGLRenderer: Davey! duration=999ms; Flags=0, FrameTimelineVsyncId=45946, IntendedVsync=368902724504, Vsync=368902724504, InputEventId=0, HandleInputStart=368916159698, AnimationStart=368916160820, PerformTraversalsStart=368916544511, DrawStart=368916646543, FrameDeadline=368969391168, FrameInterval=368916149823, FrameStartTime=16666666, SyncQueued=368916861733, SyncStart=368934217402, IssueDrawCommandsStart=368934254297, SwapBuffers=369872105305, FrameCompleted=369919536926, DequeueBufferDuration=8072, QueueBufferDuration=537941, GpuCompleted=369919536926, SwapBuffersCompleted=369906630384, DisplayPresentTime=0, CommandSubmissionCompleted=369872105305, 
+12-30 23:39:00.191   805   856 D EGL_emulation: app_time_stats: avg=2572.23ms min=2572.23ms max=2572.23ms count=1
+12-30 23:39:00.873  2855  2855 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-30 23:39:00.891  2855  2874 D EGL_emulation: app_time_stats: avg=25.53ms min=13.09ms max=268.88ms count=34
+12-30 23:39:01.635  2855  2855 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-30 23:39:02.530  2855  2874 D EGL_emulation: app_time_stats: avg=95.17ms min=14.84ms max=810.01ms count=17
+12-30 23:39:02.531  2855  2855 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+12-30 23:39:02.549  2855  3002 I OpenGLRenderer: Davey! duration=833ms; Flags=0, FrameTimelineVsyncId=46406, IntendedVsync=372152724374, Vsync=372152724374, InputEventId=0, HandleInputStart=372164151979, AnimationStart=372164153241, PerformTraversalsStart=372164557152, DrawStart=372164658282, FrameDeadline=372219391038, FrameInterval=372164141814, FrameStartTime=16666666, SyncQueued=372164870047, SyncStart=372181707014, IssueDrawCommandsStart=372181733393, SwapBuffers=372241449452, FrameCompleted=373002867079, DequeueBufferDuration=3165, QueueBufferDuration=162111, GpuCompleted=373002867079, SwapBuffersCompleted=372991675461, DisplayPresentTime=0, CommandSubmissionCompleted=372241449452, 
+12-30 23:39:03.433  2855  2855 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-30 23:39:04.100  2855  2874 D EGL_emulation: app_time_stats: avg=130.81ms min=16.23ms max=610.43ms count=12
+12-30 23:39:04.102  2855  2855 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-30 23:39:04.121  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:04.402  2855  3002 I OpenGLRenderer: Davey! duration=799ms; Flags=0, FrameTimelineVsyncId=46539, IntendedVsync=373952724302, Vsync=374552724278, InputEventId=0, HandleInputStart=374563623929, AnimationStart=374563626803, PerformTraversalsStart=374564217903, DrawStart=374564322529, FrameDeadline=374619390942, FrameInterval=374562775135, FrameStartTime=16666666, SyncQueued=374564540733, SyncStart=374581773674, IssueDrawCommandsStart=374584843143, SwapBuffers=374750202003, FrameCompleted=374769533153, DequeueBufferDuration=3135, QueueBufferDuration=354408, GpuCompleted=374769533153, SwapBuffersCompleted=374763022907, DisplayPresentTime=0, CommandSubmissionCompleted=374750202003, 
+12-30 23:39:05.216  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:05.323  2855  2874 D EGL_emulation: app_time_stats: avg=244.05ms min=17.70ms max=854.85ms count=5
+12-30 23:39:07.180  3167  3167 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:07.181  3167  3167 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:07.186   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:07.186  3167  3168 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:07.379     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:07.288  2855  2874 D EGL_emulation: app_time_stats: avg=1964.58ms min=1964.58ms max=1964.58ms count=1
+12-30 23:39:07.340  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:07.528   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:39:08.293   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:39:08.496  3171  3171 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:08.497  3171  3171 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:08.502   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:08.502  3171  3172 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:08.695     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:08.591  2855  2874 D EGL_emulation: app_time_stats: avg=118.51ms min=15.38ms max=1041.04ms count=11
+12-30 23:39:11.017  3175  3175 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:11.018  3175  3175 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:11.023   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:11.023  3175  3176 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:11.216     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:11.105  2855  2874 D EGL_emulation: app_time_stats: avg=113.68ms min=10.98ms max=1664.17ms count=22
+12-30 23:39:11.298   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:39:14.302   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:39:16.597  2855  2874 D EGL_emulation: app_time_stats: avg=248.37ms min=9.80ms max=4634.31ms count=22
+12-30 23:39:16.607  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:17.306   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:39:17.526   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:39:18.991  3179  3179 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:18.991  3179  3179 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:18.996   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:18.997  3179  3180 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:19.189     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:19.076  2855  2874 D EGL_emulation: app_time_stats: avg=826.32ms min=10.91ms max=2129.13ms count=3
+12-30 23:39:20.319  2855  2874 D EGL_emulation: app_time_stats: avg=55.26ms min=8.68ms max=555.95ms count=22
+12-30 23:39:22.916  3183  3183 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:22.916  3183  3183 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:22.922   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:22.922  3183  3184 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:23.115     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:23.015  2855  2874 D EGL_emulation: app_time_stats: avg=2695.42ms min=2695.42ms max=2695.42ms count=1
+12-30 23:39:23.492  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:24.535  3187  3187 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:24.535  3187  3187 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:24.541   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:24.541  3187  3188 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:24.734     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:24.636  2855  2874 D EGL_emulation: app_time_stats: avg=124.49ms min=12.50ms max=654.86ms count=13
+12-30 23:39:25.995  2855  2874 D EGL_emulation: app_time_stats: avg=58.45ms min=9.23ms max=399.63ms count=23
+12-30 23:39:27.075  2855  2874 D EGL_emulation: app_time_stats: avg=75.55ms min=12.04ms max=594.94ms count=14
+12-30 23:39:27.268  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:27.528   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:39:28.145  2855  2874 D EGL_emulation: app_time_stats: avg=63.46ms min=8.95ms max=367.41ms count=16
+12-30 23:39:28.558  3191  3191 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:28.558  3191  3191 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:28.564   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:28.564  3191  3192 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:28.757     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:31.191  3195  3195 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:31.191  3195  3195 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:31.221  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:31.287   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:31.287  3195  3196 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:31.480     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:31.403  2855  2874 D EGL_emulation: app_time_stats: avg=3257.55ms min=3257.55ms max=3257.55ms count=1
+12-30 23:39:34.413  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:35.255  2855  2874 D EGL_emulation: app_time_stats: avg=1926.35ms min=883.65ms max=2969.05ms count=2
+12-30 23:39:35.256  2855  2855 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+12-30 23:39:35.274  2855  2868 I OpenGLRenderer: Davey! duration=850ms; Flags=0, FrameTimelineVsyncId=58627, IntendedVsync=404869389732, Vsync=404869389732, InputEventId=0, HandleInputStart=404870341314, AnimationStart=404870344468, PerformTraversalsStart=404871120293, DrawStart=404871256005, FrameDeadline=404886056398, FrameInterval=404870322155, FrameStartTime=16666666, SyncQueued=404871569121, SyncStart=404871590002, IssueDrawCommandsStart=404871618785, SwapBuffers=405715958287, FrameCompleted=405720362843, DequeueBufferDuration=6950, QueueBufferDuration=151917, GpuCompleted=405720362843, SwapBuffersCompleted=405716981300, DisplayPresentTime=0, CommandSubmissionCompleted=405715958287, 
+12-30 23:39:36.977  3199  3199 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:36.978  3199  3199 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:36.983   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:36.983  3199  3200 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:37.176     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:37.095  2855  2874 D EGL_emulation: app_time_stats: avg=919.42ms min=18.96ms max=1819.88ms count=2
+12-30 23:39:37.527   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:39:38.955  2855  2874 D EGL_emulation: app_time_stats: avg=114.40ms min=11.81ms max=936.08ms count=16
+12-30 23:39:38.956  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:42.595  3203  3203 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:42.596  3203  3203 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:42.601   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:42.601  3203  3204 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:42.794     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:42.682  2855  2874 D EGL_emulation: app_time_stats: avg=931.79ms min=14.36ms max=3564.14ms count=4
+12-30 23:39:43.854  2855  2885 D Capacitor: Handling local request: https://localhost/brand/owlcad-mark-l2.png
+12-30 23:39:43.854  2855  2887 D Capacitor: Handling local request: https://localhost/brand/owlcad-word-dark.svg
+12-30 23:39:43.918  2855  2874 D EGL_emulation: app_time_stats: avg=86.36ms min=9.98ms max=478.10ms count=14
+12-30 23:39:43.960  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:44.858  2855  2885 D Capacitor: Handling local request: https://localhost/assets/ifc.worker-DvBkYuTJ.js
+12-30 23:39:44.931  2855  2874 D EGL_emulation: app_time_stats: avg=202.69ms min=11.92ms max=953.20ms count=5
+12-30 23:39:44.961  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:45.081  2855  2885 D Capacitor: Handling local request: https://localhost/assets/web-ifc-BncKBg1_.wasm
+12-30 23:39:45.201  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:45.397  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:45.977  2855  2874 D EGL_emulation: app_time_stats: avg=17.42ms min=14.38ms max=54.42ms count=60
+12-30 23:39:47.318  2855  2874 D EGL_emulation: app_time_stats: avg=48.49ms min=9.86ms max=533.12ms count=21
+12-30 23:39:47.320  2855  2855 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-30 23:39:47.528   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:39:48.323  2855  2874 D EGL_emulation: app_time_stats: avg=25.19ms min=9.72ms max=292.19ms count=25
+12-30 23:39:49.896  2855  2855 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-30 23:39:49.907  2855  2874 D EGL_emulation: app_time_stats: avg=13.18ms min=10.52ms max=21.72ms count=14
+12-30 23:39:49.985  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:50.578  2855  2855 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-30 23:39:51.578  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:39:51.673  2855  2874 D EGL_emulation: app_time_stats: avg=218.24ms min=10.54ms max=943.33ms count=8
+12-30 23:39:54.642  3209  3209 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:54.642  3209  3209 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:54.841     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:54.648   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:54.648  3209  3210 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:54.729  2855  2874 D EGL_emulation: app_time_stats: avg=3055.44ms min=3055.44ms max=3055.44ms count=1
+12-30 23:39:54.998   326  3211 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10143 0}
+12-30 23:39:54.999   326  3212 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-30 23:39:55.000   326  3213 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-30 23:39:55.001   326  3213 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x719f438967f0
+12-30 23:39:55.001   326  3213 I resolv  : doQuery: rcode=0, ancount=8, return value=177
+12-30 23:39:55.004   326  3212 I resolv  : res_nsend: used send_dg 273 terrno: 0
+12-30 23:39:55.004   326  3212 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-30 23:39:55.961  3216  3216 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:55.961  3216  3216 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:55.967   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:55.967  3216  3217 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:56.159     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:56.039  2855  2874 D EGL_emulation: app_time_stats: avg=108.51ms min=16.06ms max=1031.86ms count=12
+12-30 23:39:56.380   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:39:57.526   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:39:58.477  3220  3220 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:39:58.477  3220  3220 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:39:58.482   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:39:58.482  3220  3221 I Gralloc4: mapper 4.x is not supported
+12-30 23:39:58.675     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:39:58.556  2855  2874 D EGL_emulation: app_time_stats: avg=108.63ms min=7.85ms max=1641.21ms count=23
+12-30 23:39:59.315     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-30 23:39:59.388   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:40:00.037   805   856 D EGL_emulation: app_time_stats: avg=59845.77ms min=59845.77ms max=59845.77ms count=1
+12-30 23:40:02.392   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:40:02.422  2855  2874 D EGL_emulation: app_time_stats: avg=159.51ms min=8.28ms max=2992.64ms count=24
+12-30 23:40:02.428  2855  2870 I OpenGLRenderer: Davey! duration=700ms; Flags=0, FrameTimelineVsyncId=67828, IntendedVsync=432186055306, Vsync=432186055306, InputEventId=0, HandleInputStart=432186419988, AnimationStart=432186422201, PerformTraversalsStart=432186984859, DrawStart=432187112629, FrameDeadline=432202721972, FrameInterval=432186405577, FrameStartTime=16666666, SyncQueued=432187377684, SyncStart=432187397613, IssueDrawCommandsStart=432187426256, SwapBuffers=432882563807, FrameCompleted=432886203464, DequeueBufferDuration=3035, QueueBufferDuration=303281, GpuCompleted=432886203464, SwapBuffersCompleted=432883350167, DisplayPresentTime=0, CommandSubmissionCompleted=432882563807, 
+12-30 23:40:02.432  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:40:02.998  3224  3224 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:40:02.998  3224  3224 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:40:03.004   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:40:03.004  3224  3225 I Gralloc4: mapper 4.x is not supported
+12-30 23:40:03.197     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:40:03.902  2855  2874 D EGL_emulation: app_time_stats: avg=105.49ms min=13.07ms max=544.45ms count=14
+12-30 23:40:05.393   805   805 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 23:40:06.916  3228  3228 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:40:06.916  3228  3228 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:40:06.921   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:40:06.921  3228  3229 I Gralloc4: mapper 4.x is not supported
+12-30 23:40:07.114     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:40:07.018  2855  2874 D EGL_emulation: app_time_stats: avg=280.64ms min=9.01ms max=2701.93ms count=11
+12-30 23:40:07.527   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:40:08.525  3232  3232 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:40:08.526  3232  3232 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:40:08.531   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:40:08.531  3232  3233 I Gralloc4: mapper 4.x is not supported
+12-30 23:40:08.724     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:40:08.632  2855  2874 D EGL_emulation: app_time_stats: avg=115.32ms min=10.48ms max=631.88ms count=14
+12-30 23:40:09.519  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:40:09.967  2855  2874 D EGL_emulation: app_time_stats: avg=52.93ms min=8.56ms max=356.00ms count=25
+12-30 23:40:11.389  2855  2885 D Capacitor: Handling local request: https://localhost/brand/owlcad-mark-l2.png
+12-30 23:40:11.390  2855  2885 D Capacitor: Handling local request: https://localhost/brand/owlcad-word-dark.svg
+12-30 23:40:11.447  2855  2874 D EGL_emulation: app_time_stats: avg=1480.07ms min=1480.07ms max=1480.07ms count=1
+12-30 23:40:11.492  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:40:12.630  2855  2874 D EGL_emulation: app_time_stats: avg=590.56ms min=13.02ms max=1168.10ms count=2
+12-30 23:40:12.745  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:40:14.008  2855  2874 D EGL_emulation: app_time_stats: avg=344.57ms min=18.40ms max=869.47ms count=4
+12-30 23:40:16.474  2855  2874 D EGL_emulation: app_time_stats: avg=2465.11ms min=2465.11ms max=2465.11ms count=1
+12-30 23:40:17.525   805   805 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 23:40:19.725  2855  2874 D EGL_emulation: app_time_stats: avg=270.31ms min=13.28ms max=2964.56ms count=12
+12-30 23:40:19.806  3236  3236 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:40:19.806  3236  3236 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:40:19.812   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:40:19.812  3236  3237 I Gralloc4: mapper 4.x is not supported
+12-30 23:40:20.005     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:40:22.912  3240  3240 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:40:22.912  3240  3240 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:40:22.917   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:40:22.917  3240  3241 I Gralloc4: mapper 4.x is not supported
+12-30 23:40:23.110     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:40:22.966  2855  2885 D Capacitor: Handling local request: https://localhost/brand/owlcad-mark-l2.png
+12-30 23:40:22.969  2855  2887 D Capacitor: Handling local request: https://localhost/brand/owlcad-word-dark.svg
+12-30 23:40:23.033  2855  2874 D EGL_emulation: app_time_stats: avg=300.72ms min=20.52ms max=2703.50ms count=11
+12-30 23:40:23.072  2855  2855 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.594 s for first_image_paint 0.111 s
+12-30 23:40:24.525  3244  3244 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 23:40:24.525  3244  3244 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 23:40:24.531   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 23:40:24.531  3244  3245 I Gralloc4: mapper 4.x is not supported
+12-30 23:40:24.724     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 23:40:24.793     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3246 n tail=600 logMask=99 pid=0 start=0ns deadline=0ns

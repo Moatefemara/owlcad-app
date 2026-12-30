@@ -1,0 +1,117 @@
+{
+  "files": [
+    {
+      "file": "AC20-FZK-Haus.ifc",
+      "ok": false,
+      "ms": 8639,
+      "note": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.float-chips .show-all').first()\n    - locator resolved to <button class=\"chip glass show-all\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dd dir=\"aut",
+      "title": "IFC · 83 عناصر",
+      "schedule": 13,
+      "schedXlsx": "AC20-FZK-Haus - Walls.xlsx",
+      "bim": {}
+    },
+    {
+      "file": "Dynblocks.dwg",
+      "ok": true,
+      "ms": 2099,
+      "note": "",
+      "title": "DWG AC1032 · in · 100%",
+      "measure": "935.85 in (23.771 m)"
+    },
+    {
+      "file": "OWLCAD-room-sample.glb",
+      "ok": false,
+      "ms": 1196,
+      "note": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.float-chips .show-all').first()\n    - locator resolved to <button class=\"chip glass show-all\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dd dir=\"aut",
+      "title": "GLB · 15 عناصر",
+      "schedule": 4,
+      "schedXlsx": "OWLCAD-room-sample - Walls.xlsx",
+      "bim": {}
+    },
+    {
+      "file": "TS1.dwg",
+      "ok": true,
+      "ms": 443,
+      "note": "",
+      "title": "DWG AC1015 · in · 100%",
+      "measure": "20.15 in (0.512 m)"
+    },
+    {
+      "file": "architectural-2024.rvt",
+      "ok": true,
+      "ms": 3184,
+      "note": "",
+      "title": "RVT · 0 عناصر",
+      "schedule": 0,
+      "schedXlsx": "architectural-2024 - .xlsx",
+      "bim": {
+        "diag": {
+          "sm": true,
+          "sun": true,
+          "meshes": 0,
+          "cast": 0,
+          "recv": 0,
+          "sunPos": [
+            -1.51,
+            2.69,
+            -0.87
+          ],
+          "tgt": [
+            0,
+            0,
+            0
+          ],
+          "cam": [
+            -1.6,
+            1.6,
+            1.6,
+            -1.6,
+            0.1,
+            8
+          ],
+          "box": [
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1
+          ],
+          "ground": true,
+          "mode": "realistic",
+          "ao": true,
+          "shadowMap": true,
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "windowOff": true,
+        "operable": 0,
+        "pick": 1,
+        "walk": 1,
+        "plan": false,
+        "settings": {
+          "bimMode": "edges",
+          "bimColors": "auto",
+          "bimBg": "sky",
+          "bimGrid": true
+        }
+      }
+    },
+    {
+      "file": "example_2000.dxf",
+      "ok": true,
+      "ms": 1926,
+      "note": "",
+      "title": "DXF AC1015 · mm · 100%",
+      "measure": "1,867,603 mm"
+    },
+    {
+      "file": "example_2018.dwg",
+      "ok": true,
+      "ms": 479,
+      "note": "",
+      "title": "DWG AC1032 · mm · 100%",
+      "measure": "1,867,603 mm"
+    }
+  ],
+  "errors": []
+}
