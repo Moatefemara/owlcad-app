@@ -41,7 +41,7 @@ const readStore = (ev) => ev(`(async () => {
   const recent = await get('recent', (o) => o.getAll());
   const keys = await get('notes', (o) => o.getAllKeys());
   const notes = await Promise.all(keys.map((k) => get('notes', (o) => o.get(k))));
-  return { uiTheme: s?.uiTheme, seen: s?.seenVersion, marker: s?.__updateTest, recent: recent.map((x) => x.name), edits: notes.map((n) => (n?.edits ?? []).length), measures: notes.map((n) => (n?.measurements ?? []).length) };
+  return { uiTheme: s?.uiTheme, accent: s?.accent, seen: s?.seenVersion, marker: s?.__updateTest, recent: recent.map((x) => x.name), edits: notes.map((n) => (n?.edits ?? []).length), measures: notes.map((n) => (n?.measurements ?? []).length) };
 })()`);
 
 try { sh('adb uninstall com.owlcad.app'); } catch {}
@@ -97,6 +97,7 @@ result.version = await c.evaluate("document.querySelector('.ver-chip')?.innerTex
 result.whatsNew = await c.evaluate("!!document.querySelector('[data-act=news-ok]')");
 const b = result.before, a = result.after;
 if (a.uiTheme !== 'midnight') fail(`setting lost: uiTheme ${a.uiTheme}`);
+if (a.accent !== '#DADDE1' && b.accent === '#FFD166') fail(`old default accent not moved to steel: ${a.accent}`);
 if (!b.recent.every((n) => a.recent.includes(n))) fail('recent files lost');
 if (a.edits.reduce((x, y) => x + y, 0) < b.edits.reduce((x, y) => x + y, 0)) fail('saved edits lost');
 if (!(b.edits.reduce((x, y) => x + y, 0) > 0)) fail('no edit was saved in the old version, so the edit check proves nothing');

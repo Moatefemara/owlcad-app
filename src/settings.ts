@@ -79,14 +79,14 @@ export interface AppSettings {
   dimSize: 'drawing' | 'screen';
 }
 
-export const ACCENTS = ['#C9CDD2', '#FFD166', '#FF9F43', '#4DD0E1', '#3EE07A', '#4DA3FF', '#FF5D5D', '#B388FF'];
+export const ACCENTS = ['#DADDE1', '#8E959D', '#FFD166', '#FF9F43', '#4DD0E1', '#3EE07A', '#4DA3FF', '#FF5D5D', '#B388FF'];
 export const MARKUP_COLORS = ['#FF4D4F', '#FF9F43', '#FFD166', '#3EE07A', '#4DD0E1', '#4DA3FF', '#B388FF', '#F2F3F4', '#111214'];
 
 export const DEFAULTS: AppSettings = {
-  v: 5,
+  v: 7,
   lang: 'ar',
   uiTheme: 'graphite',
-  accent: '#FFD166',
+  accent: '#DADDE1',
   bg: 'dark',
   bgCustom: '#202326',
   colorMode: 'drawn',
@@ -206,7 +206,9 @@ export function sanitize(raw: any): AppSettings {
     if (s.bimMode === 'edges') s.bimMode = 'realistic';
     s.seenVersion = '';
   }
-  s.v = 6;
+  // 2.8: the OWLEMAR family identity: steel replaces the old yellow default accent
+  if (typeof raw.v === 'number' && raw.v < 7 && String(s.accent).toUpperCase() === '#FFD166') s.accent = '#DADDE1';
+  s.v = 7;
   s.lang = oneOf(s.lang, ['ar', 'en'], 'ar');
   s.uiTheme = oneOf(s.uiTheme, ['graphite', 'midnight', 'light'], 'graphite');
   s.bg = oneOf(s.bg, ['dark', 'charcoal', 'light', 'blueprint', 'custom'], 'dark');
@@ -271,7 +273,7 @@ export function storeSettings(s: AppSettings) { saveSetting('settings', s); }
 export function applyChrome(s: AppSettings) {
   const root = document.documentElement;
   root.dataset.ui = s.uiTheme;
-  const acc = s.uiTheme === 'light' && s.accent.toUpperCase() === '#C9CDD2' ? '#2A2D31' : s.accent;
+  const acc = s.uiTheme === 'light' && ['#C9CDD2', '#DADDE1', '#8E959D'].includes(s.accent.toUpperCase()) ? '#2A2D31' : s.accent;
   root.style.setProperty('--accent', acc);
   const [r, g, b] = hexToRgb(acc);
   root.style.setProperty('--accent-ink', 0.2126 * r + 0.7152 * g + 0.0722 * b > 150 ? '#0b0c0d' : '#ffffff');

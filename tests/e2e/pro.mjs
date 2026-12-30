@@ -1,6 +1,7 @@
 // Mobile Chrome test of the 2.1–2.3 features on the pro fixture.
 // Usage: node tests/e2e/pro.mjs <baseUrl> <fixturesDir> <outDir>
-import { readFileSync } from 'node:fs';
+import { readFileSync, copyFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -751,7 +752,10 @@ await step('compare-revisions', async () => {
   // compare the test sheet with its revised copy, so the result shows the two real changes
   await page.goto(base);
   await wait(700);
-  await page.setInputFiles('.home input[type=file]', join(dir, 'OWLCAD-pro-test.dxf'));
+  // a fresh copy under its own name, so the edits made on the test sheet earlier in this run are not part of the base
+  const base0 = join(tmpdir(), 'OWLCAD-pro-test-rev1.dxf');
+  copyFileSync(join(dir, 'OWLCAD-pro-test.dxf'), base0);
+  await page.setInputFiles('.home input[type=file]', base0);
   await page.waitForSelector('.viewer .topbar', { timeout: 60000 });
   await wait(2500);
   await cmd('ZE');
