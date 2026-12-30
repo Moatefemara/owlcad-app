@@ -172,6 +172,13 @@ jobs:
         with:
           name: OWLCAD-previous-debug-apk
           path: apk-prev
+      - name: Sign both debug APKs with the one CI debug key
+        run: |
+          AS=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
+          for f in apk-prev/owlcad-prev-debug.apk apk/owlcad-debug.apk; do
+            $AS sign --ks .github/ci-debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android "$f"
+            $AS verify --print-certs "$f" | grep -m1 SHA-256
+          done
       - name: Sample drawings
         run: |
           mkdir -p samples

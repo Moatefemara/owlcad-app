@@ -85,7 +85,7 @@ cap('u2-old-version-home');
 c.ws.close();
 
 // ---------- install the new version over it
-sh(`adb install -r ${newApk}`);
+try { sh(`adb install -r ${newApk}`); } catch (e) { fail(`install over the old version: ${String(e.stderr || e.message).trim()}`); writeFileSync(join(out, 'update.json'), JSON.stringify({ result, log }, null, 2)); try { sh('adb uninstall com.owlcad.app'); } catch {} process.exit(1); }
 await launch(); await sleep(1600);
 cap('u3-new-version-launch');
 await sleep(7000);

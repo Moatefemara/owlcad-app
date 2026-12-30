@@ -20,6 +20,7 @@ const done = () => {
 sh('adb logcat -c');
 const lc = spawn('adb', ['logcat', '-v', 'time'], { stdio: ['ignore', openSync(join(out, 'logcat-full.txt'), 'w'), 'ignore'] });
 process.on('exit', () => { try { lc.kill(); } catch {} });
+try { sh('adb uninstall com.owlcad.app'); } catch {}
 sh(`adb install -r ${apk}`);
 sh('adb shell am start -W -n com.owlcad.app/.MainActivity');
 await sleep(1300);
