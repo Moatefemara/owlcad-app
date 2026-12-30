@@ -170,6 +170,16 @@ export function cutWallOpenings(model: THREE.Object3D, catOf: (m: THREE.Mesh) =>
       n.set(0, 0, 0).addScaledVector(f.a, nor[i]).addScaledVector(f.t, nor[i + 1]).addScaledVector(f.up, nor[i + 2]).applyMatrix3(nm).normalize();
       P[i] = v.x; P[i + 1] = v.y; P[i + 2] = v.z; N[i] = n.x; N[i + 1] = n.y; N[i + 2] = n.z;
     }
+    // the frame (length, thickness, up) can be left-handed: turn every triangle so it runs
+    // counter-clockwise seen from where its normal points, the way the renderer expects
+    const e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), fn = new THREE.Vector3(), nn = new THREE.Vector3();
+    for (let i = 0; i < P.length; i += 9) {
+      e1.set(P[i + 3] - P[i], P[i + 4] - P[i + 1], P[i + 5] - P[i + 2]);
+      e2.set(P[i + 6] - P[i], P[i + 7] - P[i + 1], P[i + 8] - P[i + 2]);
+      fn.crossVectors(e1, e2);
+      nn.set(N[i], N[i + 1], N[i + 2]);
+      if (fn.dot(nn) < 0) for (let k = 0; k < 3; k++) { const t = P[i + 3 + k]; P[i + 3 + k] = P[i + 6 + k]; P[i + 6 + k] = t; }
+    }
     const ng = new THREE.BufferGeometry();
     ng.setAttribute('position', new THREE.BufferAttribute(P, 3));
     ng.setAttribute('normal', new THREE.BufferAttribute(N, 3));

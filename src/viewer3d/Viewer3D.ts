@@ -20,6 +20,9 @@ export type ViewName = 'iso' | 'top' | 'bottom' | 'front' | 'right' | 'back' | '
 
 export interface Category { key: string; label: string; count: number; visible: boolean }
 export interface PickResult3D { object: THREE.Object3D; point: THREE.Vector3; eid?: number; info: Record<string, string> }
+/** the darkest that ambient occlusion may make any pixel */
+const AO_FLOOR = 0.62;
+
 export interface View3DOptions { bg: BimBg; colors: BimColors; mode: DisplayMode; grid: boolean; ao?: boolean }
 
 const CATEGORY_AR: Record<string, string> = {
@@ -227,6 +230,24 @@ export class Viewer3D {
   /** ambient occlusion: worked out once the view rests and laid over the picture, so moving stays light on a phone */
   private gtao: GTAOPass | null = null;
   private aoQuad: FullScreenQuad | null = null;
+  /**
+   * Occlusion multiplied over the picture, never darker than AO_FLOOR: a GPU that gets the pass
+   * wrong (no half-float targets, poor depth precision) can only leave soft shade, never black faces.
+   */
+  private aoBlend = new THREE.ShaderMaterial({
+    uniforms: { tDiffuse: { value: null }, intensity: { value: 0.9 }, floorV: { value: AO_FLOOR } },
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float intensity; uniform float floorV; varying vec2 vUv;
+      void main() {
+        float a = texture2D(tDiffuse, vUv).r;
+        if (!(a >= 0.0 && a <= 1.0)) a = 1.0;
+        a = max(mix(1.0, a, intensity), floorV);
+        gl_FragColor = vec4(vec3(a), 1.0);
+      }`,
+    transparent: true, depthTest: false, depthWrite: false,
+    blending: THREE.CustomBlending, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor, blendEquation: THREE.AddEquation,
+    blendSrcAlpha: THREE.DstAlphaFactor, blendDstAlpha: THREE.ZeroFactor, blendEquationAlpha: THREE.AddEquation,
+  });
   private aoDone = true;
   private lastMove = 0;
   private aoOn() { const m = this.opts.mode; return this.opts.ao !== false && (m === 'realistic' || m === 'shaded' || m === 'edges'); }
@@ -245,8 +266,11 @@ export class Viewer3D {
       });
     };
     g.output = GTAOPass.OUTPUT.Off;
+    // the model's materials are two-sided: the depth / normal pass must see the same faces as the
+    // picture, or a face whose triangles run the other way is taken as hidden and comes out black
+    (g as any).normalMaterial.side = THREE.DoubleSide;
     this.gtao = g;
-    this.aoQuad = new FullScreenQuad(g.blendMaterial);
+    this.aoQuad = new FullScreenQuad(this.aoBlend);
     this.tuneAO();
     return g;
   }
@@ -256,8 +280,7 @@ export class Viewer3D {
     const r = this.renderer;
     this.renderer.render(this.scene, this.camera);
     g.render(r, null as any, null as any, 0, false);
-    g.blendMaterial.uniforms.intensity.value = 0.95;
-    g.blendMaterial.uniforms.tDiffuse.value = g.pdRenderTarget.texture;
+    this.aoBlend.uniforms.tDiffuse.value = g.pdRenderTarget.texture;
     const auto = r.autoClear;
     r.autoClear = false;
     r.setRenderTarget(null);
@@ -381,7 +404,7 @@ export class Viewer3D {
     this.root.traverse((o: any) => { o.geometry?.dispose?.(); o.userData?.__srcGeom?.dispose?.(); });
     this.edges.traverse((o: any) => { o.geometry?.dispose?.(); });
     for (const m of this.matCache.values()) m.dispose();
-    this.gtao?.dispose(); this.aoQuad?.dispose();
+    this.gtao?.dispose(); this.aoQuad?.dispose(); this.aoBlend.dispose();
     this.renderer.dispose();
     this.host.innerHTML = '';
   }

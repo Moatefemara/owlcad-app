@@ -22,23 +22,26 @@ describe('wall openings', () => {
     expect(volume(pos)).toBeCloseTo(0.2 * (15 - 0.9 * 2.2 - 1.2 * 1.2), 6);
   });
 
-  it('cuts the door that sits in a box wall, in any orientation', () => {
-    const scene = new THREE.Group();
-    scene.rotation.x = -Math.PI / 2; // Revit Z up, the way the converter's GLB arrives
-    scene.scale.setScalar(0.3048);
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(20, 0.33, 9.84).translate(10, 0, 4.92), new THREE.MeshStandardMaterial());
-    wall.userData.ifcType = 'IFCWALL';
-    wall.rotation.z = 0.4;
-    const door = new THREE.Mesh(new THREE.BoxGeometry(2.95, 0.36, 7.22).translate(6, 0, 3.61), new THREE.MeshStandardMaterial());
-    door.userData.ifcType = 'IFCDOOR';
-    door.rotation.z = 0.4;
-    scene.add(wall, door);
-    const n = cutWallOpenings(scene, (m: any) => m.userData.ifcType);
-    expect(n).toBe(1);
-    const pos = Array.from(wall.geometry.getAttribute('position').array as Float32Array);
-    expect(watertight(pos)).toBe(true);
-    expect(Math.abs(volume(pos))).toBeCloseTo(0.33 * (20 * 9.84 - 2.95 * 7.22), 3);
-  });
+  for (const [rot, mirror, swap] of [[0.4, false, false], [0.4, true, false], [-1.1, false, true], [2.0, true, true]] as [number, boolean, boolean][]) {
+    it(`cuts the door that sits in a box wall (turned ${rot}, ${mirror ? 'mirrored' : 'not mirrored'}, ${swap ? 'thickness first' : 'length first'})`, () => {
+      const scene = new THREE.Group();
+      scene.rotation.x = -Math.PI / 2; // Revit Z up, the way the converter's GLB arrives
+      scene.scale.setScalar(0.3048);
+      const box = swap ? new THREE.BoxGeometry(0.33, 20, 9.84).translate(0, 10, 4.92) : new THREE.BoxGeometry(20, 0.33, 9.84).translate(10, 0, 4.92);
+      const wall = new THREE.Mesh(box, new THREE.MeshStandardMaterial());
+      wall.userData.ifcType = 'IFCWALL';
+      const dbox = swap ? new THREE.BoxGeometry(0.36, 2.95, 7.22).translate(0, 6, 3.61) : new THREE.BoxGeometry(2.95, 0.36, 7.22).translate(6, 0, 3.61);
+      const door = new THREE.Mesh(dbox, new THREE.MeshStandardMaterial());
+      door.userData.ifcType = 'IFCDOOR';
+      const place = new THREE.Group(); place.rotation.z = rot; if (mirror) place.scale.x = -1; // a mirrored placement, as Revit writes some
+      place.add(wall, door); scene.add(place);
+      expect(cutWallOpenings(scene, (m: any) => m.userData.ifcType)).toBe(1);
+      const pos = Array.from(wall.geometry.getAttribute('position').array as Float32Array);
+      expect(watertight(pos)).toBe(true);
+      // outward winding in the wall's own space: three.js flips the front face itself for a mirrored object
+      expect(volume(pos)).toBeCloseTo(0.33 * (20 * 9.84 - 2.95 * 7.22), 3);
+    });
+  }
 
   it('leaves walls with nothing in them alone', () => {
     const scene = new THREE.Group();
