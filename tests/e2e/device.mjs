@@ -71,6 +71,10 @@ await sleep(1500);
 cap('01c-about');
 await evaluate("window.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape'})); document.querySelector('.sheet .sheet-close, .sheet [data-act=close]')?.click(); 1");
 await sleep(900);
+// the in-app launch screen again, without the system splash in front of it
+await evaluate("location.href = location.origin + '/?splash=1'; 1").catch(() => {});
+for (let k = 0; k < 6; k++) { await sleep(300); cap(`00s-splash-${k}`); }
+await sleep(3000);
 
 async function waitFor(sel, ms) {
   const t0 = Date.now();

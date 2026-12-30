@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/owlcad-logo.svg" width="96" alt="OWLCAD logo">
+  <img src="public/brand/owlcad-mark-l1.png" width="120" alt="OWLCAD logo">
 </p>
 
 <h1 align="center">OWLCAD</h1>
@@ -13,8 +13,8 @@
 
 <p align="center">
   <img src="docs/screens/home.jpg" width="200" alt="Home screen">
-  <img src="docs/screens/cad-grips.jpg" width="200" alt="Dragging a vertex with the loupe">
-  <img src="docs/screens/bim-realistic.jpg" width="200" alt="IFC model in realistic 3D">
+  <img src="docs/screens/bim-plan.jpg" width="200" alt="Level plan cut from the model">
+  <img src="docs/screens/cad-compare.jpg" width="200" alt="Two revisions compared">
 </p>
 
 ## What it does
@@ -22,8 +22,9 @@
 ### CAD (DWG · DXF · DGN)
 - Fast WebGL view of large drawings with lineweights, linetypes (including batting and complex shapes), colour modes, layouts, xrefs and images.
 - Selection like AutoCAD: tap, window (drag right), crossing (drag left), lasso, Quick Select.
-- **Grip editing (new in 2.7):** blue grips on lines, polylines, arcs and circles. Drag a vertex or a whole segment with object snaps and a live length and angle; tap a grip to type a length and angle, add or remove a vertex, or bend a segment into an arc. JOIN and PEDIT.
-- **See under your finger (new in 2.7):** a loupe above the finger while drawing, and a place-with-button mode for exact points.
+- **Compare revisions (new in 2.8):** the compare button on the top bar overlays another revision of the drawing: new parts in red, removed parts in green, with counts and a zoom to the changes.
+- **Grip editing:** blue grips on lines, polylines, arcs and circles. Drag a vertex or a whole segment with object snaps and a live length and angle; tap a grip to type a length and angle, add or remove a vertex, or bend a segment into an arc. JOIN and PEDIT.
+- **See under your finger:** a loupe above the finger while drawing, and a place-with-button mode for exact points.
 - Drawing: LINE, PLINE, CIRCLE, ARC, RECT, TEXT, MTEXT and LEADER with Arabic text.
 - Modify: MOVE, COPY, ROTATE, MIRROR, SCALE, TRIM, OFFSET, FILLET, ERASE, with undo, saved per file.
 - Real dimensions you can select, move and delete, the file's own dimension styles, DIMSCALE and DIMLFAC.
@@ -33,15 +34,22 @@
 ### Revit and IFC 3D (RVT · IFC · GLB)
 - Realistic view with sun shadows, soft ambient occlusion and faint edges, plus shaded, edges, wireframe and x-ray modes.
 - The model's own materials, with suggested colours for each part of furniture, kitchens, bathrooms and lights.
-- Browser by category, family, type and level; full properties; schedules with CSV export.
+- **Level plan (new in 2.8):** the Plan button cuts the level you pick at a chosen height and shows it from above in black cut lines, with measuring.
+- Browser by category, family, type and level; full properties; schedules with Excel and CSV export.
 - Doors, windows, shutters and curtains open and close.
-- **Walk (new in 2.7):** pick where to start on a level plan, a mini-map to jump around, and saved views.
+- **Walk:** pick where to start on a level plan, a mini-map to jump around, and saved views.
 - Section box, isolate and hide, view cube, window zoom.
 
 ### Take-off and markup
-- Total lengths, areas, perimeters and block counts by layer, tap-an-area with add and subtract, CSV export.
+- Total lengths, areas, perimeters and block counts by layer, tap-an-area with add and subtract, export to Excel (new in 2.8: real numbers with units) and CSV.
 - Markup with colour and width that you can edit, move and export to DXF.
 
+<p align="center">
+  <img src="docs/screens/whats-new.jpg" width="180" alt="What's new in 2.8">
+  <img src="docs/screens/about.jpg" width="180" alt="About">
+  <img src="docs/screens/cad-grips.jpg" width="180" alt="Dragging a vertex with the loupe">
+  <img src="docs/screens/bim-realistic.jpg" width="180" alt="IFC model in realistic 3D">
+</p>
 <p align="center">
   <img src="docs/screens/cad-hot-grip.jpg" width="180" alt="Typed length and angle on a hot grip">
   <img src="docs/screens/cad-loupe.jpg" width="180" alt="Loupe while drawing a line">
@@ -91,11 +99,13 @@ The build produces a debug APK signed with the standard Android debug key (it in
 Every push to `main` runs GitHub Actions: unit tests, both APKs, a mobile Chrome test and an Android 14 emulator test. The signing key is never stored in this repository: official APKs on the Releases page are signed with the OWLCAD key outside GitHub, so each version installs over the one before.
 
 ## بالعربي
-OWLCAD عارض ومحرر كاد وريفيت للموبايل. بيفتح DWG وDXF وDGN وRVT وIFC وGLB، وفيه أوامر زي الأوتوكاد، وأبعاد حقيقية، وحصر كميات، وماركب، والواجهة عربي وإنجليزي. نزّل آخر نسخة من [Releases](https://github.com/Moatefemara/owlcad-app/releases/latest).
+OWLCAD عارض ومحرر كاد وريفيت للموبايل، من عيلة تطبيقات OWLEMAR. بيفتح DWG وDXF وDGN وRVT وIFC وGLB، وفيه أوامر زي الأوتوكاد، وأبعاد حقيقية، وحصر كميات بتصدير Excel، ومسقط الدور من الموديل، ومقارنة نسختين من الرسمة، وماركب، والواجهة عربي وإنجليزي. نزّل آخر نسخة من [Releases](https://github.com/Moatefemara/owlcad-app/releases/latest).
 
 ## Credits
 OWLCAD is built on open-source engines: cadkit-wasm, rvt-rs, web-ifc, three.js, Preact and Capacitor. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for their licences.
 
 "Autodesk", "AutoCAD" and "Revit" are registered trademarks of Autodesk, Inc. OWLCAD is not affiliated with or endorsed by Autodesk.
 
-© 2026 Eng. Mohamed Atef Emara. All rights reserved.
+OWLCAD is part of the OWLEMAR family of apps.
+
+© 2026 OWLEMAR · Mohamed Atef Emara. All rights reserved.
