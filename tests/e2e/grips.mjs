@@ -70,9 +70,13 @@ const select = async (name, wx, wy, box) => {
   await zoomTo(...box);
   const [x, y] = await S(wx, wy);
   await tapT(x, y);
-  for (let k = 0; k < 20; k++) { const g = await gripsW(); if (g.length) return g; await sleep(300); }
+  // the panel opens and the drawing may slide so the grips stay in reach: wait for it to settle
+  for (let k = 0; k < 20; k++) { const g = await gripsW(); if (g.length) { await sleep(900); return gripsW(); } await sleep(300); }
   return [];
 };
+// every grip on screen and not under the panel or a bar
+const reachable = () => ev(`(() => { const v = window.__owl2d, r = document.querySelector('.cv-overlay').getBoundingClientRect(); const d = document.querySelector('.props-dock')?.getBoundingClientRect();
+  return (v.entGrips ?? []).every((g) => { const [x, y] = v.cam.toScreen(g.p.x, g.p.y); const sx = x + r.left, sy = y + r.top; if (sx < r.left || sx > r.right || sy < r.top || sy > r.bottom) return false; return !d || !(sx >= d.left && sx <= d.right && sy >= d.top && sy <= d.bottom); }); })()`);
 const near = (g, x, y, tol) => Math.hypot(g.x - x, g.y - y) <= tol;
 const onLines = (name, g, tol) => { const off = g.filter((q) => q.kind !== 'center' && q.kind !== 'base' && q.d > tol); check(`${name}: grips sit on the drawn lines`, g.length && !off.length, off.map((q) => `${q.kind} off by ${q.d.toFixed(3)}`).join(', ')); };
 const W = (x, y) => [X0 + x, Y0 + y];
@@ -81,6 +85,7 @@ try {
   // 1 line: drag the end grip
   let g = await select('line', ...W(3, 0), [...W(-2, -5), ...W(14, 5)]);
   check('line: three grips', g.length === 3, g.map((q) => q.kind).join(','));
+  check('line: no grip hidden under the panel', await reachable());
   onLines('line', g, 0.05);
   const end = g.find((q) => q.kind === 'end');
   if (end) {
@@ -100,6 +105,7 @@ try {
   // 2 open polyline: a vertex, then a segment middle
   g = await select('polyline', ...W(5, 10), [...W(-2, 6), ...W(14, 18)]);
   onLines('polyline', g, 0.05);
+  check('polyline: no grip hidden under the panel', await reachable());
   const v1 = g.find((q) => q.kind === 'vertex' && near(q, ...W(10, 10), 0.05));
   if (v1) {
     await drag(await S(v1.x, v1.y), await S(...W(12, 11)));

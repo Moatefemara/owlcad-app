@@ -550,8 +550,8 @@ const ar = {
   zoomMenu: 'التكبير', walk: 'تجوّل', walkHint: 'اسحب عشان تبص حواليك، والدايرة عشان تمشي، ودوسة على الأرض تنقلك لهناك', exitWalk: 'خروج من التجول', sunTime: 'ساعة الشمس',
   roleBody: 'الجسم', roleFrame: 'الإطار', rolePanel: 'الضلفة', roleGlass: 'الزجاج', roleShutter: 'الشيش', roleHardware: 'المقابض', roleFabric: 'القماش',
   srcFamily: 'من الفاميلي', srcSuggested: 'مقترحة من خامات ملفك', srcUser: 'اختيارك', srcFile: 'من الملف', srcNone: 'لون الفئة',
-  pickMat: 'اختار خامة', applyEl: 'العنصر ده بس', applyType: 'كل النوع', resetMat: 'رجّع خامة الملف', fileMats: 'خامات الملف', customColor: 'لون خاص',
-  openIt: 'افتح', closeIt: 'اقفل', flipSwing: 'اعكس اتجاه الفتح', openAll: 'افتح كل الأبواب والشبابيك', closeAll: 'اقفل الكل', openType: 'افتح كل النوع',
+  pickMat: 'اختار خامة', applyEl: 'العنصر ده بس', applyCat: 'الفئة كلها', applyType: 'كل النوع', resetMat: 'رجّع خامة الملف', fileMats: 'خامات الملف', customColor: 'لون خاص',
+  openIt: 'افتح', closeIt: 'اقفل', moveEl: 'حرّك العنصر', moveHint: 'بالملّي على محاور المودل: X شرق، Y شمال، Z لفوق. التحريك للعرض بس ومش بيغيّر ملف الريفيت.', moveBack: 'رجّعه مكانه', partLeaf: 'ضلفة الباب', partSash: 'درفة الشباك', partShutter: 'الشيش', partCurtain: 'الستارة', partFront: 'ضلفة', partDrawer: 'درج', swingOther: 'يفتح للناحية التانية', slideOther: 'يجري للناحية التانية', otherHand: 'المفصلة من الناحية التانية', flipSwing: 'اعكس اتجاه الفتح', openAll: 'افتح كل الأبواب والشبابيك', closeAll: 'اقفل الكل', openType: 'افتح كل النوع',
   openInFile: 'مرسوم مفتوح في الملف', operation: 'الفتح والقفل', operableN: 'عناصر بتتفتح',
   hatchSelectFirst: 'حدد تهشير الأول',
   spaces: 'المساحات'
@@ -1109,8 +1109,8 @@ const en: Dict = {
   zoomMenu: 'Zoom', walk: 'Walk', walkHint: 'Drag to look around, use the circle to move, tap a floor to go there', exitWalk: 'Stop walking', sunTime: 'Sun time',
   roleBody: 'Body', roleFrame: 'Frame', rolePanel: 'Leaf', roleGlass: 'Glass', roleShutter: 'Shutter', roleHardware: 'Handles', roleFabric: 'Fabric',
   srcFamily: 'From the family', srcSuggested: 'Suggested from your file\'s materials', srcUser: 'Your choice', srcFile: 'From the file', srcNone: 'Category colour',
-  pickMat: 'Pick a material', applyEl: 'This element only', applyType: 'The whole type', resetMat: 'Back to the file\'s material', fileMats: 'File materials', customColor: 'Custom colour',
-  openIt: 'Open', closeIt: 'Close', flipSwing: 'Swing the other way', openAll: 'Open all doors and windows', closeAll: 'Close all', openType: 'Open the whole type',
+  pickMat: 'Pick a material', applyEl: 'This element only', applyCat: 'Whole category', applyType: 'The whole type', resetMat: 'Back to the file\'s material', fileMats: 'File materials', customColor: 'Custom colour',
+  openIt: 'Open', closeIt: 'Close', moveEl: 'Move element', moveHint: 'In mm along the model axes: X east, Y north, Z up. For viewing only; the Revit file is not changed.', moveBack: 'Put it back', partLeaf: 'Door leaf', partSash: 'Sash', partShutter: 'Shutter', partCurtain: 'Curtain', partFront: 'Front', partDrawer: 'Drawer', swingOther: 'Open to the other side', slideOther: 'Slide the other way', otherHand: 'Hinge on the other edge', flipSwing: 'Swing the other way', openAll: 'Open all doors and windows', closeAll: 'Close all', openType: 'Open the whole type',
   openInFile: 'Drawn open in the file', operation: 'Open and close', operableN: 'elements that open',
   hatchSelectFirst: 'Select a hatch first',
   spaces: 'Spaces'

@@ -272,7 +272,41 @@ export class Viewer2D {
         else ins.left = Math.max(ins.left, Math.min(b.width * 0.5, b.right - r.left));
       }
     });
+    // the properties panel: a sheet across the bottom on a phone held upright, a side panel otherwise
+    root.querySelectorAll<HTMLElement>('.props-dock').forEach((el) => {
+      const b = el.getBoundingClientRect();
+      if (b.width < 2 || b.height < 2) return;
+      if (b.width > r.width * 0.5) {
+        if ((b.top + b.bottom) / 2 - r.top > r.height / 2) ins.bottom = Math.max(ins.bottom, r.bottom - b.top + 4);
+        else ins.top = Math.max(ins.top, b.bottom - r.top + 4);
+      } else if ((b.left + b.right) / 2 - r.left > r.width / 2) ins.right = Math.max(ins.right, r.right - b.left + 4);
+      else ins.left = Math.max(ins.left, b.right - r.left + 4);
+    });
     this.insets = ins;
+  }
+  /**
+   * Keeps picked points where a finger can reach them: when any lies under a panel or off screen,
+   * the drawing slides (and zooms out only if it has to) so all of them sit in the free area.
+   */
+  keepInView(pts: { x: number; y: number }[]) {
+    if (!pts.length) return;
+    this.measureInsets();
+    const ins = this.insets, pad = 28;
+    const x0 = ins.left + pad, x1 = this.cam.w - ins.right - pad, y0 = ins.top + pad, y1 = this.cam.h - ins.bottom - pad;
+    if (x1 - x0 < 40 || y1 - y0 < 40) return;
+    const sp = pts.map((p) => this.cam.toScreen(p.x, p.y));
+    if (sp.every(([x, y]) => x >= x0 && x <= x1 && y >= y0 && y <= y1)) return;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const p of pts) { minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y); }
+    const from = this.cam.snapshot();
+    const fitsNow = (maxX - minX) * this.cam.scale <= x1 - x0 && (maxY - minY) * this.cam.scale <= y1 - y0;
+    if (fitsNow) {
+      // slide only: the centre of the points to the centre of the free area
+      const offX = (ins.left - ins.right) / 2, offY = (ins.top - ins.bottom) / 2;
+      this.cam.cx = (minX + maxX) / 2 - offX / this.cam.scale;
+      this.cam.cy = (minY + maxY) / 2 + offY / this.cam.scale;
+    } else this.cam.fit(minX, minY, maxX, maxY, pad, ins);
+    const to = this.cam.snapshot(); Object.assign(this.cam, from); this.animateTo(to, 260);
   }
   /** scale that shows the whole drawing (100%) */
   fitScale = 1;

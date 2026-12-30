@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { ScheduleSheet } from './ScheduleSheet';
 import { loadOverrides, saveOverrides, ovKey, type ParamOverrides } from '../viewer3d/schedule';
 import { Viewer3D, type DisplayMode, type ViewName, type BimColors, type BimBg } from '../viewer3d/Viewer3D';
-import { fileMaterials, finishFor, withChoices, loadChoices, saveChoices, typeScope, elScope, type FileMat, type ElementFinish, type MatChoices } from '../viewer3d/rvtFinish';
+import { fileMaterials, finishFor, withChoices, loadChoices, saveChoices, typeScope, elScope, catScope, type FileMat, type ElementFinish, type MatChoices } from '../viewer3d/rvtFinish';
 import type { Role } from '../viewer3d/pieces';
 import { indexRvt, indexBasic, buildTree, catLabel, groupLabel, propLabel, propValue, type BimIndex, type BimElement, type RvtBim, type TreeNode, type PropGroup } from '../viewer3d/bimIndex';
 import { ifcProps } from '../engine/client';
@@ -84,6 +84,9 @@ export function BimView({ model, fileKey, lang, t, light, settings, set, onBack,
   const [opCount, setOpCount] = useState(0);
   const [doorsOpen, setDoorsOpen] = useState(false);
   const [opTick, setOpTick] = useState(0);
+  const opsKey = `owlcad.ops.${fileKey}`;
+  /** every open, half open, flipped or other-handed part is kept with the file */
+  const opChanged = () => { setOpTick((n) => n + 1); try { localStorage.setItem(opsKey, JSON.stringify(v.current?.opState() ?? {})); } catch { /* full */ } };
   const [matPick, setMatPick] = useState<{ el: BimElement; role: Role } | null>(null);
   const [walking, setWalking] = useState(false);
   const [sunHour, setSunHour] = useState(14);
@@ -135,14 +138,15 @@ export function BimView({ model, fileKey, lang, t, light, settings, set, onBack,
     }
     return withChoices(e, f, c);
   };
-  const pickMaterial = (el: BimElement, role: Role, m: { name: string; hex: number; opacity: number } | null, scope: 'el' | 'type') => {
+  const pickMaterial = (el: BimElement, role: Role, m: { name: string; hex: number; opacity: number } | null, scope: MatScope) => {
     const idx = indexRef.current, viewer = v.current;
     if (!idx || !viewer) return;
     const next = { ...choices };
-    const key = `${scope === 'el' ? elScope(el) : typeScope(el)}#${role}`;
-    if (m) next[key] = m; else { delete next[`${elScope(el)}#${role}`]; delete next[`${typeScope(el)}#${role}`]; }
+    const key = `${scope === 'el' ? elScope(el) : scope === 'cat' ? catScope(el) : typeScope(el)}#${role}`;
+    if (m) next[key] = m; else { delete next[`${elScope(el)}#${role}`]; delete next[`${typeScope(el)}#${role}`]; delete next[`${catScope(el)}#${role}`]; }
     setChoices(next); saveChoices(fileKey, next);
-    const ids = scope === 'type' || !m ? idx.groups.get(`t|${el.category}|${el.family}|${el.type}`) ?? [el.id] : [el.id];
+    const ids = scope === 'cat' || !m ? [...idx.elements.values()].filter((x) => x.category === el.category).map((x) => x.id)
+      : scope === 'type' ? idx.groups.get(`t|${el.category}|${el.family}|${el.type}`) ?? [el.id] : [el.id];
     for (const id of ids) { const e = idx.elements.get(id); if (!e) continue; const f = finishOf(e, next); finRef.current.set(id, f); viewer.updateFinish(id, f); }
     setMatPick(null);
   };
@@ -220,6 +224,8 @@ export function BimView({ model, fileKey, lang, t, light, settings, set, onBack,
           }
           finRef.current = map;
           viewer.setFinishes(map);
+          try { viewer.setOpState(JSON.parse(localStorage.getItem(`owlcad.ops.${fileKey}`) || '{}')); } catch { /* none kept */ }
+          try { viewer.setMoveState(JSON.parse(localStorage.getItem(`owlcad.moves.${fileKey}`) || '{}')); } catch { /* none kept */ }
           setOpCount(viewer.operableIds().length);
         }
         setIndex(idx);
@@ -495,7 +501,7 @@ export function BimView({ model, fileKey, lang, t, light, settings, set, onBack,
         <ToolButton icon="ruler" label={t('measure')} active={measuring} onClick={() => { cancelWin(); setMeasuring(!measuring); setPanel(null); }} />
         <ToolButton icon="layers" label={t('browserShort')} active={panel === 'browser'} onClick={() => setPanel('browser')} />
         {index && <ToolButton act="schedules" icon="schedule" label={t('schedules')} active={panel === 'schedule'} onClick={() => setPanel('schedule')} />}
-        {opCount > 0 && <ToolButton act="doors" icon="door" label={t('doorsShort')} active={doorsOpen} onClick={() => { const vw = v.current; if (!vw) return; const open = !doorsOpen; vw.operableIds().forEach((id) => vw.setOpen(id, open)); setDoorsOpen(open); setOpTick(opTick + 1); }} />}
+        {opCount > 0 && <ToolButton act="doors" icon="door" label={t('doorsShort')} active={doorsOpen} onClick={() => { const vw = v.current; if (!vw) return; const open = !doorsOpen; vw.operableIds().forEach((id) => vw.setOpen(id, open)); setDoorsOpen(open); opChanged(); }} />}
         <ToolButton act="walk" icon="walk" label={t('walk')} active={walking} onClick={toggleWalk} />
       </nav>
 
@@ -549,8 +555,8 @@ export function BimView({ model, fileKey, lang, t, light, settings, set, onBack,
             <>
               <h4 class="sub">{t('operation')} <small class="muted">{opCount} {t('operableN')}</small></h4>
               <div class="row gap wrap">
-                <button class="chip" data-act="open-all" onClick={() => { const vw = v.current; if (!vw) return; vw.operableIds().forEach((id) => vw.setOpen(id, true)); setOpTick(opTick + 1); }}><Icon name="door" size={16} />{t('openAll')}</button>
-                <button class="chip" data-act="close-all" onClick={() => { const vw = v.current; if (!vw) return; vw.operableIds().forEach((id) => vw.setOpen(id, false)); setOpTick(opTick + 1); }}><Icon name="close" size={16} />{t('closeAll')}</button>
+                <button class="chip" data-act="open-all" onClick={() => { const vw = v.current; if (!vw) return; vw.operableIds().forEach((id) => vw.setOpen(id, true)); opChanged(); }}><Icon name="door" size={16} />{t('openAll')}</button>
+                <button class="chip" data-act="close-all" onClick={() => { const vw = v.current; if (!vw) return; vw.operableIds().forEach((id) => vw.setOpen(id, false)); opChanged(); }}><Icon name="close" size={16} />{t('closeAll')}</button>
               </div>
             </>
           )}
@@ -596,8 +602,10 @@ export function BimView({ model, fileKey, lang, t, light, settings, set, onBack,
 
       {settings.propsOpen && sel && !measuring && (
         <PropsSheet key={sel.el?.id ?? -1} fin={sel.el ? finRef.current.get(sel.el.id) : undefined} opTick={opTick}
-          onOperate={(ids, open) => { const vw = v.current; if (!vw) return; ids.forEach((id) => vw.setOpen(id, open)); setOpTick(opTick + 1); }}
-          onFlip={(id) => { v.current?.flipSwing(id); setOpTick(opTick + 1); }}
+          onOperate={(ids, open) => { const vw = v.current; if (!vw) return; ids.forEach((id) => vw.setOpen(id, open)); opChanged(); }}
+          onFlip={(id) => { v.current?.flipSwing(id); opChanged(); }}
+          onMove={(id, d) => { const vw = v.current; if (!vw) return; vw.moveElement(id, d); try { localStorage.setItem(`owlcad.moves.${fileKey}`, JSON.stringify(vw.moveState())); } catch { /* full */ } setOpTick((n) => n + 1); }}
+          onPart={(id, i, a) => { const vw = v.current; if (!vw) return; if (a.open !== undefined) vw.setPartOpen(id, i, a.open, !a.now); if (a.flip) vw.flipPart(id, i); if (a.hand) vw.handPart(id, i); opChanged(); }}
           onPickMat={(el, role) => setMatPick({ el, role })}
           collapsed={dockCollapsed} setCollapsed={setDockCollapsed} onHideDock={() => set({ propsOpen: false })} sel={sel} index={index} lang={lang} t={t} viewer={v.current} format={model.format} toast={toast} onClose={closeProps} ov={ov} onParam={setParam}
           onFit={() => v.current?.fitIds(sel.ids)}
@@ -734,8 +742,9 @@ function ModelBrowser({ index, lang, t, hidden, groupState, onToggle, onIsolate,
 }
 
 // ------------------------------------------------------------------ properties
-function PropsSheet({ sel, index, lang, t, viewer, format, toast, onClose, onFit, onIsolate, onHide, onSelect, onPick, collapsed, setCollapsed, onHideDock, ov, onParam, fin, opTick, onOperate, onFlip, onPickMat }: {
-  fin?: ElementFinish; opTick: number; onOperate: (ids: number[], open: boolean) => void; onFlip: (id: number) => void; onPickMat: (el: BimElement, role: Role) => void;
+function PropsSheet({ sel, index, lang, t, viewer, format, toast, onClose, onFit, onIsolate, onHide, onSelect, onPick, collapsed, setCollapsed, onHideDock, ov, onParam, fin, opTick, onOperate, onFlip, onPart, onMove, onPickMat }: {
+  fin?: ElementFinish; opTick: number; onOperate: (ids: number[], open: boolean) => void; onFlip: (id: number) => void;
+  onPart: (id: number, i: number, a: { open?: number; now?: boolean; flip?: boolean; hand?: boolean }) => void; onMove: (id: number, d: [number, number, number]) => void; onPickMat: (el: BimElement, role: Role) => void;
   ov: ParamOverrides; onParam: (id: number, name: string, value: string | null) => void;
   collapsed: boolean; setCollapsed: (c: boolean) => void; onHideDock: () => void;
   sel: Sel; index: BimIndex | null; lang: Lang; t: (k: StrKey) => string; viewer: Viewer3D | null; format: string; toast: (s: string) => void;
@@ -800,9 +809,11 @@ function PropsSheet({ sel, index, lang, t, viewer, format, toast, onClose, onFit
             <button class="chip" onClick={() => onFlip(el.id)}><Icon name="undo" size={16} />{t('flipSwing')}</button>
             {typeIds.length > 1 && <button class="chip" onClick={() => onOperate(typeIds, !viewer.isOpen(el.id))}><Icon name="door" size={16} />{t('openType')} ({typeIds.length})</button>}
           </div>
+          <OpParts t={t} parts={viewer.opParts(el.id)} tick={opTick} onPart={(i, a) => onPart(el.id, i, a)} />
         </>
       )}
       {!viewer?.canOperate(el.id) && fin?.fileOpen === true && fin.kind && <p class="muted small">{t('openInFile')}</p>}
+      {viewer && format === 'rvt' && <MoveBox t={t} d={viewer.elementOffset(el.id)} tick={opTick} onMove={(d) => onMove(el.id, d)} />}
       {fin && format === 'rvt' && (
         <>
           <h4 class="sub">{t('matTitle')}</h4>
@@ -874,11 +885,69 @@ function matRoles(fin: ElementFinish, parts: Role[] | null | undefined): Role[] 
   return r.length ? r : ['body'];
 }
 
+/** moves one element by typed distances (mm) along the model's axes; kept with the file and reset in one tap */
+function MoveBox({ t, d, tick, onMove }: { t: (k: StrKey) => string; d: [number, number, number]; tick: number; onMove: (d: [number, number, number]) => void }) {
+  const [open, setOpen] = useState(d.some((x) => x !== 0));
+  const mm = d.map((x) => Math.round(x * 1000));
+  const setAx = (a: number, v: number) => { const n = [...d] as [number, number, number]; n[a] = v / 1000; onMove(n); };
+  return (
+    <div class="move-box" data-tick={tick}>
+      <button class="sub-toggle" data-act="move-el" onClick={() => setOpen(!open)}><Icon name="move" size={16} /><span>{t('moveEl')}</span>{d.some((x) => x !== 0) && <small class="muted" dir="ltr">{mm.join(', ')} mm</small>}</button>
+      {open && (
+        <div class="move-grid">
+          {(['X', 'Y', 'Z'] as const).map((ax, a) => (
+            <label class="move-ax"><b dir="ltr">{ax}</b>
+              <button class="icon-btn sm" aria-label={`${ax} -`} onClick={() => setAx(a, mm[a] - 50)}><Icon name="minus" size={14} /></button>
+              <input type="number" inputMode="decimal" step="10" value={mm[a]} dir="ltr" onChange={(e) => setAx(a, Number((e.target as HTMLInputElement).value) || 0)} />
+              <button class="icon-btn sm" aria-label={`${ax} +`} onClick={() => setAx(a, mm[a] + 50)}><Icon name="plus" size={14} /></button>
+            </label>
+          ))}
+          <p class="muted small">{t('moveHint')}</p>
+          {d.some((x) => x !== 0) && <button class="chip" onClick={() => onMove([0, 0, 0])}><Icon name="undo" size={16} />{t('moveBack')}</button>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const PART_KEY = { leaf: 'partLeaf', sash: 'partSash', shutter: 'partShutter', curtain: 'partCurtain', front: 'partFront', drawer: 'partDrawer' } as const;
+
+/** each moving part on its own: how far open, which way, and from which edge it hangs */
+function OpParts({ t, parts, tick, onPart }: {
+  t: (k: StrKey) => string; tick: number; parts: ReturnType<Viewer3D['opParts']>;
+  onPart: (i: number, a: { open?: number; now?: boolean; flip?: boolean; hand?: boolean }) => void;
+}) {
+  if (!parts.length) return null;
+  const count = (l: string) => parts.filter((p) => p.label === l).length;
+  const seen: Record<string, number> = {};
+  return (
+    <ul class="op-parts" data-tick={tick}>
+      {parts.map((p, i) => {
+        seen[p.label] = (seen[p.label] ?? 0) + 1;
+        const name = `${t(PART_KEY[p.label])}${count(p.label) > 1 ? ` ${seen[p.label]}` : ''}`;
+        return (
+          <li class="op-part" data-part={i}>
+            <span class="op-name">{name}<small class="muted">{Math.round(p.open * 100)}%</small></span>
+            <input type="range" min="0" max="100" step="5" value={Math.round(p.open * 100)} aria-label={name}
+              onInput={(e) => onPart(i, { open: Number((e.target as HTMLInputElement).value) / 100, now: true })} />
+            <button class={`chip sm ${p.open > 0.5 ? 'on' : ''}`} data-act="part-toggle" onClick={() => onPart(i, { open: p.open > 0.5 ? 0 : 1 })}>{p.open > 0.5 ? t('closeIt') : t('openIt')}</button>
+            {p.dir && <button class={`icon-btn sm ${p.flipped ? 'on' : ''}`} data-act="part-flip" title={t(p.kind === 'slide' ? 'slideOther' : 'swingOther')} aria-label={t(p.kind === 'slide' ? 'slideOther' : 'swingOther')} onClick={() => onPart(i, { flip: true })}><Icon name="undo" size={16} /></button>}
+            {p.hinge && <button class={`icon-btn sm ${p.otherHand ? 'on' : ''}`} data-act="part-hand" title={t('otherHand')} aria-label={t('otherHand')} onClick={() => onPart(i, { hand: true })}><Icon name="swap" size={16} /></button>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** where a picked material applies: this element, every element of its type, or its whole category */
+type MatScope = 'el' | 'type' | 'cat';
+
 function MatPicker({ t, el, role, mats, current, onPick, onClose }: {
   t: (k: StrKey) => string; el: BimElement; role: Role; mats: FileMat[]; current?: { name: string; hex: number; source: string };
-  onPick: (m: { name: string; hex: number; opacity: number } | null, scope: 'el' | 'type') => void; onClose: () => void;
+  onPick: (m: { name: string; hex: number; opacity: number } | null, scope: MatScope) => void; onClose: () => void;
 }) {
-  const [scope, setScope] = useState<'el' | 'type'>('type');
+  const [scope, setScope] = useState<MatScope>('type');
   const [q, setQ] = useState('');
   const [custom, setCustom] = useState('#c8b49a');
   const ql = q.trim().toLowerCase();
@@ -886,7 +955,7 @@ function MatPicker({ t, el, role, mats, current, onPick, onClose }: {
   return (
     <Sheet title={`${t('pickMat')} · ${t(ROLE_KEY[role])}`} onClose={onClose}>
       <p class="muted small" dir="auto">{el.family} · {el.type}</p>
-      <Segmented value={scope} onChange={setScope} options={[{ v: 'type', label: t('applyType') }, { v: 'el', label: t('applyEl') }]} />
+      <Segmented value={scope} onChange={setScope} options={[{ v: 'el', label: t('applyEl') }, { v: 'type', label: t('applyType') }, { v: 'cat', label: t('applyCat') }]} />
       <input class="search-in" type="search" placeholder={t('fileMats')} value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} dir="auto" />
       <ul class="mat-list">
         {list.map((m) => (

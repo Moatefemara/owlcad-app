@@ -7,7 +7,7 @@
  * of the model's own list. Every such part is marked as suggested, never as the family's.
  */
 import * as THREE from 'three';
-import { splitPieces, type Role } from './pieces';
+import { splitPieces, type Role, type Motion } from './pieces';
 import type { BimElement } from './bimIndex';
 import type { FileMat, PartFinish } from './rvtFinish';
 
@@ -82,7 +82,13 @@ export function classifyParts(g: THREE.BufferGeometry, up: number, unit: number,
   const m = (x: number) => x * unit;
   const set = (p: P, r: Role) => { for (const t of p.tris) role[t] = r; };
   const big = Math.max(esz[0], esz[1], esz[2]);
-  const isSmall = (p: P) => m(Math.max(...p.size)) < Math.min(0.22, m(big) * 0.3) && p.vol < (esz[0] * esz[1] * esz[2]) * 0.01;
+  // a knob or a short pull, or a bar handle: thin both ways and no longer than a hand span
+  const isSmall = (p: P) => {
+    const sz = [...p.size].sort((a, b) => a - b);
+    const knob = m(sz[2]) < Math.min(0.22, m(big) * 0.3) && p.vol < (esz[0] * esz[1] * esz[2]) * 0.01;
+    const bar = m(sz[1]) <= 0.035 && m(sz[2]) <= 0.32 && m(sz[2]) < 0.6 * m(big);
+    return knob || bar;
+  };
   const thinAxis = (p: P) => { let a = 0; for (let k = 1; k < 3; k++) if (p.size[k] < p.size[a]) a = k; return a; };
   const flatTop = (p: P, maxT: number) => m(p.size[up]) <= maxT && p.size[hz[0]] * p.size[hz[1]] >= 0.25 * esz[hz[0]] * esz[hz[1]];
 
@@ -105,10 +111,15 @@ export function classifyParts(g: THREE.BufferGeometry, up: number, unit: number,
   let frontAx = -1, frontSide = 0;
   if (handles.length) {
     const votes = new Map<string, number>();
-    for (const h of handles) for (const a of hz) {
-      const dLo = h.c[a] - emin[a], dHi = emax[a] - h.c[a];
-      const near = Math.min(dLo, dHi);
-      if (m(near) < 0.12) { const k = `${a}:${dHi < dLo ? 1 : -1}`; votes.set(k, (votes.get(k) ?? 0) + 1); }
+    // each handle votes for the face it is nearest to (a handle near a corner is still on one face)
+    for (const h of handles) {
+      let best: [number, number, number] | null = null;
+      for (const a of hz) {
+        const dLo = h.c[a] - emin[a], dHi = emax[a] - h.c[a];
+        const near = Math.min(dLo, dHi);
+        if (m(near) < 0.12 && (!best || near < best[0])) best = [near, a, dHi < dLo ? 1 : -1];
+      }
+      if (best) { const k = `${best[1]}:${best[2]}`; votes.set(k, (votes.get(k) ?? 0) + 1); }
     }
     const best = [...votes].sort((x, y) => y[1] - x[1])[0];
     if (best) { const [a, s] = best[0].split(':'); frontAx = +a; frontSide = +s; }
@@ -120,7 +131,7 @@ export function classifyParts(g: THREE.BufferGeometry, up: number, unit: number,
       const ta = thinAxis(p);
       if ((kind === 'kitchenBase' || kind === 'vanity') && ta === up && flatTop(p, 0.07) && emax[up] - p.max[up] < 0.02 * esz[up] + 0.01 / unit) { set(p, 'top'); continue; }
       // a thin upright panel on the handle face (or, with no handles, on either long face) is a front
-      if (ta !== up && m(p.size[ta]) <= 0.04 && m(p.size[up]) >= 0.12) {
+      if (ta !== up && m(p.size[ta]) <= 0.04 && m(p.size[up]) >= 0.08) {
         const onFace = frontAx >= 0 ? ta === frontAx && (frontSide > 0 ? emax[ta] - p.max[ta] : p.min[ta] - emin[ta]) < 0.03 / unit + 0.02 * esz[ta] : false;
         if (onFace) set(p, 'front');
       }
@@ -218,5 +229,61 @@ export function partFinishes(kind: FurnishKind, mats: FileMat[], e: BimElement):
   }
   const out: Partial<Record<Role, PartFinish>> = {};
   for (const [k, v] of Object.entries(R)) if (v) out[k as Role] = v;
+  return out;
+}
+
+/**
+ * How the fronts of a cabinet open: a drawer front (wide and low) slides out, a door front swings
+ * from the edge away from its handle. Each front moves alone, with its handle and any glass in it.
+ */
+export function furnitureMotions(g: THREE.BufferGeometry, roles: Role[], up: number, unit: number, kind: FurnishKind): Motion[] {
+  if (kind !== 'kitchenBase' && kind !== 'kitchenUpper' && kind !== 'vanity' && kind !== 'tall') return [];
+  const ps = pieces(g);
+  g.computeBoundingBox();
+  const E = g.boundingBox!;
+  const emin: V3 = [E.min.x, E.min.y, E.min.z], emax: V3 = [E.max.x, E.max.y, E.max.z];
+  const m = (x: number) => x * unit, g_ = (metres: number) => metres / unit;
+  const roleOf = (p: P) => roles[p.tris[0]];
+  // a glass door with no frame of its own is a front too: an upright sheet on the outer face
+  const onOuter = (p: P, a: number) => Math.min(emax[a] - p.max[a], p.min[a] - emin[a]) < g_(0.03);
+  const fronts = ps.filter((p) => {
+    if (roleOf(p) === 'front') return true;
+    if (roleOf(p) !== 'glass') return false;
+    let ta = 0; for (let k = 1; k < 3; k++) if (p.size[k] < p.size[ta]) ta = k;
+    return ta !== up && m(p.size[up]) >= 0.3 && onOuter(p, ta) && !ps.some((q) => roleOf(q) === 'front' && [0, 1, 2].every((a) => p.c[a] >= q.min[a] - g_(0.02) && p.c[a] <= q.max[a] + g_(0.02)));
+  });
+  const out: Motion[] = [];
+  for (const f of fronts) {
+    // the thin axis of the front is the depth; its outer side is the face away from the carcass middle
+    let ta = 0; for (let k = 1; k < 3; k++) if (f.size[k] < f.size[ta]) ta = k;
+    const wa = [0, 1, 2].find((a) => a !== ta && a !== up)!;
+    const outSide = f.c[ta] >= (emin[ta] + emax[ta]) / 2 ? 1 : -1;
+    const inFace = (p: P, padD: number) => [0, 1, 2].every((a) => {
+      const pad = a === ta ? padD : g_(0.01);
+      return p.c[a] >= f.min[a] - pad && p.c[a] <= f.max[a] + pad;
+    });
+    const members = ps.filter((p) => p === f || (roleOf(p) === 'hardware' || roleOf(p) === 'glass') && inFace(p, g_(0.08)));
+    const tris = members.flatMap((p) => p.tris);
+    const hw = members.filter((p) => roleOf(p) === 'hardware');
+    const w = m(f.size[wa]), h = m(f.size[up]);
+    const drawer = kind !== 'kitchenUpper' && h <= 0.34 && w >= 1.2 * h;
+    if (drawer) {
+      const depth = m(emax[ta] - emin[ta]);
+      const dir: V3 = [0, 0, 0]; dir[ta] = outSide;
+      out.push({ kind: 'slide', pivot: [...f.c] as V3, axis: dir, amount: g_(Math.max(0.2, Math.min(0.45, depth * 0.75))), tris, label: 'drawer' });
+      continue;
+    }
+    const hwW = hw.length ? hw.reduce((a, p) => a + p.c[wa], 0) / hw.length : NaN;
+    // no handle (push-to-open): hinge on the edge nearer the cabinet's own side
+    const hingeAtMin = Number.isFinite(hwW) ? hwW > f.c[wa] : f.c[wa] - emin[wa] < emax[wa] - f.c[wa];
+    const pivot: V3 = [...f.c] as V3;
+    pivot[wa] = hingeAtMin ? f.min[wa] : f.max[wa];
+    pivot[ta] = outSide > 0 ? f.max[ta] : f.min[ta];
+    const alt: V3 = [...pivot] as V3; alt[wa] = hingeAtMin ? f.max[wa] : f.min[wa];
+    const axis: V3 = [0, 0, 0]; axis[up] = 1;
+    const v = new THREE.Vector3(f.c[0] - pivot[0], f.c[1] - pivot[1], f.c[2] - pivot[2]).applyAxisAngle(new THREE.Vector3(...axis), Math.PI / 2);
+    const sgn = (Math.sign(v.getComponent(ta)) || 1) === outSide ? 1 : -1;
+    out.push({ kind: 'swing', pivot, alt, axis, amount: sgn * 1.75, tris, label: 'front' });
+  }
   return out;
 }

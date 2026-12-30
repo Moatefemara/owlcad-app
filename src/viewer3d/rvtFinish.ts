@@ -121,18 +121,20 @@ function suggest(e: BimElement, mats: FileMat[]): PartFinish | undefined {
 }
 
 // ------------------------------------------------------------- the user's own choices, kept per file
-/** scope: 'e:<entity>' for one element or 't:<category>|<family>|<type>' for a whole type; role or 'body' */
+/** scope: 'e:<entity>' for one element, 't:<category>|<family>|<type>' for a whole type or 'c:<category>' for a category; role or 'body' */
 export type MatChoices = Record<string, { name: string; hex: number; opacity: number }>;
 const LS = (fileKey: string) => `owlcad.mats.${fileKey}`;
 export function loadChoices(fileKey: string): MatChoices { try { return JSON.parse(localStorage.getItem(LS(fileKey)) ?? '{}'); } catch { return {}; } }
 export function saveChoices(fileKey: string, c: MatChoices) { try { localStorage.setItem(LS(fileKey), JSON.stringify(c)); } catch {} }
 export const typeScope = (e: BimElement) => `t:${e.category}|${e.family}|${e.type}`;
 export const elScope = (e: BimElement) => `e:${e.id}`;
+export const catScope = (e: BimElement) => `c:${e.category}`;
 
 /** the user's choices win over what the file or a suggestion gives */
 export function withChoices(e: BimElement, f: ElementFinish, c: MatChoices): ElementFinish {
   const roles = { ...f.roles };
-  for (const scope of [typeScope(e), elScope(e)]) for (const [k, v] of Object.entries(c)) {
+  // the narrower choice wins: category, then type, then the element itself
+  for (const scope of [catScope(e), typeScope(e), elScope(e)]) for (const [k, v] of Object.entries(c)) {
     if (!k.startsWith(`${scope}#`)) continue;
     const role = k.slice(scope.length + 1) as Role;
     roles[role] = { ...v, source: 'user' };

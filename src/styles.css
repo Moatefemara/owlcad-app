@@ -549,6 +549,12 @@ select.search option { background: var(--sheet-bg); color: var(--white); }
 .mat-list { max-height: 46vh; overflow: auto; }
 .chip input[type=color] { width: 22px; height: 22px; border: none; padding: 0; background: none; }
 .op-row { margin-bottom: 6px; }
+.op-parts { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.op-part { display: grid; grid-template-columns: minmax(84px, 1fr) minmax(90px, 2fr) auto auto auto; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px; background: var(--surface-2, rgba(127,127,127,.08)); }
+.op-part .op-name { display: flex; flex-direction: column; font-size: 13px; line-height: 1.2; }
+.op-part .op-name small { font-size: 11px; }
+.op-part input[type=range] { width: 100%; min-width: 0; accent-color: var(--accent); }
+.icon-btn.sm.on { color: var(--accent); }
 
 /* ---- 2.5: launch screen and about */
 .splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
@@ -636,3 +642,15 @@ select.search option { background: var(--sheet-bg); color: var(--white); }
 .loading-owl .owl-mark { filter: drop-shadow(0 10px 18px rgba(0,0,0,.5)); }
 .plan-cuts { flex-wrap: nowrap; align-items: center; }
 .plan-cuts .chip { padding-inline: 12px; min-width: 0; }
+.move-box { margin: 4px 0 8px; }
+.sub-toggle { display: flex; align-items: center; gap: 6px; width: 100%; padding: 8px 4px; background: none; border: none; color: inherit; font: inherit; font-weight: 600; text-align: start; }
+.sub-toggle small { margin-inline-start: auto; font-weight: 400; }
+.move-grid { display: grid; gap: 6px; }
+.move-ax { display: grid; grid-template-columns: 22px auto 1fr auto; align-items: center; gap: 6px; }
+.move-ax input { width: 100%; min-width: 0; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line, rgba(127,127,127,.3)); background: transparent; color: inherit; font: inherit; }
+/* 2.10: on a phone held upright the drawing's panel is a short sheet above the bottom bar, so it never covers the grips being edited */
+@media (max-width: 640px) and (orientation: portrait) {
+  .viewer:not(.bim) .props-dock { top: auto; bottom: calc(var(--safe-b) + 72px); inset-inline: 8px; width: auto; max-height: 34vh; }
+  .viewer:not(.bim) .props-dock.collapsed { inset-inline-start: auto; width: min(220px, 60vw); }
+  .viewer.bim .props-dock { top: auto; bottom: calc(var(--safe-b) + 128px); inset-inline: 8px; width: auto; max-height: 36vh; }
+}

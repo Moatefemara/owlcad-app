@@ -10,7 +10,8 @@ import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import { analyze, ROLES, type Role, type Motion } from './pieces';
-import { classifyParts } from './partMaterials';
+import { classifyParts, furnitureMotions } from './partMaterials';
+import { lookForName, lookKey, applyLook } from './surfaceLook';
 import { pbrForName, type ElementFinish, type PartFinish } from './rvtFinish';
 
 export type DisplayMode = 'shaded' | 'edges' | 'realistic' | 'wire' | 'xray';
@@ -22,6 +23,9 @@ export interface Category { key: string; label: string; count: number; visible: 
 export interface PickResult3D { object: THREE.Object3D; point: THREE.Vector3; eid?: number; info: Record<string, string> }
 /** the darkest that ambient occlusion may make any pixel */
 const AO_FLOOR = 0.62;
+/** one moving part: its own pivot, how far it is open, which way and from which edge */
+interface OpPart { pivot: THREE.Object3D; child: THREE.Mesh; m: Motion; base: THREE.Vector3; flip: number; hinge: 0 | 1; t: number; target: number; from: number; start: number }
+interface OpState { parts: OpPart[] }
 
 export interface View3DOptions { bg: BimBg; colors: BimColors; mode: DisplayMode; grid: boolean; ao?: boolean }
 
@@ -211,7 +215,7 @@ export class Viewer3D {
   sunHour = 14;
   private finishes = new Map<number, ElementFinish>();
   /** moving parts of each operable element */
-  private ops = new Map<number, { parts: { pivot: THREE.Object3D; m: Motion; base: THREE.Vector3; flip: number }[]; t: number; target: number; start: number; from: number }>();
+  private ops = new Map<number, OpState>();
   private anim: { p0: THREE.Vector3; p1: THREE.Vector3; t0: THREE.Vector3; t1: THREE.Vector3; start: number; ms: number } | null = null;
   measurePts: THREE.Vector3[] = [];
   private measureGroup = new THREE.Group();
@@ -593,7 +597,9 @@ export class Viewer3D {
       thin = t;
     }
     if (opacity < 0.05) opacity = 0.2;
-    const key = `${color.getHexString()}|${rough.toFixed(2)}|${metal.toFixed(2)}|${opacity.toFixed(2)}|${thin ? 't' : 'n'}|${emissive}`;
+    // tiles, wood and stone show their pattern at true size (only in the material colours, not clay)
+    const look = !clay && opacity > 0.9 ? lookForName(name) : null;
+    const key = `${color.getHexString()}|${rough.toFixed(2)}|${metal.toFixed(2)}|${opacity.toFixed(2)}|${thin ? 't' : 'n'}|${emissive}|${lookKey(look)}`;
     let m = this.matCache.get(key);
     if (!m) {
       const transparent = opacity < 0.99;
@@ -602,6 +608,7 @@ export class Viewer3D {
         polygonOffset: true, polygonOffsetFactor: thin ? -1 : 1, polygonOffsetUnits: thin ? -2 : 2, envMapIntensity: transparent ? 1.3 : metal > 0.5 ? 1.25 : 0.9,
       });
       if (emissive) { m.emissive = color.clone(); m.emissiveIntensity = emissive; }
+      if (look) applyLook(m, look);
       this.matCache.set(key, m);
     }
     return m;
@@ -656,12 +663,15 @@ export class Viewer3D {
     const up = ax.indexOf(Math.max(...ax));
     const roles = classifyParts(g, up, unit, kind);
     if (!roles || roles.every((r) => r === 'body')) return false;
-    const all = roles.map((_, i) => i);
-    const sg = buildRoleGeometry(g, all, roles);
+    const motions = furnitureMotions(g, roles, up, unit, kind);
+    const moving = new Set<number>(); for (const mo of motions) for (const t of mo.tris) moving.add(t);
+    const statics = roles.map((_, i) => i).filter((i) => !moving.has(i));
+    const sg = buildRoleGeometry(g, statics, roles);
     o.geometry = sg.geom;
     o.userData.__groupRoles = sg.roles;
     o.userData.__srcGeom = sg.geom;
     o.userData.__split = true;
+    if (motions.length && this.elMeshes.has(o.userData.__eid)) this.addMotions(o.userData.__eid, o, g, motions, roles);
     return true;
   }
   private splitElement(id: number, o: THREE.Mesh, f: ElementFinish, rooms: THREE.Box3[]) {
@@ -696,21 +706,41 @@ export class Viewer3D {
     o.userData.__groupRoles = sg.roles;
     o.userData.__srcGeom = sg.geom;
     o.userData.__split = true;
-    const parts: { pivot: THREE.Object3D; m: Motion; base: THREE.Vector3; flip: number }[] = [];
-    for (const m of an.motions) {
-      const mg = buildRoleGeometry(g, m.tris, an.triRole, m.pivot);
+    this.addMotions(id, o, g, an.motions, an.triRole);
+    return true;
+  }
+  /** each moving part on its own pivot, so it can open alone */
+  private addMotions(id: number, o: THREE.Mesh, g: THREE.BufferGeometry, motions: Motion[], triRole: Role[]) {
+    const parts: OpPart[] = [];
+    for (const m of motions) {
+      // a part drawn open is turned closed first, so every part starts from closed
+      let pre: THREE.Matrix4 | undefined;
+      if (m.pre?.length) {
+        pre = new THREE.Matrix4();
+        for (const r of m.pre) {
+          const t = new THREE.Matrix4().makeTranslation(r.pivot[0], r.pivot[1], r.pivot[2])
+            .multiply(new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...r.axis).normalize(), r.angle))
+            .multiply(new THREE.Matrix4().makeTranslation(-r.pivot[0], -r.pivot[1], -r.pivot[2]));
+          pre.premultiply(t);
+        }
+      }
+      const mg = buildRoleGeometry(g, m.tris, triRole, m.pivot, pre);
       const pivot = new THREE.Object3D();
-      pivot.position.set(m.pivot[0], m.pivot[1], m.pivot[2]);
+      const par = m.parent !== undefined ? parts[m.parent] : undefined;
+      if (par) pivot.position.set(m.pivot[0] - par.m.pivot[0], m.pivot[1] - par.m.pivot[1], m.pivot[2] - par.m.pivot[2]);
+      else pivot.position.set(m.pivot[0], m.pivot[1], m.pivot[2]);
       const child = new THREE.Mesh(mg.geom, o.material);
-      child.userData = { __eid: id, __cat: o.userData.__cat, __file: o.userData.__file, __groupRoles: mg.roles, __srcGeom: mg.geom, __movable: true, __thin: false };
+      child.userData = { __eid: id, __cat: o.userData.__cat, __file: o.userData.__file, __groupRoles: mg.roles, __srcGeom: mg.geom, __movable: true, __thin: false, __part: parts.length };
       child.name = o.name;
       pivot.add(child);
-      o.add(pivot);
-      parts.push({ pivot, m, base: pivot.position.clone(), flip: 1 });
+      (par ? par.pivot : o).add(pivot);
+      const t0 = m.startOpen ? 1 : 0;
+      const part: OpPart = { pivot, child, m, base: pivot.position.clone(), flip: 1, hinge: 0, t: t0, target: t0, from: t0, start: 0 };
+      parts.push(part);
+      if (t0) this.applyPart(part);
       this.elMeshes.get(id)!.push(child);
     }
-    if (parts.length) this.ops.set(id, { parts, t: 0, target: 0, start: 0, from: 0 });
-    return true;
+    if (parts.length) this.ops.set(id, { parts });
   }
 
   // ---------------------------------------------------------------- walk through
@@ -1039,46 +1069,125 @@ export class Viewer3D {
     for (const m of this.elMeshes.get(id) ?? []) for (const r of (m.userData.__groupRoles ?? []) as Role[]) out.push(r);
     return out.length ? out : null;
   }
+  // ---------------------------------------------------------------- moving whole elements
+  private offsets = new Map<number, [number, number, number]>();
+  /** how far an element is moved from where the file puts it, in metres along the model's X, Y and Z (Z up) */
+  elementOffset(id: number): [number, number, number] { return this.offsets.get(id) ?? [0, 0, 0]; }
+  moveElement(id: number, d: [number, number, number]) {
+    const ms = this.elMeshes.get(id);
+    if (!ms?.length) return;
+    const zero = d.every((x) => Math.abs(x) < 1e-6);
+    if (zero) this.offsets.delete(id); else this.offsets.set(id, [...d]);
+    // model X east, Y north, Z up; the scene is Y up with north toward -Z
+    const w = new THREE.Vector3(d[0], d[2], -d[1]);
+    const moved = new Set<THREE.Object3D>();
+    for (const m of ms) {
+      if (m.userData.__movable) continue;
+      const par = m.parent;
+      if (!par) continue;
+      if (!m.userData.__pos0) m.userData.__pos0 = m.position.clone();
+      par.updateMatrixWorld(true);
+      const w0 = par.localToWorld((m.userData.__pos0 as THREE.Vector3).clone());
+      m.position.copy(par.worldToLocal(w0.add(w)));
+      m.updateMatrixWorld(true);
+      moved.add(m);
+    }
+    for (const ls of this.edges.children) if (moved.has(ls.userData.__src)) { ls.matrix.copy(ls.userData.__src.matrixWorld); ls.matrixWorldNeedsUpdate = true; }
+    if (this.selectedIds.length) this.select(this.selectedIds);
+    this.requestRender();
+  }
+  moveState(): Record<string, [number, number, number]> { return Object.fromEntries([...this.offsets].map(([k, v]) => [String(k), v])); }
+  setMoveState(st: Record<string, [number, number, number]>) { for (const [k, d] of Object.entries(st)) this.moveElement(Number(k), d); }
+
   /** elements that can open or close */
   operableIds() { return [...this.ops.keys()]; }
-  isOpen(id: number) { const s = this.ops.get(id); return !!s && s.target > 0.5; }
+  isOpen(id: number) { const s = this.ops.get(id); return !!s && s.parts.some((p) => p.target > 0.5); }
   canOperate(id: number) { return this.ops.has(id); }
-  /** opens or closes an element, animated */
+  /** opens or closes every moving part of an element, animated */
   setOpen(id: number, open: boolean, animate = true) {
     const s = this.ops.get(id);
     if (!s) return;
-    s.from = s.t; s.target = open ? 1 : 0; s.start = animate ? performance.now() : -1e9;
+    s.parts.forEach((_, i) => this.setPartOpen(id, i, open ? 1 : 0, animate));
+  }
+  /** each moving part of an element: what it is, how it moves and how far it is open (0 closed, 1 open) */
+  opParts(id: number): { label: Motion['label']; kind: Motion['kind']; open: number; hinge: boolean; dir: boolean; flipped: boolean; otherHand: boolean }[] {
+    const s = this.ops.get(id);
+    if (!s) return [];
+    return s.parts.map((p) => ({ label: p.m.label, kind: p.m.kind, open: p.target, hinge: !!p.m.alt, dir: p.m.kind !== 'gather', flipped: p.flip < 0, otherHand: p.hinge === 1 }));
+  }
+  /** opens one part to a fraction of the way (0 closed, 1 fully open) */
+  setPartOpen(id: number, i: number, v: number, animate = true) {
+    const p = this.ops.get(id)?.parts[i];
+    if (!p) return;
+    p.from = p.t; p.target = Math.max(0, Math.min(1, v)); p.start = animate ? performance.now() : -1e9;
+    if (!animate) { p.t = p.target; this.applyPart(p); }
     this.requestRender();
+  }
+  /** a part opens the other way: a leaf to the other side of the wall, a slide the other direction */
+  flipPart(id: number, i: number) {
+    const p = this.ops.get(id)?.parts[i];
+    if (!p) return;
+    p.flip = -p.flip; this.applyPart(p); this.requestRender();
+  }
+  /** a hinged part hangs from its other edge (left hand to right hand) */
+  handPart(id: number, i: number) {
+    const p = this.ops.get(id)?.parts[i];
+    if (!p?.m.alt) return;
+    p.hinge = p.hinge ? 0 : 1;
+    const at = p.hinge ? p.m.alt : p.m.pivot;
+    p.base.set(at[0], at[1], at[2]);
+    p.pivot.position.copy(p.base);
+    // the geometry stays where it is: it is drawn from the first hinge
+    p.child.position.set(p.m.pivot[0] - at[0], p.m.pivot[1] - at[1], p.m.pivot[2] - at[2]);
+    this.applyPart(p); this.requestRender();
   }
   /** a door swings to the other side, a window's sash the other way */
   flipSwing(id: number) {
     const s = this.ops.get(id);
     if (!s) return;
-    for (const p of s.parts) if (p.m.kind === 'swing' || p.m.kind === 'tilt') p.flip = -p.flip;
-    this.applyMotion(s);
+    s.parts.forEach((p, i) => { if (p.m.kind !== 'gather') this.flipPart(id, i); });
+  }
+  /** how every moving part stands, to keep with the file */
+  opState(): Record<string, [number, number, number][]> {
+    const out: Record<string, [number, number, number][]> = {};
+    for (const [id, s] of this.ops) if (s.parts.some((p) => p.target > 0 || p.flip < 0 || p.hinge)) out[id] = s.parts.map((p) => [+p.target.toFixed(3), p.flip, p.hinge]);
+    return out;
+  }
+  setOpState(st: Record<string, [number, number, number][]>) {
+    for (const [k, arr] of Object.entries(st)) {
+      const id = Number(k), s = this.ops.get(id);
+      if (!s) continue;
+      arr.forEach(([t, flip, hinge], i) => {
+        const p = s.parts[i]; if (!p) return;
+        if (flip < 0 && p.flip > 0) p.flip = -1;
+        if (hinge && !p.hinge) this.handPart(id, i);
+        p.t = p.target = p.from = Math.max(0, Math.min(1, t)); this.applyPart(p);
+      });
+    }
     this.requestRender();
   }
-  private applyMotion(s: { parts: { pivot: THREE.Object3D; m: Motion; base: THREE.Vector3; flip: number }[]; t: number }) {
-    const e = ease(s.t);
-    for (const p of s.parts) {
-      const a = new THREE.Vector3(...p.m.axis);
-      if (p.m.kind === 'swing' || p.m.kind === 'tilt') p.pivot.quaternion.setFromAxisAngle(a, p.m.amount * p.flip * e);
-      else if (p.m.kind === 'slide') p.pivot.position.copy(p.base).addScaledVector(a, p.m.amount * e);
-      else if (p.m.kind === 'gather') { const k = 1 + (p.m.amount - 1) * e; p.pivot.scale.set(1 + (k - 1) * Math.abs(a.x), 1 + (k - 1) * Math.abs(a.y), 1 + (k - 1) * Math.abs(a.z)); }
-      p.pivot.updateMatrixWorld(true);
-    }
+  private applyMotion(s: OpState) { for (const p of s.parts) this.applyPart(p); }
+  private applyPart(p: OpPart) {
+    const e = ease(p.t);
+    const a = new THREE.Vector3(...p.m.axis);
+    // a swing hung from the other edge turns the other way to open to the same side
+    const hand = p.hinge ? -1 : 1;
+    if (p.m.kind === 'swing' || p.m.kind === 'tilt') p.pivot.quaternion.setFromAxisAngle(a, p.m.amount * p.flip * hand * e);
+    else if (p.m.kind === 'slide') p.pivot.position.copy(p.base).addScaledVector(a, p.m.amount * p.flip * e);
+    else if (p.m.kind === 'gather') { const k = 1 + (p.m.amount - 1) * e; p.pivot.scale.set(1 + (k - 1) * Math.abs(a.x), 1 + (k - 1) * Math.abs(a.y), 1 + (k - 1) * Math.abs(a.z)); }
+    p.pivot.updateMatrixWorld(true);
   }
   private stepOps(now: number) {
-    let moved = false;
-    for (const s of this.ops.values()) {
-      if (s.t === s.target) continue;
-      const k = Math.min(1, (now - s.start) / 650);
-      s.t = s.from + (s.target - s.from) * k;
-      if (k >= 1) s.t = s.target;
-      this.applyMotion(s);
+    let moved = false, done = false;
+    for (const s of this.ops.values()) for (const p of s.parts) {
+      if (p.t === p.target) continue;
+      const k = Math.min(1, (now - p.start) / 650);
+      p.t = p.from + (p.target - p.from) * k;
+      if (k >= 1) { p.t = p.target; done = true; }
+      this.applyPart(p);
       moved = true;
-      if (s.t === s.target && this.selectedIds.length) this.select(this.selectedIds);
     }
+    if (done && this.selectedIds.length) this.select(this.selectedIds);
     return moved;
   }
 
@@ -1500,7 +1609,13 @@ export class Viewer3D {
 }
 
 /** a non-indexed copy of some triangles, sorted by role into one draw group per role, moved by -origin */
-function buildRoleGeometry(g: THREE.BufferGeometry, tris: number[], triRole: Role[], origin?: [number, number, number]) {
+function buildRoleGeometry(g: THREE.BufferGeometry, tris: number[], triRole: Role[], origin?: [number, number, number], pre?: THREE.Matrix4) {
+  if (pre) {
+    // turn the source once, then build from the turned copy
+    const c = g.clone();
+    c.applyMatrix4(pre);
+    return buildRoleGeometry(c, tris, triRole, origin);
+  }
   const pos = g.getAttribute('position'), nor = g.getAttribute('normal'), idx = g.index;
   const order = [...tris].sort((a, b) => ROLES.indexOf(triRole[a]) - ROLES.indexOf(triRole[b]));
   const P = new Float32Array(order.length * 9), N = nor ? new Float32Array(order.length * 9) : null;

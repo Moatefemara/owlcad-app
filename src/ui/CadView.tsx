@@ -398,6 +398,10 @@ export function CadView({ scene: scene0, fileKey, lang, t, settings, set, openSe
     v.setGrips(flat.map((f, gi) => ({ p: { x: f.g.p.x - o[0], y: f.g.p.y - o[1] }, kind: f.g.kind, ent: list[f.li].ent, gi })));
     setGripSel(list);
     setHotGrip(null);
+    // after the panel has opened: grips under it or off screen slide into reach
+    if (flat.length && flat.length <= 400) requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (viewer.current === v) v.keepInView(flat.map((f) => ({ x: f.g.p.x - o[0], y: f.g.p.y - o[1] })));
+    }));
   };
   useEffect(() => { refreshGrips(); }, [sel, tool, layout, scene]);
   const gripLabel = (e: any, g: Grip) => {

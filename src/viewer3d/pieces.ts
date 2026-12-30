@@ -15,9 +15,17 @@ export interface Motion {
   axis: [number, number, number];
   /** radians for swing/tilt, distance for slide, kept fraction for gather */
   amount: number;
+  /** the hinge on the other edge, for a swing that can change hands */
+  alt?: [number, number, number];
+  /** turns that bring the drawn geometry to closed (a door drawn open), about pivot and axis, applied in order */
+  pre?: { pivot: [number, number, number]; axis: [number, number, number]; angle: number }[];
+  /** the part this one hangs from (a bifold's second leaf hangs from the first) */
+  parent?: number;
+  /** starts open, the way the file draws it */
+  startOpen?: boolean;
   /** triangles that move */
   tris: number[];
-  label: 'leaf' | 'sash' | 'shutter' | 'curtain' | 'front';
+  label: 'leaf' | 'sash' | 'shutter' | 'curtain' | 'front' | 'drawer';
 }
 
 export interface Analysis {
@@ -142,6 +150,10 @@ export function analyze(g: THREE.BufferGeometry, o: AnalyzeOpts): Analysis {
       else if (isOuter(p)) set(p, 'frame');
     }
   }
+  if (o.kind === 'door' && /bi-?fold|folding|fold/i.test(o.family ?? '')) {
+    const ms = bifold(g, P, triRole, up, wAx, dAx, all, H, m);
+    if (ms) { motions.push(...ms); return { triRole, motions }; }
+  }
   if (o.kind === 'door') {
     let leaves = P.filter((p) => triRole[p.tris[0]] === 'body' && p.size[dAx] <= m(0.085) && p.size[up] >= 0.6 * H && p.size[wAx] >= 0.25 * W);
     // a door drawn as one slab, with no frame: the slab is the leaf
@@ -159,9 +171,10 @@ export function analyze(g: THREE.BufferGeometry, o: AnalyzeOpts): Analysis {
       const pivot: V3 = [...leaf.c] as V3;
       pivot[wAx] = hingeAtMin ? leaf.min[wAx] : leaf.max[wAx];
       pivot[dAx] = side > 0 ? leaf.max[dAx] : leaf.min[dAx];
+      const alt: V3 = [...pivot] as V3; alt[wAx] = hingeAtMin ? leaf.max[wAx] : leaf.min[wAx];
       const axis: V3 = [0, 0, 0]; axis[up] = 1;
       const angle = swingSign(leaf.c, pivot, axis, dAx, side) * (Math.PI / 2);
-      motions.push({ kind: 'swing', pivot, axis, amount: angle, tris: members.flatMap((p) => p.tris), label: 'leaf' });
+      motions.push({ kind: 'swing', pivot, alt, axis, amount: angle, tris: members.flatMap((p) => p.tris), label: 'leaf' });
     }
   }
   if (o.kind === 'window') {
@@ -183,8 +196,7 @@ export function analyze(g: THREE.BufferGeometry, o: AnalyzeOpts): Analysis {
         const members = P.filter((p) => p === s || (!sashes.includes(p) && triRole[p.tris[0]] !== 'shutter' && !isOuter(p) && inside(p, s, m(0.03))));
         const tris = members.flatMap((p) => p.tris);
         if (sliding) {
-          if (i !== 0) return;
-          const other = sashes[1];
+          const other = sashes[1 - i];
           const dir: V3 = [0, 0, 0]; dir[wAx] = Math.sign(other.c[wAx] - s.c[wAx]) || 1;
           motions.push({ kind: 'slide', pivot: [...s.c] as V3, axis: dir, amount: s.size[wAx] * 0.92, tris, label: 'sash' });
         } else if (tilt) {
@@ -197,7 +209,8 @@ export function analyze(g: THREE.BufferGeometry, o: AnalyzeOpts): Analysis {
         } else {
           const hingeAtMin = sashes.length === 2 ? s.c[wAx] < C[wAx] : true;
           const pivot: V3 = [...s.c] as V3; pivot[wAx] = hingeAtMin ? s.min[wAx] : s.max[wAx]; pivot[dAx] = interior > 0 ? s.max[dAx] : s.min[dAx];
-          motions.push({ kind: 'swing', pivot, axis: axisUp, amount: swingSign(s.c, pivot, axisUp, dAx, interior) * (Math.PI * 0.47), tris, label: 'sash' });
+          const alt: V3 = [...pivot] as V3; alt[wAx] = hingeAtMin ? s.max[wAx] : s.min[wAx];
+          motions.push({ kind: 'swing', pivot, alt, axis: axisUp, amount: swingSign(s.c, pivot, axisUp, dAx, interior) * (Math.PI * 0.47), tris, label: 'sash' });
         }
       });
       const sh = P.filter((p) => triRole[p.tris[0]] === 'shutter');
@@ -206,13 +219,15 @@ export function analyze(g: THREE.BufferGeometry, o: AnalyzeOpts): Analysis {
         for (const p of sh) for (let a = 0; a < 3; a++) { min[a] = Math.min(min[a], p.min[a]); max[a] = Math.max(max[a], p.max[a]); }
         const c: V3 = [0, 1, 2].map((a) => (min[a] + max[a]) / 2) as V3;
         const pivot: V3 = [...c] as V3; pivot[wAx] = min[wAx]; pivot[dAx] = -interior > 0 ? max[dAx] : min[dAx];
-        motions.push({ kind: 'swing', pivot, axis: axisUp, amount: swingSign(c, pivot, axisUp, dAx, -interior) * (Math.PI * 0.55), tris: sh.flatMap((p) => p.tris), label: 'shutter' });
+        const alt: V3 = [...pivot] as V3; alt[wAx] = max[wAx];
+        motions.push({ kind: 'swing', pivot, alt, axis: axisUp, amount: swingSign(c, pivot, axisUp, dAx, -interior) * (Math.PI * 0.55), tris: sh.flatMap((p) => p.tris), label: 'shutter' });
       }
     }
   }
   if (o.kind === 'curtain') {
     for (const p of P) set(p, 'fabric');
-    if (o.fileOpen === false) {
+    // drawn open or closed, a curtain wider than a hand gathers to its side
+    if (S[wAx] * o.unit >= 0.6) {
       const pivot: V3 = [...C] as V3; pivot[wAx] = all.min[wAx];
       const axis: V3 = [0, 0, 0]; axis[wAx] = 1;
       motions.push({ kind: 'gather', pivot, axis, amount: 0.22, tris: P.flatMap((p) => p.tris), label: 'curtain' });
@@ -247,4 +262,62 @@ function swingSign(c: V3, pivot: V3, axis: V3, dAx: number, side: number) {
 function rotatedSide(p: V3, pivot: V3, axis: V3, dAx: number, angle: number) {
   const v = vec(p).sub(vec(pivot)).applyAxisAngle(vec(axis), angle);
   return Math.sign(v.getComponent(dAx)) || 1;
+}
+
+/**
+ * A bifold door drawn folded open: each pair of leaves is turned flat into the doorway to make
+ * the closed state, and opens by the first leaf turning on the jamb while the second folds back on it.
+ */
+function bifold(g: THREE.BufferGeometry, P: PieceInfo[], triRole: Role[], up: number, wAx: number, dAx: number,
+  all: { min: V3; max: V3 }, H: number, m: (x: number) => number): Motion[] | null {
+  const leaves = P.filter((p) => triRole[p.tris[0]] === 'body' && p.size[up] >= 0.6 * H);
+  if (leaves.length < 2 || leaves.length % 2) return null;
+  const pos = g.getAttribute('position'), idx = g.index;
+  const axis: V3 = [0, 0, 0]; axis[up] = 1;
+  const A = vec(axis);
+  // each leaf in plan: centre line from end to end, from the narrowest rectangle around it
+  const plan = (p: PieceInfo) => {
+    const pts: [number, number][] = [];
+    for (const t of p.tris) for (let k = 0; k < 3; k++) { const i = idx ? idx.getX(t * 3 + k) : t * 3 + k; pts.push([pos.getComponent(i, wAx), pos.getComponent(i, dAx)]); }
+    let best = { w: Infinity, a: 0, lo: 0, hi: 0, mlo: 0, mhi: 0 };
+    for (let d = 0; d < 180; d += 0.5) {
+      const a = (d * Math.PI) / 180, ux = Math.cos(a), uy = Math.sin(a);
+      let lo = Infinity, hi = -Infinity, mlo = Infinity, mhi = -Infinity;
+      for (const [x, y] of pts) { const s = x * ux + y * uy, n = -x * uy + y * ux; lo = Math.min(lo, s); hi = Math.max(hi, s); mlo = Math.min(mlo, n); mhi = Math.max(mhi, n); }
+      if (mhi - mlo < best.w) best = { w: mhi - mlo, a, lo, hi, mlo, mhi };
+    }
+    const ux = Math.cos(best.a), uy = Math.sin(best.a), nm = (best.mlo + best.mhi) / 2;
+    const at = (s: number): V3 => { const v: V3 = [...p.c] as V3; v[wAx] = s * ux - nm * uy; v[dAx] = s * uy + nm * ux; return v; };
+    return { p, e: [at(best.lo), at(best.hi)] as [V3, V3] };
+  };
+  const L = leaves.map(plan);
+  const dist = (a: V3, b: V3) => Math.hypot(a[wAx] - b[wAx], a[dAx] - b[dAx]);
+  const frameD = (all.min[dAx] + all.max[dAx]) / 2;
+  const out: Motion[] = [];
+  const left = L.filter((l) => l.p.c[wAx] < (all.min[wAx] + all.max[wAx]) / 2), right = L.filter((l) => !left.includes(l));
+  for (const [group, jamb, dir] of [[left, all.min[wAx], 1], [right, all.max[wAx], -1]] as const) {
+    if (!group.length) continue;
+    if (group.length !== 2) return null;
+    const J0: V3 = [...all.min] as V3; J0[wAx] = jamb; J0[dAx] = frameD;
+    const near = (l: typeof group[number]) => Math.min(dist(l.e[0], J0), dist(l.e[1], J0));
+    const [a, b] = [...group].sort((x, y) => near(x) - near(y));
+    const hA = dist(a.e[0], J0) < dist(a.e[1], J0) ? 0 : 1;
+    const Hp = a.e[hA], Af = a.e[1 - hA];
+    const jB = dist(b.e[0], Af) < dist(b.e[1], Af) ? 0 : 1;
+    const Jp = b.e[jB], Bf = b.e[1 - jB];
+    const w = new THREE.Vector3().setComponent(wAx, dir);
+    const ang = (from: V3, to: V3) => {
+      const d = vec(to).sub(vec(from)); d.setComponent(up, 0); d.normalize();
+      return Math.atan2(new THREE.Vector3().crossVectors(d, w).dot(A), d.dot(w));
+    };
+    const alpha = ang(Hp, Af), gamma = ang(Jp, Bf), beta = gamma - alpha;
+    // the closed joint: where the second leaf's hinge comes to when the first is flat
+    const Jc = vec(Jp).sub(vec(Hp)).applyAxisAngle(A, alpha).add(vec(Hp));
+    const members = (l: typeof a) => P.filter((p) => p === l.p || (triRole[p.tris[0]] === 'hardware' && [0, 1, 2].every((k) => p.c[k] >= l.p.min[k] - m(0.03) && p.c[k] <= l.p.max[k] + m(0.03)))).flatMap((p) => p.tris);
+    const ia = out.length;
+    out.push({ kind: 'swing', pivot: Hp, axis, amount: -alpha, tris: members(a), label: 'leaf', pre: [{ pivot: Hp, axis, angle: alpha }], startOpen: true });
+    out.push({ kind: 'swing', pivot: [Jc.x, Jc.y, Jc.z], axis, amount: -beta, tris: members(b), label: 'leaf', pre: [{ pivot: Jp, axis, angle: beta }, { pivot: Hp, axis, angle: alpha }], parent: ia, startOpen: true });
+  }
+  for (const l of L) for (const t of l.p.tris) triRole[t] = 'panel';
+  return out.length ? out : null;
 }
